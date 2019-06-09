@@ -4,8 +4,6 @@ This page details all attributes that can be applied to a status effect and what
    * Disables all commands.
 * `disable [command]`
    * Disables the given command.
-* `disable all`
-   * Disables all commands.
 * `no channel`
    * Removes the player from the channel of the room they're in.
 * `hear room`
