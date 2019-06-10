@@ -21,6 +21,6 @@ This page details all attributes that can be applied to a status effect and what
 * `acute hearing`
    * All messages from other players in adjacent rooms will be sent to the player via DM.
 * `low intelligence`
-   * [TO DO]
+   * Reduces the player's clue level during an investigation.
 * `high intelligence`
-   * [TO DO]
+   * Raises the player's clue level during an investigation.
