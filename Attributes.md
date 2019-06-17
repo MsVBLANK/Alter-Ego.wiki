@@ -24,3 +24,7 @@ This page details all attributes that can be applied to a status effect and what
    * Reduces the player's clue level during an investigation.
 * `high intelligence`
    * Raises the player's clue level during an investigation.
+* `all or nothing`
+   * All die rolls when the player is the attacker will be the minimum or maximum possible for the die before modifiers are applied. For example, if the die is a d20, all of the player's rolls will be 1 or 20 before modifiers.
+* `coin flipper`
+   * All die rolls when the player is the attacker will have a 50% chance of having a modifier of +1 applied if the player has a coin in their inventory.
