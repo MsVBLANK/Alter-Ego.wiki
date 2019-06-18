@@ -5,19 +5,19 @@ This page details all attributes that can be applied to a status effect and what
 * `disable [command]`
    * Disables the given command.
 * `no channel`
-   * Removes the player from the channel of the room they're in. Player cannot be whispered to.
+   * Removes the player from the channel of the room they're in.
 * `hear room`
    * All messages from other players in the room will be sent to the player via DM.
 * `see room`
    * All Narrations (including those from the moderators) that are sent to the room the player is in will be sent to the player via DM.
 * `hidden`
-   * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to.
+   * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to or stolen from.
 * `concealed`
-   * Replaces the player's display name with "A masked figure". Player cannot be whispered to.
+   * Replaces the player's display name with "A masked figure". Player cannot be whispered to or stolen from.
 * `no speech`
    * Any message the player sends to a room channel will be deleted.
 * `no hearing`
-   * All messages from other players in the room will be deleted. Player cannot be whispered to.
+   * All messages from other players in the room will be deleted.
 * `acute hearing`
    * All messages from other players in adjacent rooms will be sent to the player via DM.
 * `low intelligence`
@@ -28,3 +28,5 @@ This page details all attributes that can be applied to a status effect and what
    * All die rolls when the player is the attacker will be the minimum or maximum possible for the die before modifiers are applied. For example, if the die is a d20, all of the player's rolls will be 1 or 20 before modifiers.
 * `coin flipper`
    * All die rolls when the player is the attacker will have a 50% chance of having a modifier of +1 applied if the player has a coin in their inventory.
+* `unconscious`
+   * Player will not be notified if an item is stolen from them. Player cannot be whispered to.
