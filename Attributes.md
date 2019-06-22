@@ -19,7 +19,7 @@ This page details all attributes that can be applied to a status effect and what
 * `no hearing`
    * All messages from other players in the room will be deleted.
 * `acute hearing`
-   * All messages from other players in adjacent rooms will be sent to the player via DM.
+   * All messages from other players in adjacent rooms will be sent to the player via DM. All whisper messages from other players in the same room will be sent to the player via DM.
 * `low intelligence`
    * Reduces the player's clue level during an investigation.
 * `high intelligence`
