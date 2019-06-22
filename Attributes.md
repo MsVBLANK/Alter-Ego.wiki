@@ -15,7 +15,7 @@ This page details all attributes that can be applied to a status effect and what
 * `concealed`
    * Replaces the player's display name with "A masked figure". Player cannot be whispered to or stolen from.
 * `no speech`
-   * Any message the player sends to a room channel will be deleted.
+   * Any message the player sends to a room or whisper channel will be deleted.
 * `no hearing`
    * All messages from other players in the room will be deleted.
 * `acute hearing`
