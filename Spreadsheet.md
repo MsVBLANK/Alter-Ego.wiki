@@ -8,6 +8,32 @@ In the Neo World Program, all of the [[map|Map]] data is stored on a Google Shee
 Alter Ego uses the [Google Sheets API](https://developers.google.com/sheets/api/) to load the data from the spreadsheet, as well as make edits to the spreadsheet. The data for each set of data structures in the map is kept in a separate sheet. This article explains how to write data for each data structure.
 
 ## Rooms
+![An ideal Rooms sheet](https://i.imgur.com/0M5aGpy.png)
+The Rooms sheet contains all of the Rooms on the map. Each row is an individual Exit, and each column is a different characteristic of that Exit. A Room may have multiple Exits. To make it more clear which Exits belong to which Room, it is best to merge all of the rows in the first two columns for a given Room.
+
+For more information on the Room data structure, see the article on [[Rooms|Room]].
+
+### Column A: Room Name
+This is the name of the Room. This must be in all lowercase letters, with no spaces or special characters. The reason for this is that the Room name must be exactly the same as the corresponding [[Discord]] channel.
+
+### Column B: No. Exits
+This is the number of Exits in the Room. This will be used by Alter Ego to determine how many rows to load as Exits before loading the next Room, so this _must_ be equal to the number of Exit rows which make up a given Room.
+
+### Column C: Exits
+This is the name of the Exit mentioned in the Room [description](#column-h-parsed-room-description). This must be in all uppercase letters and should generally match how the name of the Exit is written in the description.
+
+### Column D: Unlocked?
+This is a simple [Boolean value](https://en.wikipedia.org/wiki/Boolean_data_type) indicating whether the Exit can currently be used or not. This must be in all uppercase letters. If this is `TRUE`, then the player can move through this Exit into the corresponding Room. If this is `FALSE`, then the player will be told that the Exit is locked.
+
+### Column E: Leads To
+This is the actual name of the Room this Exit leads to. The same rules that apply to the Room Name apply to this column as well.
+
+### Column F: From
+This is the name of the Exit in the Room specified in Column E that the player will enter from if they move through this Exit. This must match the name of the Exit in the corresponding Room exactly.
+
+### Column G: Formatted Room Description
+
+### Column H: Parsed Room Description
 
 ## Objects
 
