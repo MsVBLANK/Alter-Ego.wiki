@@ -239,3 +239,8 @@ This category is where Alter Ego will create [[Whisper]] channels. There is only
 ### Other
 Any other categories and channels are optional. One good idea is to have a music channel and use a music bot so you can play music in a voice channel that fits the mood of whatever is happening in-game, however this is not necessary.
 
+## Step 9: Create spreadsheet
+
+## Step 10: Fill out settings
+
+## Step 11: Run Alter Ego
