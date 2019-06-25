@@ -39,6 +39,23 @@ On this page, you can change the bot's name, set its profile picture, and a few 
 ## Step 5: Create a Discord server
 Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
 
+### Invite your bot to the server
+Back on the Discord Developer Portal, click on the **OAuth2** tab on the left-hand side. Scroll down to this section:
+
+![](https://i.imgur.com/eG2rW4e.png)
+
+Check **bot**, then in the box that appears below, check **Administrator**. You should have something that looks like this:
+
+![](https://i.imgur.com/NbnehLI.png)
+
+Finally, copy that URL in the **Scopes** box and open it in your browser. It will take you to a page that looks like this:
+
+![](https://i.imgur.com/k5gESaN.png)
+
+Select the server you just made, make sure **Administrator** is checked, and click **Authorize**.
+
+With that, your bot will join your server! However, it doesn't do anything at the moment. You still need to do a few things.
+
 ### Enable Developer Mode
 You'll have to enable Developer Mode for your account. To do this, navigate to your User Settings in Discord. Open the **Appearance** tab and scroll to the bottom. Under **Advanced**, you'll see a switch labeled **Developer Mode**. Turn it on if it's not already.
 
@@ -139,5 +156,3 @@ From here, you have two options: you can either give them the Administrator perm
 * Add Reactions _(optional)_
 
 Whether you give them Administrator privileges or not depends on whether or not you want any other moderators to be able to do things like change the server name or add emojis.
-
-### Invite your bot to the server
