@@ -55,6 +55,7 @@ These are the settings you'll need to enable:
 * Allow anyone to **@mention** this role
 * Read Text Channels & See Voice Channels
 * Read Message History
+
 Disable everything else.
 
 #### Spectator
@@ -63,6 +64,7 @@ This is the role for spectators. Once again, you can call this (and all of the n
 * Allow anyone to **@mention** this role
 * Read Text Channels & See Voice Channels
 * Read Message History
+
 Disable everything else.
 
 #### Tester
@@ -73,6 +75,7 @@ This is the role for testers. This role is only necessary if you use debug mode.
 * Attach Files _(optional)_
 * Use External Emojis _(optional)_
 * Add Reactions _(optional)_
+
 Disable everything else.
 
 #### Eligible
@@ -83,6 +86,7 @@ This is the role for users who allowed to play the game. If a user doesn't have 
 * Attach Files _(optional)_
 * Use External Emojis _(optional)_
 * Add Reactions _(optional)_
+
 Disable everything else.
 
 #### Player
@@ -94,6 +98,7 @@ This is the role for players in an ongoing game. Users with the Eligible role wi
 * Attach Files _(optional)_
 * Use External Emojis _(optional)_
 * Add Reactions _(optional)_
+
 Disable everything else.
 
 #### Headmaster
@@ -106,5 +111,6 @@ This role allows a player to move to any room they wish, adjacent or not. This s
 * Read Message History
 * Use External Emojis _(optional)_
 * Add Reactions _(optional)_
+
 Disable everything else.
 
