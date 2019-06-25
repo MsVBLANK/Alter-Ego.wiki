@@ -47,3 +47,32 @@ Navigate to the Server Settings, then open the **Roles** tab. You'll need to cre
 
 #### @everyone
 This should be the only role in your server at the moment. Disable all permissions for it.
+
+#### Dead
+This is a new role you'll have to create. You can call it whatever you want, but remember that it's supposed to be the role for dead players.
+These are the settings you'll need to enable:
+* Display role members separately from online members
+* Allow anyone to **@mention** this role
+* Read Text Channels & See Voice Channels
+* Read Message History
+Disable everything else.
+
+#### Spectator
+This is the role for spectators. Once again, you can call this (and all of the new roles) whatever you like, but the names given here are what's recommended for clarity's sake. Enable these settings:
+* Display role members separately from online members
+* Allow anyone to **@mention** this role
+* Read Text Channels & See Voice Channels
+* Read Message History
+Disable everything else.
+
+#### Tester
+This is the role for testers. This role is only necessary if you use debug mode. For more information, see the article on [[debug mode|Debug mode]]. Enable these settings:
+* Allow anyone to **@mention** this role
+* Send Messages
+* Embed Links _(optional)_
+* Attach Files _(optional)_
+* Use External Emojis _(optional)_
+* Add Reactions _(optional)_
+
+#### Eligible
+This is the role for users who allowed to play the game. If a user doesn't have this role, they won't be able to use the play command when you start the game.
