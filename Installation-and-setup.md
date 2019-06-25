@@ -114,3 +114,30 @@ This role allows a player to move to any room they wish, adjacent or not. This s
 
 Disable everything else.
 
+#### Moderator
+This is the last role you need to make. This should be given to your [[moderator(s)|Moderator]], including yourself. Enable these settings:
+* Display role members separately from online members
+* Allow anyone to **@mention** this role
+
+From here, you have two options: you can either give them the Administrator permission, which automatically gives them all permissions, or grant the following permissions:
+* View Audit Log
+* Manage Roles
+* Manage Channels
+* Kick Members _(optional)_
+* Ban Members _(optional)_
+* Create Instant Invite _(optional)_
+* Change Nickname _(optional)_
+* Manage Nicknames
+* Read Text Channels & See Voice Channels
+* Send Messages
+* Manage Messages
+* Embed Links
+* Attach Files
+* Read Message History
+* Mention Everyone
+* Use External Emojis _(optional)_
+* Add Reactions _(optional)_
+
+Whether you give them Administrator privileges or not depends on whether or not you want any other moderators to be able to do things like change the server name or add emojis.
+
+### Invite your bot to the server
