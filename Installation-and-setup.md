@@ -170,3 +170,46 @@ A good thing to do is to organize your roles. You can give them special colors i
 
 ## Step 8: Create categories and channels
 There are a number of channels you'll have to create before you can get Alter Ego to work. You can name them all anything you want, but the ones listed here are recommended for clarity's sake.
+
+### Category: Monopad
+This category is where you should put all of the important channels that will be viewable to everyone. You can put all kinds of channels here such as rules for the killing game, a list of players and their talents,  [[maps|Map]], etc. Before anything else, though, you'll have to set the permission overrides for this category. Be sure to assign the following roles the listed permission overrides for this category:
+* @everyone
+    * Read Text Channels & See Voice Channels: Enabled
+    * Send Messages: Disabled
+    * Read Message History: Enabled
+* Headmaster
+    * Send Messages: Enabled
+* Moderator
+    * Send Messages: Enabled _(only needed if Moderator doesn't have Administrator permission)_
+
+#### Channel: announcements
+This channel will be used by the bot in very limited circumstances. If a [[Puzzle]] inflicts or cures all players with a [[Status Effect]], it will post the "Message When Inflicted"/"Message When Cured" message in this channel. Otherwise, you can use this channel to post general announcements, announcements from the killing game host (e.g. morning and night announcements, body discovery announcements, etc.), and anything else you want to inform everyone about. You don't need to set any permission overrides for this channel.
+
+### Category: Free Time Events
+This category is for people to talk outside of the game. You should set the following permission overrides for this category:
+* @everyone
+    * Read Text Channels & See Voice Channels: Enabled
+    * Send Messages: Enabled
+    * Embed Links: Enabled
+    * Attach Files: Enabled
+    * Read Message History: Enabled
+    * Use External Emojis: Enabled
+    * Add Reactions: Enabled
+
+#### Channel: general
+This channel is where everyone can talk about anything. The only restriction in this channel should be that no one can meta-game, or reveal information about the game that other players wouldn't have access to (for example, mentioning that someone died even though their body hasn't yet been discovered). You don't need to set any permission overrides for this channel.
+
+#### Channel: dead-chat
+This channel is where dead players and spectators can discuss the game. Meta-gaming here is completely fine, as living players won't be able to see it. You should set the following permission overrides for this channel:
+* @everyone
+    * Read Messages: Neutral
+* Dead
+    * Read Messages: Enabled
+
+#### Channel: testing
+This channel is only necessary if you use debug mode. If you do, the startgame and endgame announcements will be made in this channel instead of in general. You should set the following permission overrides for this channel:
+* @everyone
+    * Read Messages: Neutral
+* Tester
+    * Read Messages: Enabled
+
