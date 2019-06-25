@@ -37,3 +37,13 @@ You can ignore this for now. Navigate over to the Bot tab on the left-hand side,
 On this page, you can change the bot's name, set its profile picture, and a few other things. _Be sure to uncheck the **Public Bot** setting! Alter Ego can only be on one server, so you definitely don't want people inviting it to their own servers!_
 
 ## Step 5: Create a Discord server
+Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
+
+### Enable Developer Mode
+You'll have to enable Developer Mode for your account. To do this, navigate to your User Settings in Discord. Open the **Appearance** tab and scroll to the bottom. Under **Advanced**, you'll see a switch labeled **Developer Mode**. Turn it on if it's not already.
+
+### Create roles
+Navigate to the Server Settings, then open the **Roles** tab. You'll need to create several roles and set their permissions.
+
+#### @everyone
+This should be the only role in your server at the moment. Disable all permissions for it.
