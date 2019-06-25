@@ -8,7 +8,7 @@ First, you need to download Alter Ego itself. If you already have Git, you can c
 ## Step 2: Install Node.js.
 If you already have Node.js installed, you can skip this step.
 
-Node.js is the programming language that Alter Ego was coded in. Without installing it to your computer, you won't be able to run Alter Ego. You can install it using the link below. The _LTS_ version should be fine.
+Node.js is the programming language that Alter Ego was coded in. Without installing it to your computer, you won't be able to run Alter Ego. You can install it using the link below. The **LTS** version should be fine.
 
 https://nodejs.org/en/
 
@@ -26,3 +26,14 @@ Now run the command `cd <the directory you installed Alter Ego in>`. It will tak
 Now that you're in the directory of Alter Ego, run this command: `npm install`. This will automatically install all of the required dependencies.
 
 ## Step 4: Create a Discord bot
+Now that you have Alter Ego installed, you'll need to create a new Discord bot to bind its functionality to. Navigate to https://discordapp.com/developers/applications/, and once you log in to your Discord account, create a new application. You can call it whatever you like. This example will use an application called "Test Bot". Once you create the application, you'll be taken to a page that looks like this:
+
+![](https://i.imgur.com/DRThFdI.png)
+
+You can ignore this for now. Navigate over to the Bot tab on the left-hand side, then click **Add Bot**. This will bring you to a page like this:
+
+![](https://i.imgur.com/f4fw8xo.png)
+
+On this page, you can change the bot's name, set its profile picture, and a few other things. _Be sure to uncheck the **Public Bot** setting! Alter Ego can only be on one server, so you definitely don't want people inviting it to their own servers!_
+
+## Step 5: Create a Discord server
