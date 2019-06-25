@@ -213,3 +213,29 @@ This channel is only necessary if you use debug mode. If you do, the startgame a
 * Tester
     * Read Messages: Enabled
 
+### Category: Future Foundation HQ
+This category is for the moderator(s) only. You should set the following permission overrides for this category:
+* Dead
+    * Read Text Channels & See Voice Channels: Disabled
+* Spectator
+    * Read Text Channels & See Voice Channels: Disabled
+* Moderator
+    * Read Text Channels & See Voice Channels: Enabled
+
+#### Channel: bot-log
+This channel is where Alter Ego will post the time and location in which players perform actions. For example, every time a player moves to another room, it will be posted here. Every time a player inspects an object or item, it will be posted here. Due to the sheer number of messages that will be posted in this channel, it is strongly recommended you mute it.
+
+#### Channel: bot-commands
+This channel is the only place where Alter Ego will accept commands from  a moderator.
+
+### Category: Rooms
+This doesn't have to be a single category, but can in fact be several. A room category is where you'll create all of the channels corresponding with the game's [[Rooms|Room]]. The reason you can create multiple categories for this is that Discord only allows a single category to have 50 channels. Since this is too restrictive for the game, Alter Ego allows you to divide the room channels amongst several categories, in whatever way you like. The overall role permissions you set up earlier are configured specifically for the game, so you don't need to set any permission overrides for room categories or the channels that belong to them.
+
+### Category: Whispers
+This category is where Alter Ego will create [[Whisper]] channels. There is only one permission override you should make, but it is optional:
+* Player
+    * Read Message History: Enabled
+
+### Other
+Any other categories and channels are optional. One good idea is to have a music channel and use a music bot so you can play music in a voice channel that fits the mood of whatever is happening in-game, however this is not necessary.
+
