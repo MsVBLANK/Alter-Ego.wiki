@@ -73,6 +73,38 @@ This is the role for testers. This role is only necessary if you use debug mode.
 * Attach Files _(optional)_
 * Use External Emojis _(optional)_
 * Add Reactions _(optional)_
+Disable everything else.
 
 #### Eligible
-This is the role for users who allowed to play the game. If a user doesn't have this role, they won't be able to use the play command when you start the game.
+This is the role for users who allowed to play the game. If a user doesn't have this role, they won't be able to use the play command when you start the game. Enable these settings:
+* Allow anyone to **@mention** this role
+* Send Messages
+* Embed Links _(optional)_
+* Attach Files _(optional)_
+* Use External Emojis _(optional)_
+* Add Reactions _(optional)_
+Disable everything else.
+
+#### Player
+This is the role for players in an ongoing game. Users with the Eligible role will be given this role as soon as they use the play command. Enable these settings:
+* Display role members separately from online members
+* Allow anyone to **@mention** this role
+* Send Messages
+* Embed Links _(optional)_
+* Attach Files _(optional)_
+* Use External Emojis _(optional)_
+* Add Reactions _(optional)_
+Disable everything else.
+
+#### Headmaster
+This role allows a player to move to any room they wish, adjacent or not. This should generally only be given to the host(s) of your killing game, be it Monokuma, Monomi, or anyone else. Enable these settings:
+* Display role members separately from online members
+* Allow anyone to **@mention** this role
+* Send Messages
+* Embed Links _(optional)_
+* Attach Files _(optional)_
+* Read Message History
+* Use External Emojis _(optional)_
+* Add Reactions _(optional)_
+Disable everything else.
+
