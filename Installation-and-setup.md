@@ -39,7 +39,10 @@ On this page, you can change the bot's name, set its profile picture, and a few 
 ## Step 5: Create a Discord server
 Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
 
-### Invite your bot to the server
+### Enable Developer Mode
+You'll have to enable Developer Mode for your account for the next few steps. To do this, navigate to your User Settings in Discord. Open the **Appearance** tab and scroll to the bottom. Under **Advanced**, you'll see a switch labeled **Developer Mode**. Turn it on if it's not already.
+
+## Step 6: Invite your bot to the server
 Back on the Discord Developer Portal, click on the **OAuth2** tab on the left-hand side. Scroll down to this section:
 
 ![](https://i.imgur.com/eG2rW4e.png)
@@ -56,16 +59,19 @@ Select the server you just made, make sure **Administrator** is checked, and cli
 
 With that, your bot will join your server! However, it doesn't do anything at the moment. You still need to do a few things.
 
-### Enable Developer Mode
-You'll have to enable Developer Mode for your account. To do this, navigate to your User Settings in Discord. Open the **Appearance** tab and scroll to the bottom. Under **Advanced**, you'll see a switch labeled **Developer Mode**. Turn it on if it's not already.
-
-### Create roles
+## Step 7: Create roles
 Navigate to the Server Settings, then open the **Roles** tab. You'll need to create several roles and set their permissions.
 
-#### @everyone
-This should be the only role in your server at the moment. Disable all permissions for it.
+### @everyone
+This should be one of two roles in your server at the moment. Disable all permissions for it.
 
-#### Dead
+### [Bot name]
+This will have been automatically created when you added your bot to the server and will be the name of your bot. You can change the role's name if you wish, but be sure to give enable the following setting:
+* Display role members separately from online members
+
+You can leave everything else as it is.
+
+### Dead
 This is a new role you'll have to create. You can call it whatever you want, but remember that it's supposed to be the role for dead players.
 These are the settings you'll need to enable:
 * Display role members separately from online members
@@ -75,7 +81,7 @@ These are the settings you'll need to enable:
 
 Disable everything else.
 
-#### Spectator
+### Spectator
 This is the role for spectators. Once again, you can call this (and all of the new roles) whatever you like, but the names given here are what's recommended for clarity's sake. Enable these settings:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
@@ -84,7 +90,7 @@ This is the role for spectators. Once again, you can call this (and all of the n
 
 Disable everything else.
 
-#### Tester
+### Tester
 This is the role for testers. This role is only necessary if you use debug mode. For more information, see the article on [[debug mode|Debug mode]]. Enable these settings:
 * Allow anyone to **@mention** this role
 * Send Messages
@@ -95,7 +101,7 @@ This is the role for testers. This role is only necessary if you use debug mode.
 
 Disable everything else.
 
-#### Eligible
+### Eligible
 This is the role for users who allowed to play the game. If a user doesn't have this role, they won't be able to use the play command when you start the game. Enable these settings:
 * Allow anyone to **@mention** this role
 * Send Messages
@@ -106,7 +112,7 @@ This is the role for users who allowed to play the game. If a user doesn't have 
 
 Disable everything else.
 
-#### Player
+### Player
 This is the role for players in an ongoing game. Users with the Eligible role will be given this role as soon as they use the play command. Enable these settings:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
@@ -118,7 +124,7 @@ This is the role for players in an ongoing game. Users with the Eligible role wi
 
 Disable everything else.
 
-#### Headmaster
+### Headmaster
 This role allows a player to move to any room they wish, adjacent or not. This should generally only be given to the host(s) of your killing game, be it Monokuma, Monomi, or anyone else. Enable these settings:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
@@ -131,7 +137,7 @@ This role allows a player to move to any room they wish, adjacent or not. This s
 
 Disable everything else.
 
-#### Moderator
+### Moderator
 This is the last role you need to make. This should be given to your [[moderator(s)|Moderator]], including yourself. Enable these settings:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
@@ -156,3 +162,11 @@ From here, you have two options: you can either give them the Administrator perm
 * Add Reactions _(optional)_
 
 Whether you give them Administrator privileges or not depends on whether or not you want any other moderators to be able to do things like change the server name or add emojis.
+
+### Organize roles
+A good thing to do is to organize your roles. You can give them special colors if you want, too. An order like this is ideal, but it doesn't matter that much:
+
+![](https://i.imgur.com/hMQaQtK.png)
+
+## Step 8: Create categories and channels
+There are a number of channels you'll have to create before you can get Alter Ego to work. You can name them all anything you want, but the ones listed here are recommended for clarity's sake.
