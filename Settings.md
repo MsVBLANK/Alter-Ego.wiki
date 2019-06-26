@@ -98,3 +98,59 @@ This should be the ID of the [[Dead role|Installation-and-setup#dead]] in quotes
 
 ### spectatorRole
 This should be the ID of the [[Spectator role|Installation-and-setup#spectator]] in quotes.
+
+## Category and channel IDs
+In order to copy a category or channel ID, right click on it in the channel list and click **Copy ID**.
+
+### roomCategories
+This is a list of all [[room category IDs|Installation-and-setup#category-rooms]]. They can be separated by commas, spaces, or anything else, but it should all be a single string.
+
+### whisperCategory
+This should be the ID of the [[Whisper category|Installation-and-setup#category-whispers]] in quotes.
+
+### testingChannel
+This should be the ID of the [[testing channel|Installation-and-setup#channel-testing]] in quotes.
+
+### generalChannel
+This should be the ID of the [[general channel|Installation-and-setup#channel-general]] in quotes.
+
+### announcementChannel
+This should be the ID of the [[announcements channel|Installation-and-setup#channel-announcements]] in quotes.
+
+### commandChannel
+This should be the ID of the [[bot-commands channel|Installation-and-setup#channel-bot-commands]] in quotes.
+
+### logChannel
+This should be the ID of the [[bot-log channel|Installation-and-setup#channel-bot-log]] in quotes.
+
+## Spreadsheet IDs
+A Google Sheets URL contains two IDs. The first is the ID of the entire spreadsheet itself. The second is the ID of the individual sheet currently open in the spreadsheet. You can retrieve the ID of either by copying them from the URL. The format is as follows:
+
+`https://docs.google.com/spreadsheets/d/(entire spreadsheet ID)/edit#gid=(individual sheet ID)`
+
+### spreadsheetID
+This should be the ID of the spreadsheet Alter Ego will use in quotes.
+
+### roomSheetID
+This should be the ID of the Rooms sheet, without quotes.
+
+### objectSheetID
+This should be the ID of the Objects sheet, without quotes.
+
+### clueSheetID
+This should be the ID of the Clues sheet, without quotes.
+
+### itemSheetID
+This should be the ID of the Items sheet, without quotes.
+
+### puzzleSheetID
+This should be the ID of the Puzzles sheet, without quotes.
+
+### statusEffectSheetID
+This should be the ID of the Status Effects sheet, without quotes.
+
+### playerSheetID
+This should be the ID of the Players sheet, without quotes.
+
+## Cell constants
+These are all cell constants used by Alter Ego to retrieve data. These generally shouldn't be changed.
