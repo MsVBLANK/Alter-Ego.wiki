@@ -272,8 +272,61 @@ On the Credentials page, you should now see the service account you just created
 On the spreadsheet, press the **Share** button. Paste the service account's email address into the dialog box and make sure to give it permission to edit the spreadsheet. You can also do the same with any other moderators you have, if you haven't done so already. Once you've done that, you nearly have everything you need.
 
 ## Step 13: Create credentials file
-Open the file you downloaded after creating the service account in any text editor.
+Open the file you downloaded after creating the service account in any text editor. The file should look something like this:
 
+```
+{
+    "type": "service_account",
+    "project_id": "(CONFIDENTIAL)",
+    "private_key_id": "(CONFIDENTIAL)",
+    "private_key": "(CONFIDENTIAL)",
+    "client_email": "(CONFIDENTIAL)",
+    "client_id": "(CONFIDENTIAL)",
+    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+    "client_x509_cert_url": "(CONFIDENTIAL)"
+}
+```
+
+In case it wasn't clear, _**almost all of the data in this file is confidential. Don't share it with a single person, and make absolutely sure not to put it online somehow.**_
+
+You'll have to make a new file in the folder on your computer that contains Alter Ego. Name the file `credentials.json`. This file is where you're going to put the credentials for both the Discord bot and the service account. Copy and paste this into the file:
+
+```
+{
+    "discord": {
+        "token": ""
+    },
+    "google": {
+        
+    }
+}
+```
+
+Now navigate to the Discord Developer Portal once again and find the application you created earlier. Open the **Bot** tab. Under **Token**, click **Copy**. Paste it inside the quotation marks after "token" in your credentials file. _This token must not be shared with **anyone**, as it grants access to your bot's account._
+
+The next thing to do with your credentials file is add the Google service account credentials. Copy everything within the braces from the service account credentials file and paste it onto the blank line after "google". Make sure everything's indented properly, and if you did everything right, you'll have a file that looks like this:
+
+```
+{
+    "discord": {
+        "token": "(CONFIDENTIAL)"
+    },
+    "google": {
+        "type": "service_account",
+        "project_id": "(CONFIDENTIAL)",
+        "private_key_id": "(CONFIDENTIAL)",
+        "private_key": "(CONFIDENTIAL)",
+        "client_email": "(CONFIDENTIAL)",
+        "client_id": "(CONFIDENTIAL)",
+        "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+        "token_uri": "https://oauth2.googleapis.com/token",
+        "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+        "client_x509_cert_url": "(CONFIDENTIAL)"
+    }
+}
+```
 ## Step 14: Fill out settings
 
 ## Step 15: Run Alter Ego
