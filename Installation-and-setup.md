@@ -239,9 +239,41 @@ This category is where Alter Ego will create [[Whisper]] channels. There is only
 ### Other
 Any other categories and channels are optional. One good idea is to have a music channel and use a music bot so you can play music in a voice channel that fits the mood of whatever is happening in-game, however this is not necessary.
 
-## Step 9: Create spreadsheet
+## Step 9: Create a spreadsheet
 Next, you will need to create a spreadsheet for Alter Ego to use. For more information, see the article on [[spreadsheets|Spreadsheet]].
 
-## Step 10: Fill out settings
+## Step 10: Enable the Google Sheets API
+In order for Alter Ego to work properly, you will need to create a new Google APIs project. The easiest way to do that is to navigate to the [Google Sheets API Quickstart guide](https://developers.google.com/sheets/api/quickstart/nodejs) and click the button under Step 1. It looks like this:
 
-## Step 11: Run Alter Ego
+![](https://i.imgur.com/oqXaOe4.png)
+
+That should prompt you to enter a name for your project. You can call it whatever you like, but in this example it will be named "Alter Ego". When it's finished, it will show you a box like this:
+
+![](https://i.imgur.com/6JQ3HsD.png)
+
+_The keys shown here are **incredibly** sensitive data. Do not share these with anyone._
+
+You can ignore the **Download client configuration** button. Rather, click on the link at the bottom to go to the **API Console**. That will take you to a page that looks like this:
+
+![](https://i.imgur.com/GwvsCmH.png)
+
+## Step 11: Create a service account
+In order to allow Alter Ego to make changes to the spreadsheet, you'll need to create a service account for it to use. To do that, navigate to the **Credentials** tab on the left-hand side. On the page it brings you to, you should see an OAuth client key. That's what you just created on the Quickstart page. You can delete that. Alter Ego won't be using it.
+
+After deleting the OAuth client key, you should have no credentials in your project anymore. Click the **Create credentials** button and select **Service account key**. You should be brought to a page like this:
+
+![](https://i.imgur.com/4Uz6dQl.png)
+
+In the **Service account** dropdown, select **New service account**. For the name, enter the bot's name; in this case, it's Test Bot. For the role, hover over **Project** and select **Owner**. Make sure the key type is JSON, then click **Create**. This will download a file to your computer. Don't touch that just yet - there's one thing to do first. Close the warning the API Console shows you and you'll be returned to the Credentials page.
+
+## Step 12: Share the spreadsheet
+On the Credentials page, you should now see the service account you just created. Click the link labelled **Manage service accounts**. The resulting page will show you a few more details about the service account you made. Copy the account's email address, then head over to the spreadsheet you made earlier.
+
+On the spreadsheet, press the **Share** button. Paste the service account's email address into the dialog box and make sure to give it permission to edit the spreadsheet. You can also do the same with any other moderators you have, if you haven't done so already. Once you've done that, you nearly have everything you need.
+
+## Step 13: Create credentials file
+Open the file you downloaded after creating the service account in any text editor.
+
+## Step 14: Fill out settings
+
+## Step 15: Run Alter Ego
