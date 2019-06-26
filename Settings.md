@@ -74,3 +74,27 @@ This is the activity that Alter Ego will set for itself when it comes online in 
 
 ### gameInProgressActivity
 This is the activity that Alter Ego will set for itself when a game has begun. Its default activity will display as `Streaming Neo World Program`. Alter Ego's status will be set to Online, however if a valid URL is set, it will appear to be streaming.
+
+## Role IDs
+In order to copy a role ID, make sure your Discord account has [[Developer Mode|Installation-and-setup#enable-developer-mode]] enabled. Mention a role by typing `@(Role name)` on Discord, but place a `\` before the `@` symbol. When you send the message, the role will display its ID, which is a string of numbers.
+
+### testerRole
+This should be the ID of the [[Tester role|Installation-and-setup#tester]] in quotes.
+
+### eligibleRole
+This should be the ID of the [[Eligible role|Installation-and-setup#eligible]] in quotes.
+
+### playerRole
+This should be the ID of the [[Player role|Installation-and-setup#player]] in quotes.
+
+### headmasterRole
+This should be the ID of the [[Headmaster role|Installation-and-setup#headmaster]] in quotes.
+
+### moderatorRole
+This should be the ID of the [[Moderator role|Installation-and-setup#moderator]] in quotes.
+
+### deadRole
+This should be the ID of the [[Dead role|Installation-and-setup#dead]] in quotes.
+
+### spectatorRole
+This should be the ID of the [[Spectator role|Installation-and-setup#spectator]] in quotes.
