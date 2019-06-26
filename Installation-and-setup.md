@@ -327,6 +327,8 @@ The next thing to do with your credentials file is add the Google service accoun
     }
 }
 ```
+
 ## Step 14: Fill out settings
+The last thing you must do before you can run Alter Ego is configure the settings file. For more information, see the article on [[settings|Settings]].
 
 ## Step 15: Run Alter Ego
