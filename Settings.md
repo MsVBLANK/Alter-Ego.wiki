@@ -1,0 +1,76 @@
+[[Alter Ego]] has various **settings** that can be configured in the file `settings.json`. This page details each setting and what it does.
+
+## Bot settings
+### commandPrefix
+This is what users must begin their messages with in order to run a command. If Alter Ego detects that a message begins with this string, it will pass the message into its command handler module to determine if it was a command or not, and run it if it was.
+
+### debug
+This is a simple [Boolean value](https://en.wikipedia.org/wiki/Boolean_data_type). If this is `true`, Alter Ego will start in [[debug mode|Debug mode]]. If this is `false`, it will start normally.
+
+### testing
+This is another Boolean value. If this is `true`, Alter Ego will run all functions in the [tests directory](#testsDir) when it starts up. If this is `false`, it won't. This is primarily used during development, so unless you're coding new functionality, this should be false.
+
+## Directories
+### commandsDir
+This is the name of the folder that contains all of Alter Ego's commands. This generally shouldn't be changed.
+
+### dataDir
+This is the name of the folder that contains all of the data structures that make up the game. This generally shouldn't be changed.
+
+### modulesDir
+This is the name of the folder that contains functions that aren't exclusive to a command or data structure. This generally shouldn't be changed.
+
+### testsDir
+This is the name of the folder that contains all of Alter Ego's test functions. This generally shouldn't be changed.
+
+## Default player data
+All of the settings in this section will be uploaded to the [[Players sheet|Spreadsheet#Players]] when the startgame timer ends. They can be changed to suit each individual player on the spreadsheet itself before all game data is loaded for the first time. 
+
+### defaultClueLevel
+This is an integer that indicates what the default clue level for each player will be. This should usually be set to `1`.
+
+### defaultLocation
+This is the name of the [[Room]] that all players will start in at the beginning of the game.
+
+### defaultStatusEffects
+This is a comma-separated list of [[Status Effects|Status Effect]] that will be inflicted on all players at the beginning of the game.
+
+### emptyPlayerRow
+This is an [array](https://en.wikipedia.org/wiki/Array_data_structure) of strings that creates an empty player row on the spreadsheet. This is used to initialize the Players sheet when the startgame timer ends. This generally shouldn't be changed.
+
+### emptyInventoryItem
+This is an array of strings that creates an empty [[Inventory Item]] on the spreadsheet. This is used to initialize the Players sheet when the startgame timer ends, as well as when an [[Item]] is removed from a player's inventory. This generally shouldn't be changed.
+
+## Other game data
+### diceMin
+This is an integer that indicates the lowest possible number for a standard die roll. This should usually be set to `1`.
+
+### diceMax
+This is an integer that indicates the highest possible number for a standard die roll. The default is `6`, but it can be changed to any number higher than diceMin.
+
+### defaultDropObject
+This is the name of the [[Object]] in each room that players will drop Items on if they don't specify one themselves. Every Room must have an Object with this name capable of holding Items.
+
+### classTrialStatus
+This is the name of a Status Effect that all players will be inflicted with should a [[moderator|Moderator]] begin a [[class trial|Class trial]]. The default is `restricted`, however this can be any Status Effect or even an empty string, in which case no Status Effect will be inflicted.
+
+### autoDeleteWhisperChannels
+This is a Boolean value that determines whether or not [[Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
+
+## Bot activities
+These are Discord user activities that Alter Ego will set for itself at certain times. They each have two options:
+* **type**: This is the verb that will be used. This is a [Discord ActivityType](https://discord.js.org/#/docs/main/stable/typedef/ActivityType), so valid strings are:
+    * PLAYING
+    * STREAMING
+    * LISTENING
+    * WATCHING
+* **string**: This is the name of the activity that will be used after the verb.
+
+### onlineActivity
+This is the activity that Alter Ego will set for itself when it comes online. Its default activity will display as `Listening to Future Foundation HQ`. Alter Ego will set its status to Online.
+
+### debugModeActivity
+This is the activity that Alter Ego will set for itself when it comes online in debug mode. Its default activity will display as `Playing NWP Debugger.exe`. Alter Ego will set its status to Do Not Disturb.
+
+### gameInProgressActivity
+This is the activity that Alter Ego will set for itself when a game has begun. Its default activity will display as `Streaming Neo World Program`. Alter Ego's status will be set to Online, however if a valid URL is set, it will appear to be streaming.
