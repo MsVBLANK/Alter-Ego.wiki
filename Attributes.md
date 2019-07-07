@@ -4,6 +4,8 @@ This page details all attributes that can be applied to a status effect and what
    * Disables all commands.
 * `disable [command]`
    * Disables the given command.
+* `enable say`
+   * Enables the say command, which is disabled by default.
 * `no channel`
    * Removes the player from the channel of the room they're in.
 * `hear room`
@@ -18,6 +20,8 @@ This page details all attributes that can be applied to a status effect and what
    * Any message the player sends to a room or whisper channel will be deleted.
 * `no hearing`
    * All messages from other players in the room will be deleted.
+* `no sight`
+   * Player will not receive a description of the room they enter.
 * `acute hearing`
    * All messages from other players in adjacent rooms will be sent to the player via DM. All whisper messages from other players in the same room will be sent to the player via DM.
 * `low intelligence`
