@@ -12,6 +12,8 @@ This page details all attributes that can be applied to a status effect and what
    * All messages from other players in the room will be sent to the player via DM.
 * `see room`
    * All Narrations (including those from the moderators) that are sent to the room the player is in will be sent to the player via DM.
+* `see occupants`
+   * When this player moves to a new room, they will be sent the list of other players in that room via DM.
 * `hidden`
    * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to or stolen from.
 * `concealed`
