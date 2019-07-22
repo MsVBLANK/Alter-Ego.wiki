@@ -11,9 +11,9 @@ This page details all attributes that can be applied to a status effect and what
 * `hear room`
    * All messages from other players in the room will be sent to the player via DM.
 * `see room`
-   * All Narrations (including those from the moderators) that are sent to the room the player is in will be sent to the player via DM.
+   * All Narrations (including those from the moderators) that are sent to the room the player is in will be sent to the player via DM, unless the player has the `no sight` attribute.
 * `see occupants`
-   * When this player moves to a new room, they will be sent the list of other players in that room via DM.
+   * When this player moves to a new room, they will be sent the list of other players in that room via DM, unless they have the `no sight` attribute.
 * `hidden`
    * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to or stolen from. Player will not appear in the list of occupants when a player with the `see occupants` attribute enters the room.
 * `concealed`
@@ -23,7 +23,7 @@ This page details all attributes that can be applied to a status effect and what
 * `no hearing`
    * All messages from other players in the room will be deleted.
 * `no sight`
-   * Player will not receive a description of the room they enter.
+   * Player will not receive a description of the room they enter. Overrides `see room` and `see occupants` attributes.
 * `acute hearing`
    * All messages from other players in adjacent rooms will be sent to the player via DM. All whisper messages from other players in the same room will be sent to the player via DM.
 * `low intelligence`
