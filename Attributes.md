@@ -15,7 +15,7 @@ This page details all attributes that can be applied to a status effect and what
 * `see occupants`
    * When this player moves to a new room, they will be sent the list of other players in that room via DM.
 * `hidden`
-   * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to or stolen from.
+   * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to or stolen from. Player will not appear in the list of occupants when a player with the `see occupants` attribute enters the room.
 * `concealed`
    * Replaces the player's display name with "A masked figure". Player cannot be whispered to or stolen from.
 * `no speech`
