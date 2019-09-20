@@ -4,6 +4,8 @@ This page details all attributes that can be applied to a status effect and what
    * Disables all commands.
 * `disable [command]`
    * Disables the given command.
+* `enable [command]`
+   * Enables the given command when the player has a Status Effect with the `disable all` attribute.
 * `enable say`
    * Enables the say command, which is disabled by default.
 * `no channel`
