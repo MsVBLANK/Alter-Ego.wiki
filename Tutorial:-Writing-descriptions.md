@@ -1,0 +1,66 @@
+Writing for the [[spreadsheet]] is somewhat complex, but thanks to [[Alter Ego]]'s custom parser module, it is incredibly flexible. Alter Ego makes use of [XML](https://en.wikipedia.org/wiki/XML) formatting to understand what the [[moderator]] has written so that it can make changes as necessary.
+
+## Basic concepts of XML
+XML, short for eXtensible Markup Language, was designed to store and transport data, and to be relatively simple to understand. In XML, data is wrapped in **tags**, like so: `<tag>data</tag>`.
+
+In XML, you can nest tags. For example, you can write:
+
+```
+<tag>
+    <text>
+        data
+    </text>
+</tag>
+```
+Note that when nesting tags, you must close them in the same order you opened them. Therefore, you cannot write something like this:
+```
+<tag>
+    <text>
+        data
+</tag>
+    </text>
+```
+
+Additionally, you can add **attributes** to tags to give them more information. In order to assign an attribute, use the following format: `<tag attribute="something">data</tag>`.
+
+XML is similar to [HTML](https://en.wikipedia.org/wiki/HTML). However, the primary difference between the two is that unlike HTML, XML doesn't *do* anything. XML is used to carry data, but unless a program was designed to interpret that specific data, the XML won't do anything. HTML, on the other hand, is used to modify how data looks. Additionally, XML tags are not predefined like HTML tags are. For example, entering `<b>text</b>` in an HTML document will display **text** in a bold font. Entering that in an XML document, however, will have no effect because XML tags have no inherent meaning.
+
+## Tags
+Alter Ego gives certain XML tags meaning. This is a list of all tags Alter Ego uses.
+### desc
+Example: `<desc>This is the simplest description you can write.</desc>`
+
+The **desc** tag is used to mark the beginning and ending of a description. It *must* be included in every single description.
+
+### s
+Example: `<desc><s>After leaving the PARK, you come to a crossroads.</s> <s>To your left is PATH 2.</s> <s>Straight ahead is PATH 3.</s> <s>To your right is PATH 4.</s> <s>It seems all of these roads lead you to the north side of the island.</s></desc>`
+
+The **s** tag, short for **sentence**, is used to mark the beginning and ending of a sentence. The closing tag should always go after the final punctuation mark of the sentence. There should generally be a space between the closing tag of one sentence and the opening tag of another sentence. It isn't *technically* required that every sentence be in its own **s** tag. For the most part, unless a single sentence contains other tags, such as [[item lists|#il]], the **s** tag can go around multiple sentences. For example, this would be perfectly acceptable:
+
+`<desc><s>You inspect the couches. They are soft and comfortable, and each is lined with a few pillows.</s> <s>Looking underneath the cushions, you find <il><item>a GUN</item></il>.</s></desc>`
+
+### item
+Example: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a SWIMSUIT</item></il>.</s></desc>`
+
+The **item** tag is used to mark the beginning and ending of [[Items|Item]]. In almost all cases, it must go inside an [[il tag|#il]] and contain only the Item's entire [[single containing phrase|Item#Containing-Phrase]] or a quantity plus its plural containing phrase. For example:
+
+`<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>a pair of NEEDLES</item></il>.</s></desc>`
+
+In this example, the Item, `NEEDLES`, has the single containing phrase `a pair of NEEDLES`. If a player dropped another `NEEDLES` Item into this Object, Alter Ego would change the contents of the **item** tag to the quantity 2 plus the `NEEDLES` Item's plural containing phrase, which is `pairs of NEEDLES`. The description would become:
+
+`<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>2 pairs of NEEDLES</item></il>.</s></desc>`
+
+Likewise, if the player then removed a `NEEDLES` Item from this Object, Alter Ego would revert the description to use the Item's single containing phrase.
+
+There are rare examples where this format is not followed. For example, when placing an Item in a [[Room]] description, you can essentially wrap the entire sentence in an **item** tag. This is because Items cannot be dropped into Rooms directly. Once the `TARP` item in the following example is taken by a player, the entire sentence containing it will be permanently removed from the description of all [[Exits|Exit]] in that Room. It is not possible to return it to its original location.
+
+`<desc><s>You enter from DOOR 1 into some kind of art room.</s> <s><item>There's a rather large TARP covering the FLOOR</item>.</s> <s>A number of easels dot the room, holding various PAINTINGS.</s> <s>In the middle of the room is a TABLE.</s> <s>On the other side of the room is DOOR 2.</s></desc>`
+
+### il
+Example: `<desc><s>The floor beneath you is soft and earthy.</s> <s>You find <il></il> haphazardly placed on it.</s></desc>`
+
+The **il** tag, short for **item list**, is used to mark the beginning and ending of a list of Items, though it can include non-Items as well. In the example above, the set of **il** tags contains nothing. In this case, when this description is sent to a player, the entire sentence containing the pair of **il** tags will be removed. That is, the player will be sent: `The floor beneath you is soft and earthy.`
+
+The primary function of the **il** tag is so Alter Ego can remove and add Items to descriptions as players take and drop them, while making sentences that are grammatically correct.
+
+TO BE CONTINUED 
