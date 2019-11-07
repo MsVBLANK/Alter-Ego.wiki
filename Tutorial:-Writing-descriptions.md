@@ -40,7 +40,7 @@ The **s** tag, short for **sentence**, is used to mark the beginning and ending 
 `<desc><s>You inspect the couches. They are soft and comfortable, and each is lined with a few pillows.</s> <s>Looking underneath the cushions, you find <il><item>a GUN</item></il>.</s></desc>`
 
 ### br
-The **br** tag, short for **break**, is used to divide text into multiple lines. In general, you should _never_ split the contents of a cell on the spreadsheet into multiple lines. Instead, use the **br** tag. Note that the **br** tag cannot surround text, so it must be closed in the same tag that it is opened with, like so: `<br />`. An example of the **br** tag is in this Item description: `<desc><s>You flip through the diary.</s> <s>Most of the pages are blacked out.</s> <s>A few things remain:</s><br /><s>-"my husband's birthday is on the 4th Monday of the month this year,"</s><br /><s>-"anniversary dinner went great, but my husband's birthday is in just 3 days and I don't know what to get him!"</s></desc>`. When a Player inspects this Item, it will be divided into multiple lines, displaying like so:
+The **br** tag, short for **break**, is used to divide text into multiple lines. In general, you should _never_ split the contents of a cell on the spreadsheet into multiple lines. Instead, use the **br** tag. Note that the **br** tag cannot surround text, so it must be closed in the same tag that it is opened with, like so: `<br />`. An example of the **br** tag is in this Item description: `<desc><s>You flip through the diary.</s> <s>Most of the pages are blacked out.</s> <s>A few things remain:</s><br /><s>-"my husband's birthday is on the 4th Monday of the month this year,"</s><br /><s>-"anniversary dinner went great, but my husband's birthday is in just 3 days and I don't know what to get him!"</s></desc>`. When a player inspects this Item, it will be divided into multiple lines, displaying like so:
 ```
 You flip through the diary. Most of the pages are blacked out. A few things remain:
 -"my husband's birthday is on the 4th Monday of the month this year,"
@@ -83,4 +83,36 @@ For examples of how the contents of **il** tags are edited when Items are added 
 
 To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js).
 
+### if
+Example: `<desc><s>You take a look at the seaberry plant.</s> <s>Growing on it are <il><item>SEABERRIES</item></il>.</s> <if cond="player.talent === 'Ultimate Herbalist'"><s>You think you've heard that it can cure nausea.</s></if></desc>`
 
+The **if** tag is used to modify the contents of a description before it is sent to a player. If the condition in the `cond` (condition) attribute is true, then the contents of the **if** tag will be kept in the description. If it is false, the contents will be removed. In the above example, there are two outcomes:
+* If the player inspecting this Object has the talent "Ultimate Herbalist", the condition is true, and they will be sent `You take a look at the seaberry plant. Growing on it are SEABERRIES. You think you've heard that it can cure nausea.`
+* If the player inspecting this Object doesn't have the talent "Ultimate Herbalist", the condition is false, and they will be sent `You take a look at the seaberry plant. Growing on it are SEABERRIES.`
+
+You can chain multiple `if` tags together for different outcomes. For example, in this Object description: `<desc><s>The window covers most of the wall, <if cond="let hour = new Date().getHours(); hour >= 7 && hour < 20">filling the room with sunlight.</if><if cond="let hour = new Date().getHours(); hour < 7 || hour >= 20">filling the room with moonlight.</if></s></desc>`
+* If the current time is after (or exactly) 7 AM and before 8 PM, the player inspecting this Object will be sent: `The window covers most of the wall, filling the room with sunlight.`
+* If the current time is before 7 AM or after (or exactly) 8 PM, the player inspecting this Object will be sent: `The window covers most of the wall, filling the room with moonlight.`
+
+#### Player conditionals
+The function which parses descriptions (and thus, **if** tags) has access to the player inspecting it. As a result, you can easily write descriptions that change based on a number of the player's attributes:
+* Based on the player's name: `<if cond="player.name === 'Makoto'">Your name is Makoto.</if>`
+* Based on the player's talent: `<if cond="player.talent === 'Ultimate Lucky Student'">You are the Ultimate Lucky Student.</if>`
+* Based on the player's [[intelligence stat|Player#Intelligence]]: `<if cond="player.intelligence > 7">You notice something your classmates didn't notice.</if>`
+* Based on whether a player has a given [[Status Effect]]: `<if cond="player.statusString.includes('hungry')">This food looks delicious.</if>`
+* Based on whether a player has a given [[attribute|Attributes]]: `<if cond="player.hasAttribute('no hearing')">It looks like it would make a noise, but you can't hear it.</if>`
+
+#### Container conditionals
+It also has access to the entire _container_ of the description, which is accessible with the `this` keyword. That is, if the description belongs to a [[Room]], you can write descriptions that change:
+* Based on the number of players in the room: `<if cond="this.occupants.length > 6">It's a little cramped with so many people in a room this small.</if>`
+
+If the description is an [[Object]], you can write descriptions that change:
+* Based on whether the Object's child Puzzle has been solved: `<desc><if cond="this.childPuzzle.solved === true"><s>You examine the poster.</s> <s>It looks like this: https://i.imgur.com/wtUujam.png</s></if><if cond="this.childPuzzle.solved === false"><s>It is too dark to see anything.</s></if></desc>`
+
+Note that the examples given above are not the only things you can do with the description's container; they are simply the most helpful and commonly used.
+
+
+**WARNING:** This tag has the ability to run code. In order to determine if the condition in the `cond` attribute is true, Alter Ego uses the [JavaScript eval function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval), which most programmers agree is a massive security risk. Given that the only way to run this code is to write it on the spreadsheet, write access should be given to as few people as possible. Possible malicious uses of this feature include, but are not limited to:
+* Sending Alter Ego's authentication token to the server
+* Killing a player in the game
+* Shutting down Alter Ego
