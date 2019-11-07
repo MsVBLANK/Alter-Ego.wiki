@@ -35,9 +35,17 @@ The **desc** tag is used to mark the beginning and ending of a description. It *
 ### s
 Example: `<desc><s>After leaving the PARK, you come to a crossroads.</s> <s>To your left is PATH 2.</s> <s>Straight ahead is PATH 3.</s> <s>To your right is PATH 4.</s> <s>It seems all of these roads lead you to the north side of the island.</s></desc>`
 
-The **s** tag, short for **sentence**, is used to mark the beginning and ending of a sentence. The closing tag should always go after the final punctuation mark of the sentence. There should generally be a space between the closing tag of one sentence and the opening tag of another sentence. It isn't *technically* required that every sentence be in its own **s** tag. For the most part, unless a single sentence contains other tags, such as [[item lists|#il]], the **s** tag can go around multiple sentences. For example, this would be perfectly acceptable:
+The **s** tag, short for **sentence**, is used to mark the beginning and ending of a sentence. The closing tag should always go after the final punctuation mark of the sentence. There should generally be a space between the closing tag of one sentence and the opening tag of another sentence. It isn't *technically* required that every sentence be in its own **s** tag. For the most part, unless a single sentence contains other tags, such as [item lists](#il), the **s** tag can go around multiple sentences. For example, this would be perfectly acceptable:
 
 `<desc><s>You inspect the couches. They are soft and comfortable, and each is lined with a few pillows.</s> <s>Looking underneath the cushions, you find <il><item>a GUN</item></il>.</s></desc>`
+
+### br
+The **br** tag, short for **break**, is used to divide text into multiple lines. In general, you should _never_ split the contents of a cell on the spreadsheet into multiple lines. Instead, use the **br** tag. Note that the **br** tag cannot surround text, so it must be closed in the same tag that it is opened with, like so: `<br />`. An example of the **br** tag is in this Item description: `<desc><s>You flip through the diary.</s> <s>Most of the pages are blacked out.</s> <s>A few things remain:</s><br /><s>-"my husband's birthday is on the 4th Monday of the month this year,"</s><br /><s>-"anniversary dinner went great, but my husband's birthday is in just 3 days and I don't know what to get him!"</s></desc>`. When a Player inspects this Item, it will be divided into multiple lines, displaying like so:
+```
+You flip through the diary. Most of the pages are blacked out. A few things remain:
+-"my husband's birthday is on the 4th Monday of the month this year,"
+-"anniversary dinner went great, but my husband's birthday is in just 3 days and I don't know what to get him!"
+```
 
 ### item
 Example: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a SWIMSUIT</item></il>.</s></desc>`
@@ -72,3 +80,7 @@ The primary function of the **il** tag is so Alter Ego can remove and add Items 
 Lastly, `il` tags can only be used in an [[Object]] description or a [[Puzzle]]'s "Already Solved" text. If they are inserted anywhere else, the contents will never be updated.
 
 For examples of how the contents of **il** tags are edited when Items are added or removed, see the test functions in [Tests/test_add_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_add_item.js) and [Tests/test_remove_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_remove_item.js). In each function, the `text` variable contains the original item list, and the `result` variable contains what the item list should become.
+
+To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js).
+
+
