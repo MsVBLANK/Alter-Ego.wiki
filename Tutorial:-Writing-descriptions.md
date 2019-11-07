@@ -42,7 +42,7 @@ The **s** tag, short for **sentence**, is used to mark the beginning and ending 
 ### item
 Example: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a SWIMSUIT</item></il>.</s></desc>`
 
-The **item** tag is used to mark the beginning and ending of [[Items|Item]]. In almost all cases, it must go inside an [[il tag|#il]] and contain only the Item's entire [[single containing phrase|Item#Containing-Phrase]] or a quantity plus its plural containing phrase. For example:
+The **item** tag is used to mark the beginning and ending of [[Items|Item]]. In almost all cases, it must go inside an [il tag](#il) and contain only the Item's entire [[single containing phrase|Item#Containing-Phrase]] or a quantity plus its plural containing phrase. For example:
 
 `<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>a pair of NEEDLES</item></il>.</s></desc>`
 
@@ -61,6 +61,14 @@ Example: `<desc><s>The floor beneath you is soft and earthy.</s> <s>You find <il
 
 The **il** tag, short for **item list**, is used to mark the beginning and ending of a list of Items, though it can include non-Items as well. In the example above, the set of **il** tags contains nothing. In this case, when this description is sent to a player, the entire sentence containing the pair of **il** tags will be removed. That is, the player will be sent: `The floor beneath you is soft and earthy.`
 
-The primary function of the **il** tag is so Alter Ego can remove and add Items to descriptions as players take and drop them, while making sentences that are grammatically correct.
+The primary function of the **il** tag is so Alter Ego can remove and add Items to descriptions as players take and drop them, while making sentences that are grammatically correct. For that to be possible, the grammar within an item list must be correct to begin with. In order to do that, several rules should be followed:
+* **item** tags should be wrapped around either the entire single containing phrase or plural containing phrase around that item
+* If there are two items, the item list should follow this format: `<il><item>ITEM 1</item> and <item>ITEM 2</item></il>`. That is, the word "and" should be between the two item tags.
+* If there are three or more items, the items should be comma separated, and an Oxford comma should be used before the "and" preceding the last item. That is, it should follow this format: `<il><item>ITEM 1</item>, <item>ITEM 2</item>, and <item>ITEM 3</item></il>`.
+* Periods and other sentence-ending punctuation should not placed within **il** tags.
+* If the word "is" or the word "are" is in the clause just before or just after an item list, it should be the final word or first word of the clause, respectively. This is so that Alter Ego can change them if the plurality of items changes. For example, if you have a sentence like this: `<s>There is <il><item>a PENCIL</item></il> on the desk.</s>` and a player drops another `PENCIL` Item on the desk, the sentence will become: `<s>There are <il><item>2 PENCILS</item></il> on the desk.</s>`. The same will happen if a different item is added as well. For example, if an `ERASER` Item was dropped on the desk, the sentence would become: `<s>There are <il><item>a PENCIL</item> and <item>an ERASER</item></il> on the desk.</s>`. The same happens in reverse, as well. If the second Item, whatever it may be, is removed from the desk, "are" will be changed to "is".
+* Though non-Items can be placed within **il** tags, they should follow the same grammatical rules that Items would have. For example, in the sentence `<s>The shelves are lined with <il><item>2 bags of RICE</item>, different ingredients for baking, and dough mixes</il>.</s>`, if the `RICE` Items were removed, Alter Ego would remove the Oxford comma before "dough mixes", making the sentence `<s>The shelves are lined with <il>different ingredients for baking and dough mixes</il>.</s>`.
 
-TO BE CONTINUED 
+Lastly, `il` tags can only be used in an [[Object]] description or a [[Puzzle]]'s "Already Solved" text. If they are inserted anywhere else, the contents will never be updated.
+
+For examples of how the contents of **il** tags are edited when Items are added or removed, see the test functions in [Tests/test_add_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_add_item.js) and [Tests/test_remove_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_remove_item.js). In each function, the `text` variable contains the original item list, and the `result` variable contains what the item list should become.
