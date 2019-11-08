@@ -23,11 +23,37 @@ This is the name of the folder that contains functions that aren't exclusive to 
 ### testsDir
 This is the name of the folder that contains all of Alter Ego's test functions. This generally shouldn't be changed.
 
+## Movement data
+These two settings affect player movement.
+
+### metersPerPixel
+This is how many meters are represented by a single pixel on your [[Map]]. When calculating the amount of time it takes a player to move from one room to another, Alter Ego needs to convert the distance between the two rooms from pixels to meters. In order to set this properly, find a part of your map with a standard size (for example, a basketball court must be 28 x 15 meters according to the International Basketball Federation). Divide its length in meters by the number of pixels making up that length. The result should go here.
+
+### staminaUseRate
+This is used to calculate how much stamina a player will lose every 1/10th of a second they are moving. You can change this to be higher or lower, depending on how quickly you want players to lose stamina, but it should always be a negative number.
+
 ## Default player data
 All of the settings in this section will be uploaded to the [[Players sheet|Spreadsheet#Players]] when the startgame timer ends. They can be changed to suit each individual player on the spreadsheet itself before all game data is loaded for the first time. 
 
-### defaultClueLevel
-This is an integer that indicates what the default clue level for each player will be. This should usually be set to `1`.
+### defaultStats
+These are the default [[stats|Player#Stats]] a player will have. These should generally be changed on the spreadsheet to suit each individual player before the game is officially started.
+
+#### strength
+The [[strength stat|Player#Strength]] currently has no use.
+
+#### intelligence
+The [[intelligence stat|Player#Intelligence]] isn't used by Alter Ego's internal code, however it can be used in [[if conditionals|Tutorial:-Writing-descriptions#if]] to alter what a player sees when inspecting various things. This is most helpful for investigations.
+
+#### dexterity
+The [[dexterity stat|Player#Dexterity]] currently has no use.
+
+#### speed
+The [[speed stat|Player#Speed]] is used to calculate how quickly a player can move from one room to another. The base formula for calculating their rate of movement (without factoring in slope) is:
+
+`Rate (m/ms) = 0.0183 * speed^2 + 0.005 * speed + 0.916`
+
+#### stamina
+The [[stamina stat|Player#Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect]]. 
 
 ### defaultLocation
 This is the name of the [[Room]] that all players will start in at the beginning of the game.
@@ -51,11 +77,11 @@ This is an integer that indicates the highest possible number for a standard die
 ### defaultDropObject
 This is the name of the [[Object]] in each room that players will drop Items on if they don't specify one themselves. Every Room must have an Object with this name capable of holding Items.
 
-### classTrialStatus
-This is the name of a Status Effect that all players will be inflicted with should a [[moderator|Moderator]] begin a [[class trial|Class trial]]. The default is `restricted`, however this can be any Status Effect or even an empty string, in which case no Status Effect will be inflicted.
-
 ### autoDeleteWhisperChannels
 This is a Boolean value that determines whether or not [[Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
+
+### queueInterval
+This is how often, in seconds, Alter Ego should update the spreadsheet with any necessary changes. The default is `30`.
 
 ## Bot activities
 These are Discord user activities that Alter Ego will set for itself at certain times. They each have two options:
