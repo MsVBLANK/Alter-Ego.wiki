@@ -135,3 +135,53 @@ The function which parses descriptions also has access to the entire game. This 
 * Indicate if a Puzzle is solved or not when there are several Puzzles with the desired name in different rooms: `<desc><s>You step onto the bridge from the BOTANICAL GARDEN.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'LOCK' && puzzle.location.name === 'bridge').solved === true"><s>A mysterious CAVE is behind where the waterfall used to be.</s></if><if cond="game.puzzles.find(puzzle => puzzle.name === 'LOCK' && puzzle.location.name === 'bridge').solved === false"><s>A WATERFALL roars right next to the bridge as you enter, spraying you with a cool mist.</s></if> <s>The bridge arches up slightly over a beautiful lake, and in the middle of the bridge is a GAZEBO.</s> <s>The other end leads to a GREENHOUSE.</s></desc>`
 * Indicate which Puzzle of a pair is currently solved: `<desc><s>The terminal appears to control the heat sensor for the freezer.</s> <s>It has two buttons: the OFF BUTTON and the ON BUTTON.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'OFF BUTTON').solved === true"><s>The sensor is already off.</s></if><if cond="game.puzzles.find(puzzle => puzzle.name === 'ON BUTTON').solved === true"><s>The sensor is currently on.</s></if></desc>`
 * Indicate if there are players in a given Room: `<desc><s>You look through the peephole.</s> <if cond="let room = game.rooms.find(room => room.name === 'hall-1'); room.occupants.length > 0"><s>There's someone in the hall outside.</s></if><if cond="let room = game.rooms.find(room => room.name === 'hall-1'); room.occupants.length === 0"><s>You don't see anyone in the hall.</s></if></desc>`
+
+***
+
+### var
+Example: `<desc><if cond="this.childPuzzle.solved === true"><var v="this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>The locker is locked with a combination LOCK.</s> <s>It seems someone scribbled on the front with marker: xyz.</s> <s>What's that supposed to mean?</s></if></desc>`
+
+> **WARNING:** This tag has the ability to run code. Alter Ego uses the [JavaScript eval function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) to interpret the data given in the `v` attribute, which most programmers agree is a massive security risk. Given that the only way to run this code is to write it on the spreadsheet, write access should be given to as few people as possible. Possible malicious uses of this feature include, but are not limited to:
+> * Sending Alter Ego's authentication token to the server
+> * Killing a player in the game
+> * Shutting down Alter Ego
+
+The **var** tag is used to insert data from the game. The data in question is stored in the `v` (variable) attribute. In the above example, the `this.childPuzzle.alreadySolvedDescription` is: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a FIRST AID KIT</item>, <item>a bottle of PAINKILLERS</item>, <item>a PILL BOTTLE</item>, and <item>an OLD KEY</item></il>.</s></desc>`. Thus, if the child puzzle is solved, the player will be sent:
+
+`You open the locker. Inside, you find a FIRST AID KIT, a bottle of PAINKILLERS, a PILL BOTTLE, and an OLD KEY.`
+
+Note that the **var** tag cannot surround text, so it must be closed in the same tag that it is opened with, like so: `<var v="some variable" />`.
+
+The **var** tag is incredibly useful due to its flexibility for writing dynamic descriptions. Here are just a few common uses for it:
+
+#### Indicating Puzzle status
+One of the **var** tag's most common uses is changing the description of an Object or something else based on the solved status of a Puzzle. Here are a few examples:
+* Indicating what items are inside the Object's `childPuzzle`: `<desc><s>You examine the table.</s> <s>Looking closely, you can see that it's not a table at all, but a chest!</s> <if cond="this.childPuzzle.solved === true"><s>It looks like it requires an old key to open, but it seems to be unlocked.</s> <var v=" this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>It looks like it requires an old key to open.</s></if></desc>`
+   * `this.childPuzzle.alreadySolvedDescription`: `<desc><s>You open the chest.</s> <s>Inside, you find <il><item>a bottle of PEPSI</item>, <item>a ROPE</item>, and <item>a KNIFE</item></il>.</s></desc>`
+   * Parsed description if `this.childPuzzle.solved === true`: `You examine the table. Looking closely, you can see that it's not a table at all, but a chest! It looks like it requires an old key to open, but it seems to be unlocked. You open the chest. Inside, you find a bottle of PEPSI, a ROPE, and a KNIFE.`
+   * Parsed description if `this.childPuzzle.solved === false`: `You examine the table. Looking closely, you can see that it's not a table at all, but a chest! It looks like it requires an old key to open.`
+* Replace the entire description with `childPuzzle.alreadySolvedDescription`: `<desc><if cond="this.childPuzzle.solved === true"><var v="this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>The computer is asking for a password.</s></if></desc>`
+   * `this.childPuzzle.alreadySolvedDescription`: `<desc><s>The computer is logged in.</s> <s>There's no Internet connection, but it seems whoever was using this computer left a saved EMAIL open.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'DETONATOR').solved === false"><s>There's also a program called DETONATOR open.</s></if></desc>`
+   * Parsed description if `this.childPuzzle.solved === true`: `The computer is logged in. There's no Internet connection, but it seems whoever was using this computer left a saved EMAIL open. There's also a program called DETONATOR open.`
+   * Parsed description if `this.childPuzzle.solved === false`: `The computer is asking for a password.`
+
+#### Indicate Item uses
+Another very useful feature of the **var** tag is indicating how many uses a particular Item has left. Here are a few examples:
+* `<desc><s>This is a gallon-sized jug of orange juice.</s> <s>It's pulp-free.</s> <if cond="this.uses > 0 && this.uses < 6"><s>It's about <var v="this.uses" />/6th full.</s></if><if cond="this.uses === 0"><s>It's empty.</s></if></desc>`
+   * Parsed description if this Item has 6 or more uses left: `This is a gallon-sized jug of orange juice. It's pulp-free.`
+   * Parsed description if this Item has (for example) 1 use left: `This is a gallon-sized jug of orange juice. It's pulp-free. It's about 1/6th full.`
+   * Parsed description if this Item has 0 uses left: `This is a gallon-sized jug of orange juice. It's pulp-free. It's empty.`
+* `<desc><s>It's a bag of frozen chicken nuggets.</s> <s>Sadly, they don't come in fun shapes.</s> <if cond="this.uses > 0"><s>It looks like there are enough in here for <var v="this.uses" /> serving<if cond="this.uses > 1">s</if>, though.</s></if><if cond="this.uses === 0"><s>It's empty.</s></if></desc>`
+   * Parsed description if this Item has (for example) 3 uses left: `It's a bag of frozen chicken nuggets. Sadly, they don't come in fun shapes. It looks like there are enough in here for 3 servings, though.`
+   * Parsed description if this Item has 1 use left: `It's a bag of frozen chicken nuggets. Sadly, they don't come in fun shapes. It looks like there are enough in here for 1 serving, though.`
+   * Parsed description if this Item has 0 uses left: `It's a bag of frozen chicken nuggets. Sadly, they don't come in fun shapes. It's empty.`
+* `<desc><s>It's a box of fish sticks.</s> <if cond="this.uses > 0"><s>These look delicious.</s> <s>You should cook them in the oven before eating them, though.</s> <s>There are about <var v="this.uses * 8" /> fish sticks inside.</s></if><if cond="this.uses === 0"><s>It's empty.</s></if></desc>`
+   * Parsed description if this Item has (for example) 6 uses left: `It's a box of fish sticks. These look delicious. You should cook them in the oven before eating them, though. There are about 48 fish sticks inside.`
+   * Parsed description if this Item has (for example) 1 use left: `It's a box of fish sticks. These look delicious. You should cook them in the oven before eating them, though. There are about 8 fish sticks inside.`
+   * Parsed description if this Item has 0 uses left: `It's a box of fish sticks. It's empty.`
+
+#### Other uses
+Because the **var** tag is able to access all of the game's data, it has many more uses. Here are just a few:
+* Indicate which players are in another room: `<desc><s>You look through the window into the pool room below.</s> <s>On the right side of the room you see an Olympic-size swimming pool and on the left is a larger recreational pool, surrounded by a number of beach chairs.</s> <if cond="game.rooms.find(room => room.name === 'rec-pool').occupantsString !== ''"><s>You think you see <var v="game.rooms.find(room => room.name === 'rec-pool').occupantsString" /> down there.</s></if></desc>`
+* Use the player's name: `<desc><s>You look in the mirror.</s> <s>It's you.</s> <s><var v="player.name" /></s></desc>`
+* Indicate the password to an Object's `childPuzzle`: `<desc><s>You examine the safe.</s> <s>It comes equipped with a small screen and a miniature keyboard.</s> <if cond="this.childPuzzle.solved === true"><s>It's currently unlocked.</s> <var v="this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>It seems to require a password to unlock.</s> <s><if cond="player.name === 'Nero'">You, of course, know that the password is <var v="this.childPuzzle.solution" />.</if></s></if></desc>`
