@@ -1,3 +1,5 @@
+> **WARNING:** This article is out of date.
+
 An **Object** is a data structure in the [[Neo World Program]]. It represents a fixed structure within a [[Room]]. Their primary purpose is to allow players to learn more about the Room and add flavor to the [[map|Map]].
 
 ## Characteristics
