@@ -96,7 +96,7 @@ To test that you've formatted item lists correctly, use the `add` and `remove` f
 ### if
 Example: `<desc><s>You take a look at the seaberry plant.</s> <s>Growing on it are <il><item>SEABERRIES</item></il>.</s> <if cond="player.talent === 'Ultimate Herbalist'"><s>You think you've heard that it can cure nausea.</s></if></desc>`
 
-> **WARNING:** This tag has the ability to run code. In order to determine if the condition in the `cond` attribute is true, Alter Ego uses the [JavaScript eval function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval), which most programmers agree is a massive security risk. Given that the only way to run this code is to write it on the spreadsheet, write access should be given to as few people as possible. Possible malicious uses of this feature include, but are not limited to:
+> **WARNING:** This tag has the ability to run code. In order to determine if the condition in the `cond` attribute is true, Alter Ego uses the [JavaScript eval function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval), which most programmers agree is a massive security risk. Given that the only way to insert code is to write it on the spreadsheet, write access should be given to as few people as possible. Possible malicious uses of this feature include, but are not limited to:
 > * Sending Alter Ego's authentication token to the server
 > * Killing a player in the game
 > * Shutting down Alter Ego
@@ -141,7 +141,7 @@ The function which parses descriptions also has access to the entire game. This 
 ### var
 Example: `<desc><if cond="this.childPuzzle.solved === true"><var v="this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>The locker is locked with a combination LOCK.</s> <s>It seems someone scribbled on the front with marker: xyz.</s> <s>What's that supposed to mean?</s></if></desc>`
 
-> **WARNING:** This tag has the ability to run code. Alter Ego uses the [JavaScript eval function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) to interpret the data given in the `v` attribute, which most programmers agree is a massive security risk. Given that the only way to run this code is to write it on the spreadsheet, write access should be given to as few people as possible. Possible malicious uses of this feature include, but are not limited to:
+> **WARNING:** This tag has the ability to run code. Alter Ego uses the [JavaScript eval function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) to interpret the data given in the `v` attribute, which most programmers agree is a massive security risk. Given that the only way to insert code is to write it on the spreadsheet, write access should be given to as few people as possible. Possible malicious uses of this feature include, but are not limited to:
 > * Sending Alter Ego's authentication token to the server
 > * Killing a player in the game
 > * Shutting down Alter Ego
