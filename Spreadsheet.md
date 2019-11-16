@@ -1,3 +1,5 @@
+> **WARNING:** This article is out of date.
+
 In the Neo World Program, all of the [[map|Map]] data is stored on a Google Sheet. There are a number of reasons for this:
 1. It allows multiple [[moderators|Moderator]] to collaborate and develop the map together.
 1. It requires the data be organized in a consistent way which is easily readable by a bot such as Alter Ego.
