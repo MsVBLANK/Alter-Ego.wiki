@@ -1,3 +1,5 @@
+> **WARNING:** This article is out of date.
+
 A **Room** is a data structure in the [[Neo World Program]]. It represents a room that players can move to.
 
 ## Characteristics
