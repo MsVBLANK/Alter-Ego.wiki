@@ -28,3 +28,10 @@ Discord servers have a number of limits. Many of them are listed on [this page](
    * If a description (without formatting characters) is longer than 2,000 characters, Alter Ego will not be able to send it to a [[Player]].
 * Username/nickname: **32 characters**.
    * A Player's name must be 32 characters or fewer.
+
+Another limit involves the **Read Message History** permission. When a member doesn't have this permission (which is recommended for the Neo World Program), they will not be able to see messages sent any time they didn't have permission to read a channel during their current Discord session. A Discord session can loosely be defined as the period of time starting when a member opens the Discord application and ending when they close it. This can mean different things depending on what version of the Discord application the user is using:
+* On the Discord desktop app, a session ends when the user closes the app, refreshes the app, puts their computer into sleep mode, or turns off their computer.
+* On the Discord browser app, a session ends when the user closes the tab, refreshes the page, puts their computer into sleep mode, or turns off their computer.
+* On the Discord mobile app,
+
+## Known bugs
