@@ -30,8 +30,10 @@ Discord servers have a number of limits. Many of them are listed on [this page](
    * A Player's name must be 32 characters or fewer.
 
 Another limit involves the **Read Message History** permission. When a member doesn't have this permission (which is recommended for the Neo World Program), they will not be able to see messages sent any time they didn't have permission to read a channel during their current Discord session. A Discord session can loosely be defined as the period of time starting when a member opens the Discord application and ending when they close it. This can mean different things depending on what version of the Discord application the user is using:
-* On the Discord desktop app, a session ends when the user closes the app, refreshes the app, puts their computer into sleep mode, or turns off their computer.
-* On the Discord browser app, a session ends when the user closes the tab, refreshes the page, puts their computer into sleep mode, or turns off their computer.
-* On the Discord mobile app,
+* On the Discord desktop app, a session ends when the user logs out, closes the app, refreshes the app, puts their computer into sleep mode, or turns off their computer.
+* On the Discord browser app, a session ends when the user logs out, closes the tab, refreshes the page, closes their browser, or puts their computer into sleep mode.
+* On the Discord mobile app, a session ends when the user logs out, closes the app, locks their device, or turns off their device. The session may also end when the user switches to a different app, though this depends on what operating system the device uses and how long the Discord app is inactive.
+
+When a session ends, all messages that a user without the Read Message History permission was previously able to read will disappear when the user opens Discord again. For this reason, the best experience the Discord desktop app provides the best experience when playing the Neo World Program because it most easily retains a session. The Discord browser app also works somewhat well for this purpose. However, using the Discord mobile app to play the Neo World Program is _severely_ not recommended. Unless the user keeps the app open constantly, never switches to another app, and never locks their device, a continuous session cannot be guaranteed, and thus the message history they have access to will clear _very_ frequently. If you would like to see this issue resolved, [upvote this thread in the Discord Feedback forums](https://support.discordapp.com/hc/en-us/community/posts/360046946331-Change-read-message-history-permission).
 
 ## Known bugs
