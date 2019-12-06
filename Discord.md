@@ -1,7 +1,7 @@
 **Discord** is a free voice and text chat program that's designed for gamers. Due to many of its features, [[Alter Ego]] was designed specifically to use it via the [discord.js API](https://discord.js.org/#/).
 
 ## Features
-Discord members congregate in _servers_. Servers may be publicly accessible or open only to members who are sent an invite link to that serer. Further, text and voice chat can take place in different _channels_ in a server. Within a server, different members may be granted specific permissions. Permissions exist to give members the ability do several different things, including:
+Discord members congregate in _servers_. Servers may be publicly accessible or open only to members who are sent an invite link to that serer. Further, text and voice chat can take place in different _channels_ in a server. Within a server, different members may be granted specific permissions. These permissions can be given to specific _roles_ or assigned to members on a channel by channel basis. Permissions exist to give members the ability do several different things, including:
 * Create and delete channels.
 * Grant and revoke permissions to specific members.
 * Kick and ban members from the server.
@@ -13,4 +13,18 @@ Discord members congregate in _servers_. Servers may be publicly accessible or o
 
 In every channel, a member list is displayed on the right-hand size which displays all of the members that can read that channel. Members can be in a server without having a Discord account using the Discord browser app, however these members will cease to exist after they exit the app. With a Discord account, members can be in a server indefinitely, even when they're offline.
 
-Discord members can also direct message each other.
+Discord members can also direct message each other outside of a server. They can create group DMs as well.
+
+## Neo World Program
+This section lists how Discord is used to facilitate the [[Neo World Program]].
+
+## Limitations
+Discord servers have a number of limits. Many of them are listed on [this page](https://discordia.me/en/server-limits), but the following are relevant to Alter Ego and the Neo World Program:
+* A server can have _at most_ **500 channels** - text, voice, and categories combined. Once 500 channels are reached, no more channels can be created.
+   * Because each [[Room]] is represented by its own channel, and because there are 10 channels (including categories) minimum that Alter Ego requires outside of Room and [[Whisper]] channels, a single game can have _at most_ about **440 Rooms**. This number would consist of 8 categories for Rooms, each containing 50 channels, as well as a 9th category containing only 31 channels. Theoretically, a single game could have up to **491 Rooms**, but only if Whispers are disabled and the Whisper category is deleted.
+* A channel category can have _at most_ **50 channels** - text and voice combined. Once 50 channels are reached, no more channels can be created in the category.
+   * If a game has more than 50 Rooms, additional Room categories will have to be created.
+* Message limit: **2,000 characters**. (note: user/channel/role mentions and emojis contain more characters than are shown)
+   * If a description (without formatting characters) is longer than 2,000 characters, Alter Ego will not be able to send it to a [[Player]].
+* Username/nickname: **32 characters**.
+   * A Player's name must be 32 characters or fewer.
