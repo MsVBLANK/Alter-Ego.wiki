@@ -17,11 +17,11 @@ Alter Ego requires a few dependencies in order to run properly. These are things
 
 First, open the Node.js command prompt. It should look like this:
 
-![](https://i.imgur.com/XCTW4B8.png)
+![](https://i.imgur.com/hILAAyG.png)
 
 Now run the command `cd <the directory you installed Alter Ego in>`. It will take you to that directory. It should look something like this:
 
-![](https://i.imgur.com/z1tVV8H.png)
+![](https://i.imgur.com/uwT7YRM.png)
 
 Now that you're in the directory of Alter Ego, run this command: `npm install`. This will automatically install all of the required dependencies.
 
@@ -334,6 +334,6 @@ The last thing you must do before you can run Alter Ego is configure the setting
 ## Step 15: Run Alter Ego
 Finally, you can run Alter Ego. In the Node.js terminal, run `node bot.js`. If you did everything right, this is what you'll see:
 
-![](https://i.imgur.com/zocTMus.png)
+![](https://i.imgur.com/KoETySR.png)
 
 You can now use Alter Ego to run a game of the Neo World Program. Good luck!
