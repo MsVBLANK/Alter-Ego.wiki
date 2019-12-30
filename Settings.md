@@ -102,52 +102,52 @@ This is the activity that Alter Ego will set for itself when it comes online in 
 This is the activity that Alter Ego will set for itself when a game has begun. Its default activity will display as `Streaming Neo World Program`. Alter Ego's status will be set to Online, however if a valid URL is set, it will appear to be streaming.
 
 ## Role IDs
-In order to copy a role ID, make sure your Discord account has [[Developer Mode|Installation-and-setup#enable-developer-mode]] enabled. Mention a role by typing `@(Role name)` on Discord, but place a `\` before the `@` symbol. When you send the message, the role will display its ID, which is a string of numbers.
+In order to copy a role ID, make sure your Discord account has [[Developer Mode|Tutorial:-Installation-and-setup#enable-developer-mode]] enabled. Mention a role by typing `@(Role name)` on Discord, but place a `\` before the `@` symbol. When you send the message, the role will display its ID, which is a string of numbers.
 
 ### testerRole
-This should be the ID of the [[Tester role|Installation-and-setup#tester]] in quotes.
+This should be the ID of the [[Tester role|Tutorial:-Installation-and-setup#tester]] in quotes.
 
 ### eligibleRole
-This should be the ID of the [[Eligible role|Installation-and-setup#eligible]] in quotes.
+This should be the ID of the [[Eligible role|Tutorial:-Installation-and-setup#eligible]] in quotes.
 
 ### playerRole
-This should be the ID of the [[Player role|Installation-and-setup#player]] in quotes.
+This should be the ID of the [[Player role|Tutorial:-Installation-and-setup#player]] in quotes.
 
 ### headmasterRole
-This should be the ID of the [[Headmaster role|Installation-and-setup#headmaster]] in quotes.
+This should be the ID of the [[Headmaster role|Tutorial:-Installation-and-setup#headmaster]] in quotes.
 
 ### moderatorRole
-This should be the ID of the [[Moderator role|Installation-and-setup#moderator]] in quotes.
+This should be the ID of the [[Moderator role|Tutorial:-Installation-and-setup#moderator]] in quotes.
 
 ### deadRole
-This should be the ID of the [[Dead role|Installation-and-setup#dead]] in quotes.
+This should be the ID of the [[Dead role|Tutorial:-Installation-and-setup#dead]] in quotes.
 
 ### spectatorRole
-This should be the ID of the [[Spectator role|Installation-and-setup#spectator]] in quotes.
+This should be the ID of the [[Spectator role|Tutorial:-Installation-and-setup#spectator]] in quotes.
 
 ## Category and channel IDs
 In order to copy a category or channel ID, right click on it in the channel list and click **Copy ID**.
 
 ### roomCategories
-This is a list of all [[room category IDs|Installation-and-setup#category-rooms]]. They can be separated by commas, spaces, or anything else, but it should all be a single string.
+This is a list of all [[room category IDs|Tutorial:-Installation-and-setup#category-rooms]]. They can be separated by commas, spaces, or anything else, but it should all be a single string.
 
 ### whisperCategory
-This should be the ID of the [[Whisper category|Installation-and-setup#category-whispers]] in quotes.
+This should be the ID of the [[Whisper category|Tutorial:-Installation-and-setup#category-whispers]] in quotes.
 
 ### testingChannel
-This should be the ID of the [[testing channel|Installation-and-setup#channel-testing]] in quotes.
+This should be the ID of the [[testing channel|Tutorial:-Installation-and-setup#channel-testing]] in quotes.
 
 ### generalChannel
-This should be the ID of the [[general channel|Installation-and-setup#channel-general]] in quotes.
+This should be the ID of the [[general channel|Tutorial:-Installation-and-setup#channel-general]] in quotes.
 
 ### announcementChannel
-This should be the ID of the [[announcements channel|Installation-and-setup#channel-announcements]] in quotes.
+This should be the ID of the [[announcements channel|Tutorial:-Installation-and-setup#channel-announcements]] in quotes.
 
 ### commandChannel
-This should be the ID of the [[bot-commands channel|Installation-and-setup#channel-bot-commands]] in quotes.
+This should be the ID of the [[bot-commands channel|Tutorial:-Installation-and-setup#channel-bot-commands]] in quotes.
 
 ### logChannel
-This should be the ID of the [[bot-log channel|Installation-and-setup#channel-bot-log]] in quotes.
+This should be the ID of the [[bot-log channel|Tutorial:-Installation-and-setup#channel-bot-log]] in quotes.
 
 ## Spreadsheet IDs
 A Google Sheets URL contains two IDs. The first is the ID of the entire spreadsheet itself. The second is the ID of the individual sheet currently open in the spreadsheet. You can retrieve the ID of either by copying them from the URL. The format is as follows:
