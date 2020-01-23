@@ -11,7 +11,7 @@ Discord members congregate in _servers_. Servers may be publicly accessible or o
 * Read the message history of a channel.
 * And many more.
 
-In every channel, a member list is displayed on the right-hand size which displays all of the members that can read that channel. Members can be in a server without having a Discord account using the Discord browser app, however these members will cease to exist after they exit the app. With a Discord account, members can be in a server indefinitely, even when they're offline.
+In every channel, a member list is displayed on the right-hand side which displays all of the members that can read that channel. Members can be in a server without having a Discord account using the Discord browser app, however these members will cease to exist after they exit the app. With a Discord account, members can be in a server indefinitely, even when they're offline.
 
 Discord members can also direct message each other outside of a server. They can create group DMs as well.
 
