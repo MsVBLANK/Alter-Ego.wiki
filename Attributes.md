@@ -19,7 +19,7 @@ This page details all attributes that can be applied to a status effect and what
 * `hidden`
    * Narrations regarding the player will not be sent to the room channel they inhabit. Player cannot be whispered to or stolen from. Player will not appear in the list of occupants when a player with the `see occupants` attribute enters the room.
 * `concealed`
-   * Replaces the player's display name with "A masked figure". Player cannot be whispered to or stolen from.
+   * Replaces the player's display name with "A masked figure". Player cannot be whispered to.
 * `no speech`
    * Any message the player sends to a room or whisper channel will be deleted.
 * `no hearing`
