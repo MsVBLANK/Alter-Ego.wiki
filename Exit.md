@@ -36,10 +36,32 @@ This is the Z coordinate of the Exit.
 * Spreadsheet label: **Unlocked?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.unlocked`
 
+This indicates whether the Exit is unlocked or not. If this is `true`, then [[Players||Player]] can travel through this Exit. If it is `false`, then the Player will simply be told that the Exit is locked.
+
 ### Destination
+* Spreadsheet label: **Leads To**
+* Class attribute: [[Room]] `this.dest`
+
+This is the Room that the Exit leads to. When a Player travels through this Exit, their permission to view the channel of their current Room will be revoked and they will then be given permission to view the channel associated with the Exit's destination. Needless to say, when entering a destination on the spreadsheet, it must match the name of the desired Room exactly.
 
 ### Link
+* Spreadsheet label: **From**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.link`
+
+This is the name of the Exit in the destination Room that this Exit leads to. That Exit must also have this Exit as its link. That is, Exits must link back to one another in both directions. For example, in a set of two Rooms, each with one Exit only, their Exit tables must look like this:
+
+| Room Name | Exit | Leads To | From |
+| --------- | ---- | -------- | ---- |
+| room-1    | DOOR | room-2   | EXIT |
+| room-2    | EXIT | room-1   | DOOR |
 
 ### Description
+* Spreadsheet label: **Description**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
+
+This is the description of the Room coming from this Exit. That is, when a Player enters a Room from this Exit, they will receive a parsed version of this string. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information. Note that [[Items|Item]] can be listed in an Exit description, however once they are taken, they cannot be put back, and they will be removed from all Exits in the Room simultaneously.
 
 ### Row
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
+
+This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of this Exit in a Room.
