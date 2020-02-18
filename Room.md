@@ -1,4 +1,4 @@
-A **Room** is a data structure in the [[Neo World Program]]. It represents a room that players can move to.
+A **Room** is a data structure in the [[Neo World Program]]. It represents a room that [[Players|Player]] can move to.
 
 ## Attributes
 Despite being the basis of the Neo World Program game, Rooms have relatively few attributes. Note that if an attribute is _internal_, that means it only exists within the [Room class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Room.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
@@ -12,7 +12,7 @@ This is the name of the Room. Unlike the name attribute in most other data struc
 ### Channel
 * Class attribute: [TextChannel](https://discord.js.org/#/docs/main/stable/class/TextChannel) `this.channel`
 
-This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will attempt to find the channel whose name matches the name of the Room. By making the channel a persistent internal attribute, Alter Ego can perform many operations more easily, such as adding a player to the Room's channel. It should be noted that even if a Room's channel is not part of a [[room category|Settings#roomcategories]], [[Players|Player]] will still be added to the channel when moving to its associated Room and  [[Narrations|Narration]] will still be sent to the channel, but [[commands]] and [[dialog]] sent to that channel will not be passed through the [commandHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) and [dialogHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/dialogHandler.js) modules, respectively.
+This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will attempt to find the channel whose name matches the name of the Room. By making the channel a persistent internal attribute, Alter Ego can perform many operations more easily, such as adding a Player to the Room's channel. It should be noted that even if a Room's channel is not part of a [[room category|Settings#roomcategories]], Players will still be added to the channel when moving to its associated Room and  [[Narrations|Narration]] will still be sent to the channel, but [[commands]] and [[dialog]] sent to that channel will not be passed through the [commandHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) and [dialogHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/dialogHandler.js) modules, respectively.
 
 ### Number of Exits
 * Spreadsheet label: **No. Exits**
@@ -23,7 +23,7 @@ This is an external attribute that Alter Ego doesn't store in the Room class. It
 * Spreadsheet labels: **Exits**, **X**, **Y**, **Z**, **Unlocked?**, **Leads To**, **From**, **Room Description**
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Exit]]> `this.exit`
 
-This is a list of Exits in the Room. All Rooms that can be accessed via a given Room's Exits are considered **adjacent** to the given Room, meaning a player can freely travel to them. For more information, see the article on [[Exits|Exit]].
+This is a list of Exits in the Room. All Rooms that can be accessed via a given Room's Exits are considered **adjacent** to the given Room, meaning a Player can freely travel to them. For more information, see the article on [[Exits|Exit]].
 
 ### Room Description
 * Spreadsheet label: **Room Description**
