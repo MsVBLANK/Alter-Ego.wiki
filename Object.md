@@ -1,35 +1,54 @@
-> **WARNING:** This article is out of date.
+An **Object** is a data structure in the [[Neo World Program]]. It represents a fixed structure within a [[Room]] that cannot be taken or moved by a [[Player]]. Their primary purpose is to provide additional details about the things inside of a Room. Note that these are not to be confused with JavaScript's [Object data type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object). 
 
-An **Object** is a data structure in the [[Neo World Program]]. It represents a fixed structure within a [[Room]]. Their primary purpose is to allow players to learn more about the Room and add flavor to the [[map|Map]].
-
-## Characteristics
-Objects have a number of characteristics. Although their behavior is relatively static, they are capable of quite a few things.
+## Attributes
+Objects have relatively few attributes. Although their behavior is mostly static, they are capable of quite a few things. Note that if an attribute is _internal_, that means it only exists within the [Object class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Object.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
 
 ### Name
-This is the name of the Object. This must be in all uppercase letters. Spaces are allowed, but there must be no special characters such as apostrophes.
+* Spreadsheet label: **Object Name**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
+
+This is the name of the Object. All letters should be capitalized, and spaces and apostrophes are allowed. Note that multiple Objects can have the same name, so long as they are in different Rooms.
 
 ### Location
-This is the name of the Room the Object can be found in. This must match the Room's name exactly.
+* Spreadsheet label: **Location**
+* Class attribute: [[Room]] `this.location`
+
+This is the Room the Object can be found in. This must match the Room's name exactly on the spreadsheet.
 
 ### Accessible
-This is a simple [Boolean value](https://en.wikipedia.org/wiki/Boolean_data_type) indicating whether the Object can currently be used or not. If this is `True`, then players can inspect the Object, among other things. If it is `False`, Alter Ego will act is if the Object doesn't exist when a player tries to interact with it in any way.
+* Spreadsheet label: **Accessible?**
+* Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.accessible`
 
-### Requires
-This is the name of a [[Puzzle]] that is associated with the Object, if any. If this is not blank, then any [[Items|Item]] contained within the Object will technically be contained within the associated Puzzle. This allows Items to be made inaccessible until the given Puzzle is solved, while also allowing players to take and drop Items from/into the Object if the associated Puzzle is solved.
+This is a simple Boolean value indicating whether the Object can currently be interacted with or not. If this is `true`, then players can inspect the Object, among other things. If it is `false`, Alter Ego will act is if the Object doesn't exist when a player tries to interact with it in any way.
 
-### Is Hiding Spot 
-This is another Boolean value indicating whether the Object is a hiding spot or not. If this is `True`, then a player can hide within the Object and will be removed from the Room channel. If this is `False`, the Object cannot be used as a hiding spot. For more information, see the article on [[hiding|Hiding]].
+### Child Puzzle Name
+* Spreadsheet label: **Child Puzzle**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.childPuzzleName`
+
+This is the name of a [[Puzzle]] that is associated with the Object, if any. The child Puzzle must be in the same room as the Object referencing it. If the name of a Puzzle is supplied, then any [[Items|Item]] contained within the Object will technically be contained within the child Puzzle. This allows Items to be made inaccessible until the child Puzzle is solved, while also allowing players to take and drop Items from/into the Object if the child Puzzle is solved. Additionally, when an Object containing Items is assigned a child Puzzle, the [[item list|Tutorial:-Writing-descriptions#il]] must be in the child Puzzle's [[already solved description|Puzzle#already-solved-description]]. If no child Puzzle is needed, this cell can simply be left blank on the spreadsheet.
+
+### Child Puzzle
+* Class attribute: [[Puzzle]] `this.childPuzzle`
+
+This is an internal attribute which simply contains a reference to the actual Puzzle object whose name matches `this.childPuzzleName` and whose location is the same as the Object. If no child Puzzle name is given, this will be `null` instead.
+
+### Is Hiding Spot
+* Spreadsheet label: **Hiding Spot?**
+* Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.isHidingSpot`
+
+This is another Boolean value indicating whether the Object is a hiding spot or not. If this is `true`, then a player can hide within the Object and will be removed from the Room channel. If this is `false`, the Object cannot be used as a hiding spot. For more information, see the article on [[hiding|Hiding]].
 
 ### Preposition
-This characteristic is a single word that performs two functions:
+* Spreadsheet label: **Preposition**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.preposition`
+
+This attribute is a string that performs two functions:
 1. It determines whether or not the Object can contain Items. If it is blank, players cannot take Items from or drop Items into the Object. If it is not blank, then they can.
 1. When a Player drops a non-discreet Item into the Object, Alter Ego will [[narrate|Narration]] them doing so using this preposition. For example, if the player Nero drops an Item named SWORD into an Object named CABINET whose preposition is "in", Alter Ego will send "Nero puts a SWORD in the CABINET." to CABINET's Room channel.
 
+Note that a preposition can be multiple words, however care should be taken to ensure that the Narration Alter Ego sends will make grammatical sense. For example, if in the above example, Nero instead dropped the SWORD into an Object named DESK a preposition of "on top" would result in the strange sentence "Nero puts a SWORD on top the DESK." A preposition of "on top of" or just simply "on" would result in a better sentence.
+
 ### Row
-This is an internal characteristic that is only indirectly stored on the spreadsheet. This is the row number of the Object's spreadsheet entry. Alter Ego uses this data to determine which row of the Objects spreadsheet contains the [formatted](#formatted-description) and [parsed](#parsed-description) descriptions for the given Object.
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
 
-### Formatted description
-This is an external characteristic that is only stored on the spreadsheet. This is the description of the Object with any [[formatting|Formatting]] characters that allow Alter Ego to edit it. This is used any time a player takes an Item from or drops an Item into the Object. Alter Ego will pass the description into the parsing module, which will remove or add the Item from the formatted description and return both the formatted and parsed versions of the new description. Then, both versions of the description will be updated on the spreadsheet.
-
-### Parsed description
-This is an external characteristic that is only stored on the spreadsheet. This is the description of the Object with any formatting characters removed. This is what is sent to a player when they inspect the Object.
+This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Object.
