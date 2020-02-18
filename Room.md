@@ -29,9 +29,9 @@ This is a list of Exits in the Room. All Rooms that can be accessed via a given 
 * Spreadsheet label: **Room Description**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
 
-This is the default description of a Room. The default description will always be the description for the first Exit in the Room. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information. Note that [[Items|Item]] can be listed in a Room description, however once they are taken, they cannot be put back.
+This is the default description of a Room. The default description will always be the description for the first Exit in the Room. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information. Note that [[Items|Item]] can be listed in a Room description, however once they are taken, they cannot be put back, and they will be removed from all Exits in the Room simultaneously.
 
 ### Row
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
 
-This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the first exit in a Room. Alter Ego uses this data to determine which row of the Rooms spreadsheet contains the default description for a Room.
+This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the first Exit in a Room. Alter Ego uses this data to determine which row of the Rooms spreadsheet contains the default description for a Room.
