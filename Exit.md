@@ -65,12 +65,3 @@ This is the description of the Room coming from this Exit. That is, when a Playe
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
 
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of this Exit in a Room.
-
-## Methods
-This is a list of functions defined in the Exit class. Note that although data types are given in the function parameters, as JavaScript is a loosely-typed programming language, data of any type can be passed as a function argument, however this may result in errors. For simplicity's sake, methods which simply return a cell coordinate in [A1 notation](https://developers.google.com/sheets/api/guides/concepts#a1_notation) are omitted.
-
-### unlock()
-This method sets the Exit's unlocked attribute to `true`, then pushes a [[QueueEntry]] to update this Exit's unlocked cell on the spreadsheet with "TRUE".
-
-### lock()
-This method sets the Exit's unlocked attribute to `false`, then pushes a [[QueueEntry]] to update this Exit's unlocked cell on the spreadsheet with "FALSE".
