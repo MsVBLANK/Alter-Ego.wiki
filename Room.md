@@ -45,5 +45,3 @@ This is an internal attribute. It is an array of all Players currently in the Ro
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.occupantsString`
 
 This is an internal attribute. It is a string listing all of the Room's occupants' [[display names|Player#displayName]], however any Players with the `hidden` [[attribute|Attributes]] are omitted. This is sent to a Player with the `see occupants` attribute when they enter the Room, so long as they don't also have the `no sight` attribute.
-
-## Methods
