@@ -35,3 +35,15 @@ This is the default description of a Room. The default description will always b
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
 
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the first Exit in a Room. Alter Ego uses this data to determine which row of the Rooms spreadsheet contains the default description for a Room.
+
+### Occupants
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Player]]> `this.occupants`
+
+This is an internal attribute. It is an array of all Players currently in the Room, sorted by each Player's [[name|Player#name]] in alphabetical order.
+
+### Occupants String
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.occupantsString`
+
+This is an internal attribute. It is a string listing all of the Room's occupants' [[display names|Player#displayName]], however any Players with the `hidden` [[attribute|Attributes]] are omitted. This is sent to a Player with the `see occupants` attribute when they enter the Room, so long as they don't also have the `no sight` attribute.
+
+## Methods
