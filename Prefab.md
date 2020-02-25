@@ -1,0 +1,52 @@
+A **Prefab** is a data structure in the [[Neo World Program]]. It represents the concept of an item, and is the underlying data structure which gives [[Items|Item]] and [[Inventory Items|InventoryItem]] their properties.
+
+## Attributes
+Due to the versatility of functions that different items can have, Prefabs have many attributes. Note that if an attribute is _internal_, that means it only exists within the [Prefab class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Prefab.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
+
+### ID
+* Spreadsheet label: **Prefab ID**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.id`
+
+This is a unique identifier for the Prefab. All letters should be capitalized, and spaces and apostrophes are allowed. Though different Prefabs can have many attributes in common, no two Prefabs can have the same ID.
+
+### Single Name
+* Spreadsheet label: **Prefab Name**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
+
+This is the name used to refer to a singular instance of an Item or Inventory Item using this Prefab. When [[Players|Player]] uses a command to interact with an Item or Inventory Item using this Prefab, this string is what they will need to enter to refer to it. All letters should be capitalized, and spaces and apostrophes are allowed.
+
+### Plural Name
+* Spreadsheet label: **Prefab Name**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.pluralName`
+
+This is the optional name used to refer to plural instances of Items or Inventory Items using this Prefab. Note that this shares the same spreadsheet cell as the Prefab's single name, with both separated by a comma. If only one instance of a Prefab is intended to exist, it does not need a plural name. Additionally, it does not need a plural name if it would be the same as its single name.
+
+### Single Containing Phrase
+* Spreadsheet label: **Containing Phrase**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.singleContainingPhrase`
+
+This is the phrase that will be inserted in/removed from [[item tags|Tutorial:-Writing-descriptions#item]] when an Item or Inventory Item using this Prefab is added to/removed from an [[item list|Tutorial:-Writing-descriptions#il]]. It is also the phrase that will be used when a non-discreet Item is inspected, taken, or dropped; when a non-discreet Inventory Item is inspected, stashed, unstashed, or carried from one [[Room]] to another; and when an Inventory Item (whether discreet or non-discreet) is equipped or unequipped. No restrictions are placed on the content of this string, however it should generally contain the Prefab's single name.
+
+### Plural Containing Phrase
+* Spreadsheet label: **Containing Phrase**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.pluralContainingPhrase`
+
+This is the optional phrase that will be used in an item list when it contains multiple instances of Prefabs with the same single containing phrase. Note that this shares the same spreadsheet cell as the Prefab's single containing phrase, with both separated by a comma. If only one instance of a Prefab with a given single containing phrase is intended to exist, it does not need a plural containing phrase. However, if multiple instances are intended to exist, even if its plural containing phrase would be the same as its single containing phrase, one does need to be given.
+
+### Discreet
+* Spreadsheet label: **Discreet?**
+* Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.discreet`
+
+This is a simple Boolean value indicating whether interactions with Items and Inventory Items using this Prefab will be [[narrated|Narration]] or not. Specifically, if this is `true`, then [[Alter Ego]] will notify the Room if a Player inspects, takes, or drops an Item using this Prefab; or inspects, stashes, unstashes, or moves to another Room carrying an Inventory Item using this Prefab. Additionally, if this is `true`, then when an Inventory Item using this Prefab is moved to either of the Player's hands, it will be added to the "hands" item list in that Player's description.
+
+### Size
+* Spreadsheet label: **Size**
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.size`
+
+This is a whole number representing how large the Prefab is. It is not associated with any particular unit of measurement, but instead represents relative sizes. For example, an ID card may have a size of 1 whereas a gun may have a size of 2 and a ladder may have a size of 10. There are no rules to determine what size a Prefab should have, however it should be non-negative.
+
+### Weight
+* Spreadsheet label: **Weight**
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.weight`
+
+This is a whole number representing roughly how much the Prefab weighs in kilograms. This number determines whether a Player is capable of taking an Item using this Prefab with their [[strength stat|Player#Strength]]. For more details, see the sections about [[Item|Item#weight]] and [[Inventory Item|InventoryItem#weight]] weights.
