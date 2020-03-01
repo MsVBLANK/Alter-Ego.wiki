@@ -50,3 +50,32 @@ This is a whole number representing how large the Prefab is. It is not associate
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.weight`
 
 This is a whole number representing roughly how much the Prefab weighs in kilograms. This number determines whether a Player is capable of taking an Item using this Prefab with their [[strength stat|Player#Strength]]. For more details, see the sections about [[Item|Item#weight]] and [[Inventory Item|InventoryItem#weight]] weights.
+
+### Usable
+* Spreadsheet label: **Usable?**
+* Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.usable`
+
+This is another Boolean value indicating whether Inventory Items using this Prefab can be used to inflict/cure one or more [[Status Effects|Status Effect]] on the Player using it. If this is `false`, the Player will be told the Inventory Item has no programmed use.
+
+### Use Verb
+* Spreadsheet label: **Use Verb**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.verb`
+
+This is the phrase that will be used in the Narration when a Player uses an Inventory Item with this Prefab. Usage of an Inventory Item will always be narrated, and will use the following format:
+
+`[Player displayName] [this.verb] [this.singleContainingPhrase].`
+
+See the following table for some examples of the resulting Narration:
+
+| Player displayName | Single Containing Phrase | Use Verb | Narration |
+| - | - | - | - |
+| Veronica | FOOD | eats | Veronica eats FOOD. |
+| Faye | a bottle of WATER | drinks | Faye drinks a bottle of WATER. |
+| An individual wearing a MASK | a TOWEL | dries off with | An individual wearing a MASK dries off with a TOWEL. |
+| Colin | a bottle of PAINKILLERS | swallows a pill from | Colin swallows a pill from a bottle of PAINKILLERS. |
+
+### Uses
+* Spreadsheet label: **Uses**
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.uses`
+
+This is a whole number indicating how many times a single instance of this Prefab can be used. For more details, see the section about [[Inventory Item uses|InventoryItem#uses]].
