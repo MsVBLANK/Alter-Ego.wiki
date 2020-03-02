@@ -55,7 +55,7 @@ This is a whole number representing roughly how much the Prefab weighs in kilogr
 * Spreadsheet label: **Usable?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.usable`
 
-This is another Boolean value indicating whether Inventory Items using this Prefab can be used to inflict/cure one or more [[Status Effects|Status Effect]] on the Player using it. If this is `false`, the Player will be told the Inventory Item has no programmed use.
+This is another Boolean value indicating whether Inventory Items using this Prefab can be used to inflict/cure one or more [[Status Effects|Status]] on the Player using it. If this is `false`, the Player will be told the Inventory Item has no programmed use. Additionally, if a Player already has all of the Status Effects the Prefab inflicts and doesn't have any of the Status Effects it cures, the Player will not be able to use the Inventory Item and will instead be told that it has no effect.
 
 ### Use Verb
 * Spreadsheet label: **Use Verb**
@@ -79,3 +79,31 @@ See the following table for some examples of the resulting Narration:
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.uses`
 
 This is a whole number indicating how many times a single instance of this Prefab can be used. For more details, see the section about [[Inventory Item uses|InventoryItem#uses]].
+
+### Effects Strings
+* Spreadsheet label: **Gives Status Effect(s)**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.effectsStrings`
+
+This is a comma-separated list of Status Effects that Inventory Items using this Prefab will inflict the Player with when used.
+
+### Effects
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Status Effect|Status]]> `this.effects`
+
+This is an internal attribute which contains references to each of the Status Effect objects whose names are listed in `this.effectsStrings`.
+
+### Cures Strings
+* Spreadsheet label: **Cures Status Effect(s)**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.curesStrings`
+
+This is a comma-separated list of Status Effects that Inventory Items using this Prefab will cure the Player of when used. Status Effects will turn into their [[cured condition|Status#curedCondition]], if applicable. Note that it will attempt to cure them in the order given. As a consequence, if the next Status Effect in the list is the current Status Effect's cured condition, it will immediately be cured after being inflicted, turning into _its_ cured condition, and so on. For example, imagine the following series of Status Effects, where each one's cured condition follows the `->` symbol:
+
+`starving->famished->hungry->satisfied->full`
+
+If a Player with the `starving` Status Effect uses an Inventory Item whose Prefab has the cures string `starving, famished, hungry, satisfied`, then the Player will be cured of `starving` and inflicted with `famished`, then cured of `famished` and inflicted with `hungry`, and so on until the Player is eventually inflicted with `full`.
+
+In order to avoid this behavior, if a Prefab's cures string is meant to contain a list of Status Effects in a series, they should be listed in reverse order. In the above example, the cures string should be `satisfied, hungry, famished, starving`. That way, the Player will only be cured of `starving` and inflicted with `famished`.
+
+### Cures
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Status Effect|Status]]> `this.cures`
+
+This is an internal attribute which contains references to each of the Status Effect objects whose names are listed in `this.curesStrings`.
