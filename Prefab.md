@@ -136,3 +136,23 @@ This is a list of Equipment Slots that Inventory Items using this Prefab can be 
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.coveredEquipmentSlots`
 
 This is a list of Equipment Slots that this Prefab will cover when it is equipped. When an Equipment Slot is covered by another equipped Inventory Item, the single containing phrase of whatever Inventory Item is equipped to it will be removed from the equipment item list in the [[Player's description|Player#description]]. Only when the Player unequips all Inventory Items whose Prefabs cover that Equipment Slot will the single containing phrase of that Inventory Item be added to the Player description's equipment item list again.
+
+### Equipped Commands
+* Spreadsheet label: **When Equipped / Unequipped**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.equipCommands`
+
+This is a comma-separated list of [[bot commands|Commands#bot]] that will be executed when an Inventory Item using this Prefab is equipped. Note that this shares the same spreadsheet cell as the Prefab's unequipped commands, with both sets of commands separated by a forward slash (`/`). If no unequipped commands are desired, the forward slash can be omitted from the cell.
+
+### Unequipped Commands
+* Spreadsheet label: **When Equipped / Unequipped**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.unequipCommands`
+
+This is a comma-separated list of bot commands that will be executed when an Inventory Item using this Prefab is unequipped. Note that this shares the same spreadsheet cell as the Prefab's equipped commands, with both sets of commands separated by a forward slash (`/`). If no equipped commands are desired, the forward slash should be the first character in the cell, with the unequipped commands following it.
+
+### Inventory
+
+### Preposition
+
+### Description
+
+### Row
