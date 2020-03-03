@@ -150,6 +150,18 @@ This is a comma-separated list of [[bot commands|Commands#bot]] that will be exe
 This is a comma-separated list of bot commands that will be executed when an Inventory Item using this Prefab is unequipped. Note that this shares the same spreadsheet cell as the Prefab's equipped commands, with both sets of commands separated by a forward slash (`/`). If no equipped commands are desired, the forward slash should be the first character in the cell, with the unequipped commands following it.
 
 ### Inventory
+* Spreadsheet label: **Contains Inventory Slots**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)> `this.inventory`
+
+This is a list of inventory slot objects that instances of this Prefab will have. Items and Inventory Items with inventory slots are capable of containing other Items/Inventory Items. Inventory slot objects have the following structure:
+
+`{ String name, Number capacity, Number takenSpace, Number weight, Array item }`
+
+In order to define an inventory slot for a Prefab, the name of the inventory slot and its capacity should be given, separated by a colon (`:`). For example, a Prefab with the ID "PANTS" might have two inventory slots, named "LEFT POCKET" and "RIGHT POCKET", each with a capacity of 3. In this case, the cell for the "PANTS" Prefab's inventory slots would be `LEFT POCKET: 3, RIGHT POCKET: 3`. There is no theoretical limit to the amount of inventory slots a single item can have.
+
+The size of every Item/Inventory Item placed into a single inventory slot is added to that inventory slot's takenSpace value. If the quantity of that Item/Inventory Item is higher than 1, its size will be multiplied by its quantity before being added. If inserting an Item/Inventory Item would cause the inventory slot's takenSpace value to exceed its capacity, it cannot be inserted into that inventory slot. Additionally, every Item/Inventory Item inserted adds its own weight to the inventory slot's weight. Lastly, the Item/Inventory Item itself will be inserted into the inventory slot's item array.
+
+When inventory slots are initialized, their takenSpace and weight attributes are set to 0. Their item arrays are initially empty. Prefab inventory slots will always retain this initialized state. That is, even if an Item/Inventory Item contains other Items/Inventory Items in one of its inventory slots, the corresponding inventory slots of its associated Prefab will remain in its initialized, empty state. **Prefabs cannot contain Items/Inventory Items. The inventory attribute of Prefabs is merely a template for _instances_ of those Prefabs to use so that _they_ can contain Items/Inventory Items.**
 
 ### Preposition
 
