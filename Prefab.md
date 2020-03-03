@@ -107,3 +107,20 @@ In order to avoid this behavior, if a Prefab's cures string is meant to contain 
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Status Effect|Status]]> `this.cures`
 
 This is an internal attribute which contains references to each of the Status Effect objects whose names are listed in `this.curesStrings`.
+
+### Next Stage Name
+* Spreadsheet label: **Turns Into**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.nextStageName`
+
+This is the name of the Prefab Inventory Items using this Prefab will turn into once its number of uses reaches 0. Prefabs with infinite uses will never access this attribute. When an Inventory Item turns into its next stage, all of its attributes will be replaced with that of the new Prefab. Note that if the Prefab has a limited number of uses and this is blank, Inventory Items using it will simply disappear from the Player's inventory once they run out of uses.
+
+### Next Stage
+* Class attribute: [[Prefab]] `this.nextStage`
+
+This is an internal attribute which simply contains a reference to the actual Prefab object whose name matches `this.nextStageName`. If no next stage name is given, this will be `null` instead.
+
+### Equippable
+* Spreadsheet label: **Equippable?**
+* Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.equippable`
+
+This is another Boolean value indicating whether Inventory Items using this Prefab can be equipped to one of the player's [[Equipment Slots|EquipmentSlot]]. If this is `true`, then Players will be able to equip it to one of the Equipment Slots that it's restricted to. If this is `false`, they will simply be told that the item is unequippable. Note that a [[moderator]] can forcibly equip Inventory Items for a Player regardless of whether this is `true` or `false`.
