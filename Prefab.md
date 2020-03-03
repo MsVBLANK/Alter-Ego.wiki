@@ -123,4 +123,16 @@ This is an internal attribute which simply contains a reference to the actual Pr
 * Spreadsheet label: **Equippable?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.equippable`
 
-This is another Boolean value indicating whether Inventory Items using this Prefab can be equipped to one of the player's [[Equipment Slots|EquipmentSlot]]. If this is `true`, then Players will be able to equip it to one of the Equipment Slots that it's restricted to. If this is `false`, they will simply be told that the item is unequippable. Note that a [[moderator]] can forcibly equip Inventory Items for a Player regardless of whether this is `true` or `false`.
+This is another Boolean value indicating whether Inventory Items using this Prefab can be equipped to one of the player's [[Equipment Slots|EquipmentSlot]]. If this is `true`, then Players will be able to equip it to one of the Equipment Slots that it's restricted to. If this is `false`, they will simply be told that the item is unequippable. Additionally, if this is `false`, Players will be unable to unequip the Inventory Item if it's already equipped. Note that a [[moderator]] can forcibly equip and unequip Inventory Items for a Player regardless of whether this is `true` or `false`. Note that when an Inventory Item is equipped or unequipped, a Narration will always be sent to the Room the Player is in.
+
+### Equipment Slots
+* Spreadsheet label: **Restrict to Equip. Slots**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.equipmentSlots`
+
+This is a list of Equipment Slots that Inventory Items using this Prefab can be equipped to. This should be a comma-separated list. If a Player or a moderator attempts to equip an Inventory Item without specifying an Equipment Slot to equip it to, Alter Ego will attempt to equip it to the first Equipment Slot listed here. If something is already equipped to that Equipment Slot, another one will have to be manually specified. Note that if no Equipment Slots are given here, Players will be unable to equip Inventory Items using this Prefab, even if its equippable attribute is set to `true`. However, moderators can forcibly equip Inventory Items to _any_ of a Player's Equipment Slots, regardless of whether or not it is listed here.
+
+### Covered Equipment Slots
+* Spreadsheet label: **Covers Equip. Slots**
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.coveredEquipmentSlots`
+
+This is a list of Equipment Slots that this Prefab will cover when it is equipped. When an Equipment Slot is covered by another equipped Inventory Item, the single containing phrase of whatever Inventory Item is equipped to it will be removed from the equipment item list in the [[Player's description|Player#description]]. Only when the Player unequips all Inventory Items whose Prefabs cover that Equipment Slot will the single containing phrase of that Inventory Item be added to the Player description's equipment item list again.
