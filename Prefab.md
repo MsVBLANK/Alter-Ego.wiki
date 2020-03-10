@@ -164,7 +164,18 @@ The size of every Item/Inventory Item placed into a single inventory slot is add
 When inventory slots are initialized, their takenSpace and weight attributes are set to 0. Their item arrays are initially empty. Prefab inventory slots will always retain this initialized state. That is, even if an Item/Inventory Item contains other Items/Inventory Items in one of its inventory slots, the corresponding inventory slots of its associated Prefab will remain in its initialized, empty state. **Prefabs cannot contain Items/Inventory Items. The inventory attribute of Prefabs is merely a template for _instances_ of those Prefabs to use so that _they_ can contain Items/Inventory Items.**
 
 ### Preposition
+* Spreadsheet label: **Preposition**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.preposition`
+
+This attribute is similar to the [[preposition attribute in the Object class|Object#preposition]]. However, it does not determine whether instances of this Prefab can contain Items/Inventory Items. That function is taken care of by the inventory attribute of the Prefab. Otherwise, it functions the same. When a Player drops/stashes a non-discreet Item/Inventory Item into an instance of this Prefab, Alter Ego will narrate them doing so using this preposition. For example, if the player Seamus stashes an Inventory Item named MALLET into another Inventory Item named GUITAR CASE whose Prefab has the preposition "in", Alter Ego will send "Seamus stashes a MALLET in his GUITAR CASE." to the Room channel Seamus is currently in. If, however, Seamus drops the MALLET Inventory Item into a GUITAR CASE Item in the room, Alter Ego will send "Seamus puts a MALLET in the GUITAR CASE."
 
 ### Description
+* Spreadsheet label: **Description**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
+
+This is the description of the Prefab. When a Player inspects an instance of this Prefab, they will receive a parsed version of this string. Note, however, that when inspecting an Inventory Item that is equipped to one of another Player's Equipment Slots, all sentences containing item lists will be removed from the description before it is parsed, effectively making it so that Players cannot see what is stashed in that Inventory Item. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information.
 
 ### Row
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
+
+This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Prefab.
