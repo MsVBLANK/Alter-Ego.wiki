@@ -48,6 +48,12 @@ This attribute is a string that performs two functions:
 
 Note that a preposition can be multiple words, however care should be taken to ensure that the Narration Alter Ego sends will make grammatical sense. For example, if in the above example, Nero instead dropped the SWORD into an Object named DESK a preposition of "on top" would result in the strange sentence "Nero puts a SWORD on top the DESK." A preposition of "on top of" or just simply "on" would result in a better sentence.
 
+### Description
+* Spreadsheet label: **Description**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
+
+This is the description of the Object. When a Player inspects this Object, they will receive a parsed version of this string. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information.
+
 ### Row
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
 
