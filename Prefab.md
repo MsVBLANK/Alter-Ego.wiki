@@ -173,7 +173,7 @@ This attribute is similar to the [[preposition attribute in the Object class|Obj
 * Spreadsheet label: **Description**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
 
-This is the description of the Prefab. When a Player inspects an instance of this Prefab, they will receive a parsed version of this string. Note, however, that when inspecting an Inventory Item that is equipped to one of another Player's Equipment Slots, all sentences containing item lists will be removed from the description before it is parsed, effectively making it so that Players cannot see what is stashed in that Inventory Item. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information.
+This is the description of the Prefab. When a Player inspects an instance of this Prefab, they will receive a parsed version of this string. Any item lists in a Prefab's description _must_ be blank. Note that when a Player inspects an Inventory Item that is equipped to one of another Player's Equipment Slots, all sentences containing item lists will be removed from the description before it is parsed, effectively making it so that Players cannot see what is stashed in that Inventory Item. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information.
 
 ### Row
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
