@@ -19,7 +19,7 @@ This is the Room the Object can be found in. This must match the Room's name exa
 * Spreadsheet label: **Accessible?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.accessible`
 
-This is a simple Boolean value indicating whether the Object can currently be interacted with or not. If this is `true`, then players can inspect the Object, among other things. If it is `false`, Alter Ego will act is if the Object doesn't exist when a player tries to interact with it in any way.
+This is a simple Boolean value indicating whether the Object can currently be interacted with or not. If this is `true`, then players can inspect the Object, among other things. If it is `false`, Alter Ego will act as if the Object doesn't exist when a player tries to interact with it in any way.
 
 ### Child Puzzle Name
 * Spreadsheet label: **Child Puzzle**
