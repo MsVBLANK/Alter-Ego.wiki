@@ -39,6 +39,8 @@ On this page, you can change the bot's name, set its profile picture, and a few 
 ## Step 5: Create a Discord server
 Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
 
+The easiest way to create a server is using [this template](https://discord.new/bAA3RcSQPNXj). If you decide to use the template, you can skip steps 7 and 8 of this tutorial.
+
 ### Enable Developer Mode
 You'll have to enable Developer Mode for your account for the next few steps. To do this, navigate to your User Settings in Discord. Open the **Appearance** tab and scroll to the bottom. Under **Advanced**, you'll see a switch labeled **Developer Mode**. Turn it on if it's not already.
 
@@ -60,6 +62,8 @@ Select the server you just made, make sure **Administrator** is checked, and cli
 With that, your bot will join your server! However, it doesn't do anything at the moment. You still need to do a few things.
 
 ## Step 7: Create roles
+**Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5.**
+
 Navigate to the Server Settings, then open the **Roles** tab. You'll need to create several roles and set their permissions.
 
 ### @everyone
@@ -169,6 +173,8 @@ A good thing to do is to organize your roles. You can give them special colors i
 ![](https://i.imgur.com/hMQaQtK.png)
 
 ## Step 8: Create categories and channels
+**Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5.**
+
 There are a number of channels you'll have to create before you can get Alter Ego to work. You can name them all anything you want, but the ones listed here are recommended for clarity's sake.
 
 ### Category: Monopad
@@ -209,8 +215,10 @@ This channel is where dead players and spectators can discuss the game. Meta-gam
 #### Channel: testing
 This channel is only necessary if you use debug mode. If you do, the startgame and endgame announcements will be made in this channel instead of in general. You should set the following permission overrides for this channel:
 * @everyone
-    * Read Messages: Neutral
+    * Read Messages: Disabled
 * Tester
+    * Read Messages: Enabled
+* Moderator
     * Read Messages: Enabled
 
 ### Category: Future Foundation HQ
