@@ -10,7 +10,7 @@ In the Neo World Program, all of the [[map|Map]] data is stored on a Google Shee
 Alter Ego uses the [Google Sheets API](https://developers.google.com/sheets/api/) to load the data from the spreadsheet, as well as make edits to the spreadsheet. The data for each set of data structures in the map is kept in a separate sheet. This article explains how to write data for each data structure.
 
 ## Creation
-In order to create a workable spreadsheet, the latest version template should be duplicated into a moderator's Google Drive by [accessing this link](https://docs.google.com/spreadsheets/d/1Op9TtGVBTWWouLfWpnrxIlFYIAQVi4ebRse96gkq6xs/edit?usp=sharing), opening the **File** menu, and selecting **Make a copy**. At this point, they will have a copy that they can edit as they please.
+In order to create a workable spreadsheet, the latest version template should be duplicated into a moderator's Google Drive by [accessing this link](https://docs.google.com/spreadsheets/d/1MqdWPqUmhR6qqJJsC5zMwyvIYmIwENEFcYENBd50Iwg/edit?usp=sharing), opening the **File** menu, and selecting **Make a copy**. At this point, they will have a copy that they can edit as they please.
 
 ## Rooms
 ![An ideal Rooms sheet](https://i.imgur.com/0M5aGpy.png)
