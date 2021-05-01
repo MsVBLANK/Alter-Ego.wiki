@@ -97,4 +97,20 @@ Alter Ego uses this attribute when processing this Item as part of a [[Recipe]].
 ### Weight
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.weight`
 
-This is an internal attribute. It is a whole number that 
+This is an internal attribute. It is a whole number inherited from the weight of Item's Prefab. If the Item is capable of containing Items, the Items inside will add to the weight of the parent Item.
+
+### Inventory
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)> `this.inventory`
+
+This is a list of inventory slot objects that the Item has. It is inherited from its Prefab. For more details, see the section about [[Prefab inventories|Prefab#Inventory]].
+
+### Description
+* Spreadsheet label: **Description**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
+
+This is the description of the Item. Note that this can be completely different from the description of the Item's Prefab. When a Player inspects this Item, they will receive a parsed version of this string. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information.
+
+### Row
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
+
+This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Item.
