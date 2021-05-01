@@ -78,7 +78,7 @@ See the following table for some examples of the resulting Narration:
 * Spreadsheet label: **Uses**
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.uses`
 
-This is a whole number indicating how many times a single instance of this Prefab can be used. For more details, see the section about [[Inventory Item uses|InventoryItem#uses]].
+This is a whole number indicating how many times a single instance of this Prefab can be used. For more details, see the sections about [[Item uses|Item#uses]] and [[Inventory Item uses|InventoryItem#uses]].
 
 ### Effects Strings
 * Spreadsheet label: **Gives Status Effect(s)**
