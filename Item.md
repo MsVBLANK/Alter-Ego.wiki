@@ -9,6 +9,19 @@ Items themselves have relatively few attributes, however being instances of Pref
 
 This is the ID of the Prefab this Item is an instance of. It gives the Item most of its properties. The class attribute, `this.prefab` is a reference to the actual Prefab object underlying the Item, making all of that Prefab's attributes accessible.
 
+### Identifier
+* Spreadsheet label: **Container Identifier**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.identifier`
+
+This is a unique name given to the Item if it is capable of containing other Items. This is necessary when loading Items in order for Alter Ego to determine which container the child Items belong to, in case there are multiple container Items with the same Prefab. Typically, this is the Prefab ID followed by a number (the standard followed by the [itemManager module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/itemManager.js)), but there are no naming rules for identifiers. No two Items or Inventory Items can have the same identifier. For an example of how this looks, see the following table:
+
+| Prefab ID | Container Identifier | Location | Container | Quantity |
+| - | - | - | - | - |
+| VINYL GLOVE BOX | VINYL GLOVE BOX 1 | kitchen | Object: HAND WASH STATION 1 | 1 |
+| VINYL GLOVE BOX | VINYL GLOVE BOX 2 | kitchen | Object: HAND WASH STATION 2 | 1 |
+| VINYL GLOVES |  | kitchen | Item: VINYL GLOVE BOX 1/VINYL GLOVE BOX | 10 |
+| VINYL GLOVES |  | kitchen | Item: VINYL GLOVE BOX 2/VINYL GLOVE BOX | 10 |
+
 ### Single Name
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
 
@@ -47,11 +60,41 @@ This is a simple Boolean value indicating whether the Item can currently be inte
 
 This is a type and name of the container the Item can be found in. An Item's container is the data structure whose description contains a mention of the Item in an [[item list|Tutorial:-Writing-descriptions#il]]. When the Item is taken, mention of the Item will be removed from the item list in its container. Note that the Item's container must be in the same Room as the Item itself.
 
-In order to properly specify an Item's container, the type of the container must be specified, then a colon, then the container's name. However, if the container is another Item, then its Prefab must be given instead of its name, and the [[inventory slot|Prefab#inventory]] this Item is in, with both separated by a forward slash (`/`). If no container name is given, the Room will be considered the Item's container. For some examples of correct container names, see the following table:
+In order to properly specify an Item's container, the type of the container must be specified, then a colon, then the container's name. However, if the container is another Item, then its identifier must be given instead of its name, and the [[inventory slot|Prefab#inventory]] this Item is in, with both separated by a forward slash (`/`). For some examples of correct container names, see the following table:
 
-| Type | Name | Prefab ID | Inventory Slot | Container Name |
-| - | - | - | - | - |
-| Room | lobby | | | | 
-| Object | SHELF | | | Object: SHELF |
-| Puzzle | LOCKER 1 | | | Puzzle: LOCKER 1 |
-| Item | BACKPACK | KAEDES BACKPACK | MAIN POCKET | Item: KAEDES BACKPACK/MAIN POCKET |
+| Type | Name / Identifier | Inventory Slot | Container Name |
+| - | - | - | - |
+| Object | SHELF | | Object: SHELF |
+| Puzzle |LOCKER 1 | | Puzzle: LOCKER 1 |
+| Item | KAEDES BACKPACK 1 | MAIN POCKET | Item: KAEDES BACKPACK 1/MAIN POCKET |
+
+### Container
+* Class attribute: [[Object]]|[[Puzzle]]|[[Item]] `this.container`
+
+This is an internal attribute which simply contains a reference to the actual Object, Puzzle, or Item object whose name matches `this.containerName` and whose location is the same as the Item.
+
+### Slot
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.slot`
+
+This is an internal attribute which simply contains the name of the inventory slot of the container Item that this Item is in.
+
+### Quantity
+* Spreadsheet label: **Quantity**
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.quantity`
+
+This is a whole number indicating how many instances of this Item there are in the given container. So long as its quantity is greater than 0, this Item can be inspected and taken from its container. If no quantity is given, the Item will be treated as though it has an infinite quantity. Items capable of containing other Items cannot have a quantity greater than 1.
+
+### Uses
+* Spreadsheet label: **Uses**
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.uses`
+
+This is a whole number indicating how many times this Item can be used. Although this number is derived from an Item's Prefab, it can be manually set to differ on the spreadsheet. If no number of uses is given, the Item can be used infinitely. Note that Items cannot be used by a Player, so this attribute primarily denotes how many times an Item can be used if it is turned into an Inventory Item by being taken. For more details, see the section about [[Inventory Item uses|InventoryItem#uses]].
+
+Alter Ego uses this attribute when processing this Item as part of a [[Recipe]]. If this Item is used as an ingredient and its Prefab is listed as a product in the Recipe, and it has a limited number of uses, its uses will be decreased by 1 every time the Recipe is finished processing. If this happens and its uses is decreased to 0, one of two things will happen:
+* If the Item's Prefab has a [[next stage|Prefab#next-stage]], then it will be destroyed and its next stage will be instantiated.
+* If the Item's Prefab has no next stage, it will simply be destroyed.
+
+### Weight
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.weight`
+
+This is an internal attribute. It is a whole number that 
