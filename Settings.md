@@ -23,15 +23,6 @@ This is the name of the folder that contains functions that aren't exclusive to 
 ### testsDir
 This is the name of the folder that contains all of Alter Ego's test functions. This generally shouldn't be changed.
 
-## Movement data
-These two settings affect player movement.
-
-### metersPerPixel
-This is how many meters are represented by a single pixel on your [[Map]]. When calculating the amount of time it takes a player to move from one room to another, Alter Ego needs to convert the distance between the two rooms from pixels to meters. In order to set this properly, find a part of your map with a standard size (for example, a basketball court must be 28 x 15 meters according to the International Basketball Federation). Divide its length in meters by the number of pixels making up that length. The result should go here.
-
-### staminaUseRate
-This is used to calculate how much stamina a player will lose every 1/10th of a second they are moving. You can change this to be higher or lower, depending on how quickly you want players to lose stamina, but it should always be a negative number.
-
 ## Default player data
 All of the settings in this section will be uploaded to the [[Players sheet|Spreadsheet#Players]] when the startgame timer ends. They can be changed to suit each individual player on the spreadsheet itself before all game data is loaded for the first time. 
 
@@ -39,13 +30,15 @@ All of the settings in this section will be uploaded to the [[Players sheet|Spre
 These are the default [[stats|Player#Stats]] a player will have. These should generally be changed on the spreadsheet to suit each individual player before the game is officially started.
 
 #### strength
-The [[strength stat|Player#Strength]] currently has no use.
+The [[strength stat|Player#Strength]] determines the maximum weight a Player is able to carry as well as the likelihood of attacking successfully in [[dice rolls|Die]]. The formula for calculating their [[maximum carry weight|Player#maximum-carry-weight]] is:
+
+`Max carry weight (kg) = 1.783 * strength^2 - 2 * strength + 22`
 
 #### intelligence
 The [[intelligence stat|Player#Intelligence]] isn't used by Alter Ego's internal code, however it can be used in [[if conditionals|Tutorial:-Writing-descriptions#if]] to alter what a player sees when inspecting various things. This is most helpful for investigations.
 
 #### dexterity
-The [[dexterity stat|Player#Dexterity]] currently has no use.
+The [[dexterity stat|Player#Dexterity]] determines how likely a Player is to dodge an attack from another Player in dice rolls. It also determines how likely a Player is to succeed when [[stealing]] Items from another Player.
 
 #### speed
 The [[speed stat|Player#Speed]] is used to calculate how quickly a player can move from one room to another. The base formula for calculating their rate of movement (without factoring in slope) is:
@@ -53,7 +46,7 @@ The [[speed stat|Player#Speed]] is used to calculate how quickly a player can mo
 `Rate (m/ms) = 0.0183 * speed^2 + 0.005 * speed + 0.916`
 
 #### stamina
-The [[stamina stat|Player#Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect]]. 
+The [[stamina stat|Player#Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect]].
 
 ### defaultLocation
 This is the name of the [[Room]] that all players will start in at the beginning of the game.
@@ -61,13 +54,22 @@ This is the name of the [[Room]] that all players will start in at the beginning
 ### defaultStatusEffects
 This is a comma-separated list of [[Status Effects|Status Effect]] that will be inflicted on all players at the beginning of the game.
 
-### emptyPlayerRow
-This is an [array](https://en.wikipedia.org/wiki/Array_data_structure) of strings that creates an empty player row on the spreadsheet. This is used to initialize the Players sheet when the startgame timer ends. This generally shouldn't be changed.
+### defaultInventory
+This is an [array](https://en.wikipedia.org/wiki/Array_data_structure) of arrays that creates the default player inventory on the spreadsheet. This is used to initialize the Inventory Items sheet when the startgame timer ends. If you wish to change the default inventory that players start with, you can do so here. Note that if the `#` character is found in the container identifier slot, Alter Ego will replace it with a unique number for each player.
 
-### emptyInventoryItem
-This is an array of strings that creates an empty [[Inventory Item]] on the spreadsheet. This is used to initialize the Players sheet when the startgame timer ends, as well as when an [[Item]] is removed from a player's inventory. This generally shouldn't be changed.
+### defaultDescription
+This is the default description that will be applied to each player's Description cell on the Players sheet when the startgame timer ends. Once it is on the spreadsheet, it should be edited to describe each player's appearance. The item lists should also be filled out to contain the containing phrases for the default inventory, if it has been changed.
 
 ## Other game data
+### metersPerPixel
+This is how many meters are represented by a single pixel on your [[Map]]. When calculating the amount of time it takes a player to move from one room to another, Alter Ego needs to convert the distance between the two rooms from pixels to meters. In order to set this properly, find a part of your map with a standard size (for example, a basketball court must be 28 x 15 meters according to the International Basketball Federation). Divide its length in meters by the number of pixels making up that length. The result should go here.
+
+### staminaUseRate
+This is used to calculate how much stamina a player will lose every 1/10th of a second they are moving. You can change this to be higher or lower, depending on how quickly you want players to lose stamina, but it should always be a negative number.
+
+### heatedSlowdownRate
+This number is used to slow down time when at least one player is inflicted with the "heated" Status Effect. To accomplish this feat, the rate of time passing during player movement as well as in timed Status Effects is multiplied by this number. This allows you to narrate heated situations such as combat without worrying about how much time is passing. The lower this number, the more slowed down time will become. Players are not informed that time is being slowed, so setting this number too low can tip them off that a heated situation is ongoing.
+
 ### diceMin
 This is an integer that indicates the lowest possible number for a standard die roll. This should usually be set to `1`.
 
@@ -77,11 +79,26 @@ This is an integer that indicates the highest possible number for a standard die
 ### defaultDropObject
 This is the name of the [[Object]] in each room that players will drop Items on if they don't specify one themselves. Every Room must have an Object with this name capable of holding Items.
 
+### defaultRoomIconURL
+This is the URL of an image that will be inserted into the [[Room MessageEmbed|Room#room-description]] when a player enters or inspects a Room if the Room does not have a unique icon URL. This must end in `.jpg`, `.png`, or `.gif`. If this is left blank and the Room does not have a unique icon URL, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
+
 ### autoDeleteWhisperChannels
 This is a Boolean value that determines whether or not [[Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
 
-### queueInterval
+### autoClean
+This is a Boolean value that determines whether or not Items and Inventory Items will be deleted from the spreadsheet when their quantity is 0. If this is `true`, then they will be automatically deleted. If this is `false`, they will remain on the spreadsheet with a quantity of 0.
+
+### autoSaveInterval
 This is how often, in seconds, Alter Ego should update the spreadsheet with any necessary changes. The default is `30`.
+
+### messageQueueInterval
+This is how often, in seconds, Alter Ego sends messages in the [messageHandler's](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/messageHandler.js) queue. This is used to help prevent rate limiting. This generally shouldn't be changed.
+
+### offlineStatusInterval
+This is how long, in minutes, a player can go without any activity before they are considered to be offline. This is used to determine how many players are online in Alter Ego's status message.
+
+### onlinePlayersStatusInterval
+This is how long, in seconds, Alter Ego checks for the number of players that are online and updates its status message.
 
 ## Bot activities
 These are Discord user activities that Alter Ego will set for itself at certain times. They each have two options:
@@ -99,7 +116,7 @@ This is the activity that Alter Ego will set for itself when it comes online. It
 This is the activity that Alter Ego will set for itself when it comes online in debug mode. Its default activity will display as `Playing NWP Debugger.exe`. Alter Ego will set its status to Do Not Disturb.
 
 ### gameInProgressActivity
-This is the activity that Alter Ego will set for itself when a game has begun. Its default activity will display as `Streaming Neo World Program`. Alter Ego's status will be set to Online, however if a valid URL is set, it will appear to be streaming.
+This is the activity that Alter Ego will set for itself when a game has begun. Its default activity will display as `Streaming Neo World Program`. Alter Ego's status will be set to Online, however if a valid URL is set, it will appear to be streaming. The number of players online will be appended and updated periodically.
 
 ## Role IDs
 In order to copy a role ID, make sure your Discord account has [[Developer Mode|Tutorial:-Installation-and-setup#enable-developer-mode]] enabled. Mention a role by typing `@(Role name)` on Discord, but place a `\` before the `@` symbol. When you send the message, the role will display its ID, which is a string of numbers.
@@ -134,6 +151,9 @@ This is a list of all [[room category IDs|Tutorial:-Installation-and-setup#categ
 ### whisperCategory
 This should be the ID of the [[Whisper category|Tutorial:-Installation-and-setup#category-whispers]] in quotes.
 
+### spectateCategory
+This should be the ID of the [[Spectator category|Tutorial:-Installation-and-setup#category-spectators]] in quotes.
+
 ### testingChannel
 This should be the ID of the [[testing channel|Tutorial:-Installation-and-setup#channel-testing]] in quotes.
 
@@ -149,34 +169,13 @@ This should be the ID of the [[bot-commands channel|Tutorial:-Installation-and-s
 ### logChannel
 This should be the ID of the [[bot-log channel|Tutorial:-Installation-and-setup#channel-bot-log]] in quotes.
 
-## Spreadsheet IDs
+## Spreadsheet ID
 A Google Sheets URL contains two IDs. The first is the ID of the entire spreadsheet itself. The second is the ID of the individual sheet currently open in the spreadsheet. You can retrieve the ID of either by copying them from the URL. The format is as follows:
 
 `https://docs.google.com/spreadsheets/d/(entire spreadsheet ID)/edit#gid=(individual sheet ID)`
 
 ### spreadsheetID
 This should be the ID of the spreadsheet Alter Ego will use in quotes.
-
-### roomSheetID
-This should be the ID of the Rooms sheet, without quotes.
-
-### objectSheetID
-This should be the ID of the Objects sheet, without quotes.
-
-### clueSheetID
-This should be the ID of the Clues sheet, without quotes.
-
-### itemSheetID
-This should be the ID of the Items sheet, without quotes.
-
-### puzzleSheetID
-This should be the ID of the Puzzles sheet, without quotes.
-
-### statusEffectSheetID
-This should be the ID of the Status Effects sheet, without quotes.
-
-### playerSheetID
-This should be the ID of the Players sheet, without quotes.
 
 ## Cell constants
 These are all cell constants used by Alter Ego to retrieve data. These generally shouldn't be changed.
