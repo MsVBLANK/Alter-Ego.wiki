@@ -59,7 +59,16 @@ This is the name of the Exit in the destination Room that this Exit leads to. Th
 * Spreadsheet label: **Description**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.description`
 
-This is the description of the Room coming from this Exit. That is, when a Player enters a Room from this Exit, they will receive a parsed version of this string. See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information. Note that [[Items|Item]] can be listed in an Exit description, however once they are taken, they cannot be put back, and they will be removed from all Exits in the Room simultaneously.
+This is the description of the Room coming from this Exit. That is, when a Player enters a Room from this Exit, they will receive a parsed version of this string. The Player will not be sent the Exit's description by itself. Instead, they will be sent a [Discord MessageEmbed](https://discord.js.org/#/docs/main/stable/class/MessageEmbed) containing:
+* The name of the Room.
+* The description of the Exit they entered from.
+* The Room's occupants. This list will exclude the Player if they just entered.
+* The description of the Room's [[default drop Object|Settings#defaultDropObject]]. If the Room doesn't have one, "You don't see any items." will be sent instead.
+* The Room's icon URL. If the Room does not have one, then the [[default Room icon URL|Settings#defaultRoomIconURL]] will be used instead. If no default Room icon URL is set, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
+
+![An example of an Exit description MessageEmbed.](https://i.imgur.com/6fY2HKd.png)
+
+See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for more information.
 
 ### Row
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
