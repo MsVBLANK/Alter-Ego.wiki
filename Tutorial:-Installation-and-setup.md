@@ -5,6 +5,12 @@ First, you need to download Alter Ego itself. If you already have Git, you can c
 
 ![](https://i.imgur.com/TCXM8RK.png)
 
+Downloading Alter Ego as a ZIP file is not recommended however, as that makes it harder to keep your copy of Alter Ego up to date. If you do not already have Git, [install the official GitHub Desktop app](https://desktop.github.com/), and then click File > Clone Repository, then navigate to the URL tab and paste the Alter Ego repository link like so:
+
+![](https://i.imgur.com/u0xB9rt.png)
+
+If you've done it this way, then you can update Alter Ego by clicking the **Pull origin** button in the GitHub Desktop app.
+
 ## Step 2: Install Node.js.
 If you already have Node.js installed, you can skip this step.
 
@@ -35,6 +41,10 @@ You can ignore this for now. Navigate over to the Bot tab on the left-hand side,
 ![](https://i.imgur.com/f4fw8xo.png)
 
 On this page, you can change the bot's name, set its profile picture, and a few other things. _Be sure to uncheck the **Public Bot** setting! Alter Ego can only be on one server, so you definitely don't want people inviting it to their own servers!_
+
+In order for Alter Ego to function properly, you _must_ check the two options under the **Privileged Gateway Intents** section, specifically the **Presence Intent** and **Server Members Intent**. If you've done this right, it will look like this:
+
+![](https://i.imgur.com/9C0DvCc.png)
 
 ## Step 5: Create a Discord server
 Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
@@ -67,7 +77,11 @@ With that, your bot will join your server! However, it doesn't do anything at th
 Navigate to the Server Settings, then open the **Roles** tab. You'll need to create several roles and set their permissions.
 
 ### @everyone
-This should be one of two roles in your server at the moment. Disable all permissions for it.
+This should be one of two roles in your server at the moment. Disable all permissions for it. There are some optional permissions you can enable for it, however. Doing this will enable them for every role:
+* Embed Links _(optional)_
+* Attach Files _(optional)_
+* Add Reactions _(optional)_
+* Use External Emojis _(optional)_
 
 ### [Bot name]
 This will have been automatically created when you added your bot to the server and will be the name of your bot. You can change the role's name if you wish, but be sure to give enable the following setting:
@@ -75,12 +89,14 @@ This will have been automatically created when you added your bot to the server 
 
 You can leave everything else as it is.
 
+### Hidden
+This is a role not required by Alter Ego, but helpful to have. By giving it to certain server members, you can keep them in the server while hiding them from players. This is useful if you want to have secret NPCs in your game. Disable all permissions for it.
+
 ### Dead
 This is a new role you'll have to create. You can call it whatever you want, but remember that it's supposed to be the role for dead players.
 These are the settings you'll need to enable:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
-* Read Text Channels & See Voice Channels
 * Read Message History
 
 Disable everything else.
@@ -89,7 +105,6 @@ Disable everything else.
 This is the role for spectators. Once again, you can call this (and all of the new roles) whatever you like, but the names given here are what's recommended for clarity's sake. Enable these settings:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
-* Read Text Channels & See Voice Channels
 * Read Message History
 
 Disable everything else.
@@ -98,10 +113,6 @@ Disable everything else.
 This is the role for testers. This role is only necessary if you use debug mode. For more information, see the article on [[debug mode|Debug mode]]. Enable these settings:
 * Allow anyone to **@mention** this role
 * Send Messages
-* Embed Links _(optional)_
-* Attach Files _(optional)_
-* Use External Emojis _(optional)_
-* Add Reactions _(optional)_
 
 Disable everything else.
 
@@ -109,10 +120,6 @@ Disable everything else.
 This is the role for users who allowed to play the game. If a user doesn't have this role, they won't be able to use the play command when you start the game. Enable these settings:
 * Allow anyone to **@mention** this role
 * Send Messages
-* Embed Links _(optional)_
-* Attach Files _(optional)_
-* Use External Emojis _(optional)_
-* Add Reactions _(optional)_
 
 Disable everything else.
 
@@ -121,10 +128,6 @@ This is the role for players in an ongoing game. Users with the Eligible role wi
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
 * Send Messages
-* Embed Links _(optional)_
-* Attach Files _(optional)_
-* Use External Emojis _(optional)_
-* Add Reactions _(optional)_
 
 Disable everything else.
 
@@ -133,11 +136,7 @@ This role allows a player to move to any room they wish, adjacent or not. This s
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
 * Send Messages
-* Embed Links _(optional)_
-* Attach Files _(optional)_
 * Read Message History
-* Use External Emojis _(optional)_
-* Add Reactions _(optional)_
 
 Disable everything else.
 
@@ -147,30 +146,25 @@ This is the last role you need to make. This should be given to your [[moderator
 * Allow anyone to **@mention** this role
 
 From here, you have two options: you can either give them the Administrator permission, which automatically gives them all permissions, or grant the following permissions:
-* View Audit Log
-* Manage Roles
+* View Channels
 * Manage Channels
-* Kick Members _(optional)_
-* Ban Members _(optional)_
-* Create Instant Invite _(optional)_
-* Change Nickname _(optional)_
+* Manage Roles
+* View Audit Log
+* Change Nickname
 * Manage Nicknames
-* Read Text Channels & See Voice Channels
 * Send Messages
-* Manage Messages
 * Embed Links
 * Attach Files
+* Mention @everyone, @here, and All Roles
+* Manage Messages
 * Read Message History
-* Mention Everyone
-* Use External Emojis _(optional)_
-* Add Reactions _(optional)_
 
-Whether you give them Administrator privileges or not depends on whether or not you want any other moderators to be able to do things like change the server name or add emojis.
+Whether you give them Administrator privileges or not depends on whether or not you want any other moderators to be able to do things like change the server name or add emojis. All other permissions are optional.
 
 ### Organize roles
 A good thing to do is to organize your roles. You can give them special colors if you want, too. An order like this is ideal, but it doesn't matter that much:
 
-![](https://i.imgur.com/hMQaQtK.png)
+![](https://i.imgur.com/fvi5wb4.png)
 
 ## Step 8: Create categories and channels
 **Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5.**
@@ -180,55 +174,57 @@ There are a number of channels you'll have to create before you can get Alter Eg
 ### Category: Monopad
 This category is where you should put all of the important channels that will be viewable to everyone. You can put all kinds of channels here such as rules for the killing game, a list of players and their talents,  [[maps|Map]], etc. Before anything else, though, you'll have to set the permission overrides for this category. Be sure to assign the following roles the listed permission overrides for this category:
 * @everyone
-    * Read Text Channels & See Voice Channels: Enabled
+    * View Channels: Enabled
     * Send Messages: Disabled
     * Read Message History: Enabled
+* Hidden
+    * View Channels: Disabled
 * Headmaster
     * Send Messages: Enabled
 * Moderator
     * Send Messages: Enabled _(only needed if Moderator doesn't have Administrator permission)_
 
 #### Channel: announcements
-This channel will be used by the bot in very limited circumstances. If a [[Puzzle]] inflicts or cures all players with a [[Status Effect]], it will post the "Message When Inflicted"/"Message When Cured" message in this channel. Otherwise, you can use this channel to post general announcements, announcements from the killing game host (e.g. morning and night announcements, body discovery announcements, etc.), and anything else you want to inform everyone about. You don't need to set any permission overrides for this channel.
+This channel will be used by the bot in very limited circumstances. If a message is sent in this channel by a player with the Headmaster role, it will be sent to the spectator channels of all players. You can use this channel to post general announcements, announcements from the killing game host (e.g. morning and night announcements, body discovery announcements, etc.), and anything else you want to inform everyone about. You don't need to set any permission overrides for this channel.
 
 ### Category: Free Time Events
 This category is for people to talk outside of the game. You should set the following permission overrides for this category:
 * @everyone
-    * Read Text Channels & See Voice Channels: Enabled
+    * View Channels: Enabled
     * Send Messages: Enabled
     * Embed Links: Enabled
     * Attach Files: Enabled
-    * Read Message History: Enabled
-    * Use External Emojis: Enabled
     * Add Reactions: Enabled
+    * Use External Emojis: Enabled
+    * Read Message History: Enabled
+* Hidden
+    * View Channels: Disabled
 
 #### Channel: general
 This channel is where everyone can talk about anything. The only restriction in this channel should be that no one can meta-game, or reveal information about the game that other players wouldn't have access to (for example, mentioning that someone died even though their body hasn't yet been discovered). You don't need to set any permission overrides for this channel.
 
-#### Channel: dead-chat
+#### Channel: spectator-chat
 This channel is where dead players and spectators can discuss the game. Meta-gaming here is completely fine, as living players won't be able to see it. You should set the following permission overrides for this channel:
 * @everyone
-    * Read Messages: Neutral
+    * View Channel: Neutral
 * Dead
-    * Read Messages: Enabled
+    * View Channel: Enabled
+* Spectator
+    * View Channel: Enabled
 
 #### Channel: testing
 This channel is only necessary if you use debug mode. If you do, the startgame and endgame announcements will be made in this channel instead of in general. You should set the following permission overrides for this channel:
 * @everyone
-    * Read Messages: Disabled
+    * View Channel: Disabled
 * Tester
-    * Read Messages: Enabled
+    * View Channel: Enabled
 * Moderator
-    * Read Messages: Enabled
+    * View Channel: Enabled
 
-### Category: Future Foundation HQ
-This category is for the moderator(s) only. You should set the following permission overrides for this category:
-* Dead
-    * Read Text Channels & See Voice Channels: Disabled
-* Spectator
-    * Read Text Channels & See Voice Channels: Disabled
+### Category: Control Panel
+This category is for the moderator(s) only. You should set the following permission override for this category:
 * Moderator
-    * Read Text Channels & See Voice Channels: Enabled
+    * View Channels: Enabled
 
 #### Channel: bot-log
 This channel is where Alter Ego will post the time and location in which players perform actions. For example, every time a player moves to another room, it will be posted here. Every time a player inspects an object or item, it will be posted here. Due to the sheer number of messages that will be posted in this channel, it is strongly recommended you mute it.
@@ -243,6 +239,16 @@ This doesn't have to be a single category, but can in fact be several. A room ca
 This category is where Alter Ego will create [[Whisper]] channels. There is only one permission override you should make, but it is optional:
 * Player
     * Read Message History: Enabled
+
+### Category: Spectators
+This category is where Alter Ego will create and post to spectator channels for each player. These will allow spectators to view the game for any player they choose, seeing everything they see in real time. You should set the following permission override for this category:
+* @everyone
+    * Send Messages: Disabled
+    * Read Message History: Enabled
+* Dead
+    * View Channels: Enabled
+* Spectator
+    * View Channels: Enabled
 
 ### Other
 Any other categories and channels are optional. One good idea is to have a music channel and use a music bot so you can play music in a voice channel that fits the mood of whatever is happening in-game, however this is not necessary.
