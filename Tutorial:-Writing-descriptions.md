@@ -53,25 +53,6 @@ You flip through the diary. Most of the pages are blacked out. A few things rema
 
 ***
 
-### item
-Example: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a SWIMSUIT</item></il>.</s></desc>`
-
-The **item** tag is used to mark the beginning and ending of [[Items|Item]]. In almost all cases, it must go inside an [il tag](#il) and contain only the Item's entire [[single containing phrase|Item#Containing-Phrase]] or a quantity plus its plural containing phrase. For example:
-
-`<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>a pair of NEEDLES</item></il>.</s></desc>`
-
-In this example, the Item, `NEEDLES`, has the single containing phrase `a pair of NEEDLES`. If a player dropped another `NEEDLES` Item into this Object, Alter Ego would change the contents of the **item** tag to the quantity 2 plus the `NEEDLES` Item's plural containing phrase, which is `pairs of NEEDLES`. The description would become:
-
-`<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>2 pairs of NEEDLES</item></il>.</s></desc>`
-
-Likewise, if the player then removed a `NEEDLES` Item from this Object, Alter Ego would revert the description to use the Item's single containing phrase.
-
-There are rare examples where this format is not followed. For example, when placing an Item in a [[Room]] description, you can essentially wrap the entire sentence in an **item** tag. This is because Items cannot be dropped into Rooms directly. Once the `TARP` item in the following example is taken by a player, the entire sentence containing it will be permanently removed from the description of all [[Exits|Exit]] in that Room. It is not possible to return it to its original location.
-
-`<desc><s>You enter from DOOR 1 into some kind of art room.</s> <s><item>There's a rather large TARP covering the FLOOR</item>.</s> <s>A number of easels dot the room, holding various PAINTINGS.</s> <s>In the middle of the room is a TABLE.</s> <s>On the other side of the room is DOOR 2.</s></desc>`
-
-***
-
 ### il
 Example: `<desc><s>The floor beneath you is soft and earthy.</s> <s>You find <il></il> haphazardly placed on it.</s></desc>`
 
@@ -83,13 +64,39 @@ The primary function of the **il** tag is so Alter Ego can remove and add Items 
 * If there are three or more items, the items should be comma separated, and an Oxford comma should be used before the "and" preceding the last item. That is, it should follow this format: `<il><item>ITEM 1</item>, <item>ITEM 2</item>, and <item>ITEM 3</item></il>`.
 * Periods and other sentence-ending punctuation should not placed within **il** tags.
 * If the word "is" or the word "are" is in the clause just before or just after an item list, it should be the final word or first word of the clause, respectively. This is so that Alter Ego can change them if the plurality of items changes. For example, if you have a sentence like this: `<s>There is <il><item>a PENCIL</item></il> on the desk.</s>` and a player drops another `PENCIL` Item on the desk, the sentence will become: `<s>There are <il><item>2 PENCILS</item></il> on the desk.</s>`. The same will happen if a different item is added as well. For example, if an `ERASER` Item was dropped on the desk, the sentence would become: `<s>There are <il><item>a PENCIL</item> and <item>an ERASER</item></il> on the desk.</s>`. The same happens in reverse, as well. If the second Item, whatever it may be, is removed from the desk, "are" will be changed to "is".
-* Though non-Items can be placed within **il** tags, they should follow the same grammatical rules that Items would have. For example, in the sentence `<s>The shelves are lined with <il><item>2 bags of RICE</item>, different ingredients for baking, and dough mixes</il>.</s>`, if the `RICE` Items were removed, Alter Ego would remove the Oxford comma before "dough mixes", making the sentence `<s>The shelves are lined with <il>different ingredients for baking and dough mixes</il>.</s>`.
+* Though non-Items can be placed within **il** tags, they should follow the same grammatical rules that Items would have. For example, in the sentence `<s>The shelves are lined with <il><item>2 bags of RICE</item>, different ingredients for baking, and dough mixes</il>.</s>`, if the `RICE` Items were removed, Alter Ego would remove the Oxford comma before "dough mixes", making the sentence `<s>The shelves are lined with <il>different ingredients for baking and dough mixes</il>.</s>`. Non-items should only be placed after all item tags.
 
-Lastly, `il` tags can only be used in an [[Object]] description or a [[Puzzle]]'s "Already Solved" text. If they are inserted anywhere else, the contents will never be updated.
+`il` tags are capable of having attributes. There is one attribute with defined behavior, the `name` attribute. This allows you to insert multiple item lists into a description, giving each a name. This looks like:
+`<desc><s>It's a plain pair of black jeans.</s> <s>It has four pockets in total.</s> <s>In the right pocket, you find <il name="RIGHT POCKET"></il>.</s> <s>In the left pocket, you find <il name="LEFT POCKET"></il>.</s> <s>In the right back pocket, you find <il name="RIGHT BACK POCKET"></il>.</s> <s>In the left back pocket, you find <il name="LEFT BACK POCKET"></il>.</s></desc>`
+
+Note that only [[Prefabs|Prefab]], [[Items|Item]], [[Inventory Items|InventoryItem]], and [[Players|Player]] support 
+Lastly, `il` tags can only be used in a certain number of places, and each one has its own limitations. They can be used in:
+* An [[Object]]'s description. A single Object can only have one item list in its description.
+* A [[Prefab]]'s description. A single Prefab can have multiple item lists; however, there must be one for each [[inventory slot|Prefab#inventory]], with names to match. Item lists in a Prefab's description will never be updated. They simply serve as a base for instances of that Prefab.
+* An [[Item]] or [[Inventory Item|InventoryItem]]'s description. The same rules that Prefabs have apply, however these can be updated as other Items/Inventory Items are inserted or removed.
+* A [[Puzzle]]'s "Already Solved" text. A single Puzzle can only have one item list in its "Already Solved" text.
+* A [[Player]]'s description. A single Player can only have two item lists in their description, and they must be named `equipment` and `hands`. Any other item lists will never be updated.
+
+Lastly, every item list must be in its own sentence. That is, a single **s** tag can only have one **il** tag within it.
 
 For examples of how the contents of **il** tags are edited when Items are added or removed, see the test functions in [Tests/test_add_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_add_item.js) and [Tests/test_remove_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_remove_item.js). In each function, the `text` variable contains the original item list, and the `result` variable contains what the item list should become.
 
-To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js).
+To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js). Be sure that [[edit mode]] is on first and load everything afterwards, otherwise the changes from the testparser command will be saved to the spreadsheet.
+
+***
+
+### item
+Example: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a SWIMSUIT</item></il>.</s></desc>`
+
+The **item** tag is used to mark the beginning and ending of [[Items|Item]]. It must go inside an [il tag](#il) and contain only the Item's entire [[single containing phrase|Item#Containing-Phrase]] or a quantity plus its plural containing phrase. For example:
+
+`<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>a pair of NEEDLES</item></il>.</s></desc>`
+
+In this example, the Item, `NEEDLES`, has the single containing phrase `a pair of NEEDLES`. If a player dropped another `NEEDLES` Item into this Object, Alter Ego would change the contents of the **item** tag to the quantity 2 plus the `NEEDLES` Item's plural containing phrase, which is `pairs of NEEDLES`. The description would become:
+
+`<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>2 pairs of NEEDLES</item></il>.</s></desc>`
+
+Likewise, if the player then removed a `NEEDLES` Item from this Object, Alter Ego would revert the description to use the Item's single containing phrase.
 
 ***
 
@@ -129,12 +136,28 @@ If the description belongs to an [[Item]], you can write descriptions that chang
 
 Note that the examples given above are not the only things you can do with the description's container; they are simply the most helpful and commonly used.
 
-#### Game conditionals
-The function which parses descriptions also has access to the entire game. This is most useful when descriptions should change based on the status of a [[Puzzle]]. Because all of the game's data is stored in arrays defined in [game.json](https://github.com/MolSnoo/Alter-Ego/blob/master/game.json), it is easiest to use the [JavaScript find method](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find). Here are just a few examples of ways to use `game` in **if** tags:
-* Indicate if a Puzzle is solved or not: `<desc><s>This is a table for praying.</s> <s>On it there are two CANDLES.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'CANDLES').solved === true"><s>They are currently lit.</s></if><if cond="game.puzzles.find(puzzle => puzzle.name === 'CANDLES').solved === false"><s>If you lit them, maybe you'd be able to pray for something.</s></if></desc>`
-* Indicate if a Puzzle is solved or not when there are several Puzzles with the desired name in different rooms: `<desc><s>You step onto the bridge from the BOTANICAL GARDEN.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'LOCK' && puzzle.location.name === 'bridge').solved === true"><s>A mysterious CAVE is behind where the waterfall used to be.</s></if><if cond="game.puzzles.find(puzzle => puzzle.name === 'LOCK' && puzzle.location.name === 'bridge').solved === false"><s>A WATERFALL roars right next to the bridge as you enter, spraying you with a cool mist.</s></if> <s>The bridge arches up slightly over a beautiful lake, and in the middle of the bridge is a GAZEBO.</s> <s>The other end leads to a GREENHOUSE.</s></desc>`
-* Indicate which Puzzle of a pair is currently solved: `<desc><s>The terminal appears to control the heat sensor for the freezer.</s> <s>It has two buttons: the OFF BUTTON and the ON BUTTON.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'OFF BUTTON').solved === true"><s>The sensor is already off.</s></if><if cond="game.puzzles.find(puzzle => puzzle.name === 'ON BUTTON').solved === true"><s>The sensor is currently on.</s></if></desc>`
-* Indicate if there are players in a given Room: `<desc><s>You look through the peephole.</s> <if cond="let room = game.rooms.find(room => room.name === 'hall-1'); room.occupants.length > 0"><s>There's someone in the hall outside.</s></if><if cond="let room = game.rooms.find(room => room.name === 'hall-1'); room.occupants.length === 0"><s>You don't see anyone in the hall.</s></if></desc>`
+#### Finder conditionals
+The function which parses descriptions also has access to the entire game. This is most useful when descriptions should change based on the status of a [[Puzzle]]. This is made easy using the functions in the [finder module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/finder.js). The finder module includes the following functions (parameters listed in parentheses are optional):
+* `findRoom('room-name')`
+* `findObject('OBJECT NAME', ('location-name'))`
+* `findPrefab('PREFAB ID')`
+* `findItem('PREFAB ID OR IDENTIFIER', ('location-name'), ('Type: CONTAINER NAME'))`
+* `findPuzzle('PUZZLE NAME', ('location-name'))`
+* `findEvent('EVENT NAME')`
+* `findStatusEffect('status effect name')`
+* `findPlayer('Player name')`
+* `findLivingPlayer('Player name')`
+* `findDeadPlayer('Player name')`
+* `findInventoryItem('PREFAB ID OR IDENTIFIER', ('Player name'), ('CONTAINER NAME'), ('EQUIPMENT SLOT'))`
+
+Here are just a few examples of ways to use the finder module in **if** tags:
+* Indicate if a Puzzle is solved or not: `<desc><s>This is a table for praying.</s> <s>On it there are two CANDLES.</s> <if cond="findPuzzle('CANDLES').solved === true"><s>They are currently lit.</s></if><if cond="findPuzzle('CANDLES').solved === false"><s>If you lit them, maybe you'd be able to pray for something.</s></if></desc>`
+* Indicate if a Puzzle is solved or not when there are several Puzzles with the desired name in different rooms: `<desc><s>You step onto the bridge from the BOTANICAL GARDEN.</s> <if cond="findPuzzle('LOCK', 'bridge').solved === true"><s>A mysterious CAVE is behind where the waterfall used to be.</s></if><if cond="findPuzzle('LOCK', 'bridge').solved === false"><s>A WATERFALL roars right next to the bridge as you enter, spraying you with a cool mist.</s></if> <s>The bridge arches up slightly over a beautiful lake, and in the middle of the bridge is a GAZEBO.</s> <s>The other end leads to a GREENHOUSE.</s></desc>`
+* Indicate which Puzzle of a pair is currently solved: `<desc><s>The terminal appears to control the heat sensor for the freezer.</s> <s>It has two buttons: the OFF BUTTON and the ON BUTTON.</s> <if cond="findPuzzle('OFF BUTTON').solved === true"><s>The sensor is already off.</s></if><if cond="findPuzzle('ON BUTTON').solved === true"><s>The sensor is currently on.</s></if></desc>`
+* Indicate if there are players in a given Room: `<desc><s>You look through the peephole.</s> <if cond="findRoom('hall-1').occupants.length > 0"><s>There's someone in the hall outside.</s></if><if cond="findRoom('hall-1').occupants.length === 0"><s>You don't see anyone in the hall.</s></if></desc>`
+* Add additional details to a description based on the presence of an Item: `<desc><s>It's a queen bed with perfectly white sheets<if cond="findItem('COMFORTER', this.location.name, 'Object: BED') !== undefined"> and a thick, black comforter tucked neatly under the mattress</if>.</s> <s>On it, you find <il><item>2 PILLOWS</item> and <item>a COMFORTER</item></il>.</s></desc>`
+* Indicate if another Object is activated or not: `<desc><s>It’s a life-sized iron bull made out of metal, with a chamber so you can climb inside.</s> <var v="this.childPuzzle.alreadySolvedDescription" /> <s>Underneath it is <if cond="findObject('BUTTON', 'torture-chamber').activated === false">what looks like a pit for a campfire</if><if cond="findObject('BUTTON', 'torture-chamber').activated === true">a roaring fire</if>.</s> <s>There is a BUTTON on its nose.</s> <s>Do you dare push it?</s></desc>`
+* Provide details based on the presence of an Inventory Item in the Player's inventory: `<desc><s>You examine the rightmost poster.</s> <s>It seems to be an eye chart to test a patient's vision.</s> <s>There's a line of text on the bottom that's so small you need a magnifying glass to read it.</s> <if cond="findInventoryItem('MAGNIFYING GLASS', player.name) !== undefined"><s>You use your MAGNIFYING GLASS to read the text, which is as follows: "MADE YOU LOOK".</s></if></desc>`
 
 ***
 
@@ -161,7 +184,7 @@ One of the **var** tag's most common uses is changing the description of an Obje
    * Parsed description if `this.childPuzzle.solved === true`: `You examine the table. Looking closely, you can see that it's not a table at all, but a chest! It looks like it requires an old key to open, but it seems to be unlocked. You open the chest. Inside, you find a bottle of PEPSI, a ROPE, and a KNIFE.`
    * Parsed description if `this.childPuzzle.solved === false`: `You examine the table. Looking closely, you can see that it's not a table at all, but a chest! It looks like it requires an old key to open.`
 * Replace the entire description with `childPuzzle.alreadySolvedDescription`: `<desc><if cond="this.childPuzzle.solved === true"><var v="this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>The computer is asking for a password.</s></if></desc>`
-   * `this.childPuzzle.alreadySolvedDescription`: `<desc><s>The computer is logged in.</s> <s>There's no Internet connection, but it seems whoever was using this computer left a saved EMAIL open.</s> <if cond="game.puzzles.find(puzzle => puzzle.name === 'DETONATOR').solved === false"><s>There's also a program called DETONATOR open.</s></if></desc>`
+   * `this.childPuzzle.alreadySolvedDescription`: `<desc><s>The computer is logged in.</s> <s>There's no Internet connection, but it seems whoever was using this computer left a saved EMAIL open.</s> <if cond="findPuzzle('DETONATOR').solved === false"><s>There's also a program called DETONATOR open.</s></if></desc>`
    * Parsed description if `this.childPuzzle.solved === true`: `The computer is logged in. There's no Internet connection, but it seems whoever was using this computer left a saved EMAIL open. There's also a program called DETONATOR open.`
    * Parsed description if `this.childPuzzle.solved === false`: `The computer is asking for a password.`
 
@@ -182,6 +205,6 @@ Another very useful feature of the **var** tag is indicating how many uses a par
 
 #### Other uses
 Because the **var** tag is able to access all of the game's data, it has many more uses. Here are just a few:
-* Indicate which players are in another room: `<desc><s>You look through the window into the pool room below.</s> <s>On the right side of the room you see an Olympic-size swimming pool and on the left is a larger recreational pool, surrounded by a number of beach chairs.</s> <if cond="game.rooms.find(room => room.name === 'rec-pool').occupantsString !== ''"><s>You think you see <var v="game.rooms.find(room => room.name === 'rec-pool').occupantsString" /> down there.</s></if></desc>`
+* Indicate which players are in another room: `<desc><s>You look through the window into the pool room below.</s> <s>On the right side of the room you see an Olympic-size swimming pool and on the left is a larger recreational pool, surrounded by a number of beach chairs.</s> <if cond="findRoom('rec-pool').occupantsString !== ''"><s>You think you see <var v="findRoom('rec-pool').occupantsString" /> down there.</s></if></desc>`
 * Use the player's name: `<desc><s>You look in the mirror.</s> <s>It's you.</s> <s><var v="player.name" />.</s></desc>`
 * Indicate the password to an Object's `childPuzzle`: `<desc><s>You examine the safe.</s> <s>It comes equipped with a small screen and a miniature keyboard.</s> <if cond="this.childPuzzle.solved === true"><s>It's currently unlocked.</s> <var v="this.childPuzzle.alreadySolvedDescription" /></if><if cond="this.childPuzzle.solved === false"><s>It seems to require a password to unlock.</s> <s><if cond="player.name === 'Nero'">You, of course, know that the password is <var v="this.childPuzzle.solution" />.</if></s></if></desc>`
