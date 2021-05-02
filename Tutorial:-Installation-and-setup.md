@@ -257,31 +257,25 @@ Any other categories and channels are optional. One good idea is to have a music
 Next, you will need to create a spreadsheet for Alter Ego to use. For more information, see the article on [[spreadsheets|Spreadsheet]].
 
 ## Step 10: Enable the Google Sheets API
-In order for Alter Ego to work properly, you will need to create a new Google APIs project. The easiest way to do that is to navigate to the [Google Sheets API Quickstart guide](https://developers.google.com/sheets/api/quickstart/nodejs) and click the button under Step 1. It looks like this:
+In order for Alter Ego to work properly, you will need to create a new Google APIs project. The easiest way to do that is to navigate to the [Google Workspace project creation guide](https://developers.google.com/workspace/guides/create-project) and follow the instructions. For step 5 under the **Enable a Google Workspace API** section, search for **Google Sheets API**. Assuming you've done this correctly, you should arrive at a page that looks like this:
 
-![](https://i.imgur.com/oqXaOe4.png)
-
-That should prompt you to enter a name for your project. You can call it whatever you like, but in this example it will be named "Alter Ego". When it's finished, it will show you a box like this:
-
-![](https://i.imgur.com/6JQ3HsD.png)
-
-_The keys shown here are **incredibly** sensitive data. Do not share these with anyone._
-
-You can ignore the **Download client configuration** button. Rather, click on the link at the bottom to go to the **API Console**. That will take you to a page that looks like this:
-
-![](https://i.imgur.com/GwvsCmH.png)
+![](https://i.imgur.com/XhRe8il.png)
 
 ## Step 11: Create a service account
-In order to allow Alter Ego to make changes to the spreadsheet, you'll need to create a service account for it to use. To do that, navigate to the **Credentials** tab on the left-hand side. On the page it brings you to, you should see an OAuth client key. That's what you just created on the Quickstart page. You can delete that. Alter Ego won't be using it.
+In order to allow Alter Ego to make changes to the spreadsheet, you'll need to create a service account for it to use. To do that, navigate to the **Credentials** tab on the left-hand side of the page you were just taken to. Click the **Create credentials** button and select **Service account**. You should be brought to a page like this:
 
-After deleting the OAuth client key, you should have no credentials in your project anymore. Click the **Create credentials** button and select **Service account key**. You should be brought to a page like this:
+![](https://i.imgur.com/xETtI3t.png)
 
-![](https://i.imgur.com/4Uz6dQl.png)
+For the name, enter the bot's name; in this case, it's Test Bot. For the description, enter whatever you like. Next, grant it the "Owner" role. You can skip step 3.
 
-In the **Service account** dropdown, select **New service account**. For the name, enter the bot's name; in this case, it's Test Bot. For the role, hover over **Project** and select **Owner**. Make sure the key type is JSON, then click **Create**. This will download a file to your computer. Don't touch that just yet - there's one thing to do first. Close the warning the API Console shows you and you'll be returned to the Credentials page.
+Once your service account is made, you should see it under the **Service Accounts** list. Click on the edit button for the service account, and then click on the **Keys** tab, so that it brings you to a page like this:
+
+![](https://i.imgur.com/XRC8QSC.png)
+
+Click the **Add Key** button and select **Create new key**. Make sure the key type is JSON, then click **Create**. This will download a file to your computer. Don't touch that just yet - there's one thing to do first. Return to the **Service Accounts** page.
 
 ## Step 12: Share the spreadsheet
-On the Credentials page, you should now see the service account you just created. Click the link labelled **Manage service accounts**. The resulting page will show you a few more details about the service account you made. Copy the account's email address, then head over to the spreadsheet you made earlier.
+On the Service Accounts page, you should now see the service account you just created. Copy its email address, then head over to the spreadsheet you made earlier.
 
 On the spreadsheet, press the **Share** button. Paste the service account's email address into the dialog box and make sure to give it permission to edit the spreadsheet. You can also do the same with any other moderators you have, if you haven't done so already. Once you've done that, you nearly have everything you need.
 
