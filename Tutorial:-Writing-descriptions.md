@@ -69,7 +69,8 @@ The primary function of the **il** tag is so Alter Ego can remove and add Items 
 `il` tags are capable of having attributes. There is one attribute with defined behavior, the `name` attribute. This allows you to insert multiple item lists into a description, giving each a name. This looks like:
 `<desc><s>It's a plain pair of black jeans.</s> <s>It has four pockets in total.</s> <s>In the right pocket, you find <il name="RIGHT POCKET"></il>.</s> <s>In the left pocket, you find <il name="LEFT POCKET"></il>.</s> <s>In the right back pocket, you find <il name="RIGHT BACK POCKET"></il>.</s> <s>In the left back pocket, you find <il name="LEFT BACK POCKET"></il>.</s></desc>`
 
-Note that only [[Prefabs|Prefab]], [[Items|Item]], [[Inventory Items|InventoryItem]], and [[Players|Player]] support 
+Note that only [[Prefabs|Prefab]], [[Items|Item]], [[Inventory Items|InventoryItem]], and [[Players|Player]] support multiple item lists in a single description.
+
 Lastly, `il` tags can only be used in a certain number of places, and each one has its own limitations. They can be used in:
 * An [[Object]]'s description. A single Object can only have one item list in its description.
 * A [[Prefab]]'s description. A single Prefab can have multiple item lists; however, there must be one for each [[inventory slot|Prefab#inventory]], with names to match. Item lists in a Prefab's description will never be updated. They simply serve as a base for instances of that Prefab.
