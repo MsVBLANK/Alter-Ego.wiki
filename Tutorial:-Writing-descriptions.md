@@ -59,7 +59,7 @@ Example: `<desc><s>The floor beneath you is soft and earthy.</s> <s>You find <il
 The **il** tag, short for **item list**, is used to mark the beginning and ending of a list of Items, though it can include non-Items as well. In the example above, the set of **il** tags contains nothing. In this case, when this description is sent to a player, the entire sentence containing the pair of **il** tags will be removed. That is, the player will be sent: `The floor beneath you is soft and earthy.`
 
 The primary function of the **il** tag is so Alter Ego can remove and add Items to descriptions as players take and drop them, while making sentences that are grammatically correct. For that to be possible, the grammar within an item list must be correct to begin with. In order to do that, several rules should be followed:
-* **item** tags should be wrapped around either the entire single containing phrase or plural containing phrase around that item
+* **item** tags should be wrapped around either the entire single containing phrase or plural containing phrase of that item.
 * If there are two items, the item list should follow this format: `<il><item>ITEM 1</item> and <item>ITEM 2</item></il>`. That is, the word "and" should be between the two item tags.
 * If there are three or more items, the items should be comma separated, and an Oxford comma should be used before the "and" preceding the last item. That is, it should follow this format: `<il><item>ITEM 1</item>, <item>ITEM 2</item>, and <item>ITEM 3</item></il>`.
 * Periods and other sentence-ending punctuation should not placed within **il** tags.
