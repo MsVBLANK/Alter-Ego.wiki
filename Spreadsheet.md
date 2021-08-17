@@ -1,5 +1,3 @@
-> **WARNING:** This article is out of date.
-
 In the Neo World Program, all of the [[map|Map]] data is stored on a Google Sheet. There are a number of reasons for this:
 1. It allows multiple [[moderators|Moderator]] to collaborate and develop the map together.
 1. It requires the data be organized in a consistent way which is easily readable by a bot such as Alter Ego.
@@ -12,6 +10,7 @@ Alter Ego uses the [Google Sheets API](https://developers.google.com/sheets/api/
 ## Creation
 In order to create a workable spreadsheet, the latest version template should be duplicated into a moderator's Google Drive by [accessing this link](https://docs.google.com/spreadsheets/d/1MqdWPqUmhR6qqJJsC5zMwyvIYmIwENEFcYENBd50Iwg/edit?usp=sharing), opening the **File** menu, and selecting **Make a copy**. At this point, they will have a copy that they can edit as they please.
 
+> **WARNING:** The rest of this article is out of date.
 ## Rooms
 ![An ideal Rooms sheet](https://i.imgur.com/0M5aGpy.png)
 The Rooms sheet contains all of the Rooms on the map. Each row is an individual Exit, and each column is a different characteristic of that Exit. A Room may have multiple Exits. To make it more clear which Exits belong to which Room, it is best to merge all of the rows in the first two columns for a given Room.
@@ -41,13 +40,31 @@ This is the name of the Exit in the Room specified in Column E that the player w
 ### Column H: Parsed Room Description
 
 ## Objects
+For more information on the Object data structure, see the article on [[Objects|Object]].
+
+## Prefabs
+For more information on the Prefab data structure, see the article on [[Prefabs|Prefab]].
 
 ## Items
+For more information on the Item data structure, see the article on [[Items|Item]].
 
-## Clues
+## Recipes
+For more information on the Recipe data structure, see the article on [[Recipes|Recipe]].
 
 ## Puzzles
+For more information on the Puzzle data structure, see the article on [[Puzzles|Puzzle]].
+
+## Events
+For more information on the Event data structure, see the article on [[Events|Event]].
 
 ## Status Effects
+For more information on the Status Effect data structure, see the article on [[Status Effects|Status Effect]].
 
 ## Players
+For more information on the Player data structure, see the article on [[Players|Player]].
+
+## Inventory Items
+For more information on the Inventory Item data structure, see the article on [[Inventory Items|Inventory Item]].
+
+## Gestures
+For more information on the Gesture data structure, see the article on [[Gestures|Gesture]].
