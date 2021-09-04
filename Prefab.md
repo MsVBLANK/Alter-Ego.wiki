@@ -7,7 +7,7 @@ Due to the versatility of functions that different items can have, Prefabs have 
 * Spreadsheet label: **Prefab ID**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.id`
 
-This is a unique identifier for the Prefab. All letters should be capitalized, and spaces and apostrophes are allowed. Though different Prefabs can have many attributes in common, no two Prefabs can have the same ID.
+This is a unique identifier for the Prefab. All letters should be capitalized, and spaces are allowed. Though different Prefabs can have many attributes in common, no two Prefabs can have the same ID.
 
 ### Single Name
 * Spreadsheet label: **Prefab Name**
