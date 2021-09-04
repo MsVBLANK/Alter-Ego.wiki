@@ -82,6 +82,10 @@ This should be one of two roles in your server at the moment. Disable all permis
 * Attach Files _(optional)_
 * Add Reactions _(optional)_
 * Use External Emojis _(optional)_
+   * If this permission is not enabled, then any external emojis that are sent in a Room channel, whether by a Player or a [[moderator]], will not be sent in [[spectator channels|spectator channel]]. Instead, they will be replaced with the name of the emoji.
+* Use External Stickers _(optional)_
+   * Stickers will not show up in spectator channels under any circumstances.
+
 
 ### [Bot name]
 This will have been automatically created when you added your bot to the server and will be the name of your bot. You can change the role's name if you wish, but be sure to give enable the following setting:
