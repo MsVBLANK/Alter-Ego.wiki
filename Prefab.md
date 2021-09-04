@@ -13,7 +13,7 @@ This is a unique identifier for the Prefab. All letters should be capitalized, a
 * Spreadsheet label: **Prefab Name**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
 
-This is the name used to refer to a singular instance of an Item or Inventory Item using this Prefab. When [[Players|Player]] uses a command to interact with an Item or Inventory Item using this Prefab, this string is what they will need to enter to refer to it. All letters should be capitalized, and spaces and apostrophes are allowed.
+This is the name used to refer to a singular instance of an Item or Inventory Item using this Prefab. When [[Players|Player]] use a command to interact with an Item or Inventory Item using this Prefab, this string is what they will need to enter to refer to it. All letters should be capitalized, and spaces and apostrophes are allowed.
 
 ### Plural Name
 * Spreadsheet label: **Prefab Name**
