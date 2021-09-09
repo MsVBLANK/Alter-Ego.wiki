@@ -26,16 +26,19 @@ Every [[Room]] is represented by a [Discord text channel](https://discord.js.org
 
 Every [[Whisper]] is also represented by a Discord text channel. When a Whisper is created between two or more Players, a new channel will be created in the Whisper category, and only the Players in the Whisper will be granted read access to that channel. When a Player leaves the Room or is otherwise removed from the Room's channel, their read access to all Whispers they were in will be revoked. Their name will also be removed from the Whisper name, whose channel name will be edited accordingly. When all Players in a Whisper leave the Room, the Whisper channel will either be archived or immediately deleted, depending on the [[audoDeleteWhisperChannels setting|Settings#autodeletewhisperchannels]].
 
+Every [[spectator channel]] also has a Discord text channel. When Player data is loaded from the spreadsheet, Alter Ego will check to see if that Player already has a spectator channel in the Spectator category. If not, it will create one with that Player's name. It will not do this if there are already 50 spectator channels in the category.
+
 When a Player enters a Room, inspects an [[Object]] or [[Item]], or otherwise does something that requires text from the [[Speadsheet]] be sent, Alter Ego will send the text to that Player via DM. Any [[Narration]] regarding a Player action will generally be sent to the channel of the Room that Player is in.
 
 ## Limitations
 Discord servers have a number of limits. Many of them are listed on [this page](https://discordia.me/en/server-limits), but the following are relevant to Alter Ego and the Neo World Program:
 * A server can have _at most_ **500 channels** - text, voice, and categories combined. Once 500 channels are reached, no more channels can be created.
-   * Because each Room is represented by its own channel, and because there are 10 channels (including categories) minimum that Alter Ego requires outside of Room and Whisper channels, a single game can have _at most_ about **440 Rooms**. This number would consist of 8 categories for Rooms, each containing 50 channels, as well as a 9th category containing only 31 channels. Theoretically, a single game could have up to **491 Rooms**, but only if Whispers are disabled and the Whisper category is deleted.
+   * Because each Room is represented by its own channel, and because there are 10 channels (including categories) minimum that Alter Ego requires outside of Room and Whisper channels, a single game can have _at most_ about **440 Rooms**. This number would consist of 8 categories for Rooms, each containing 50 channels, as well as a 9th category containing only 31 channels. This number does not account for spectator channels. Theoretically, a single game could have up to **491 Rooms**, but only if Whispers are disabled, no Players have spectator channels, and the Whisper and Spectator categories are deleted.
 * A channel category can have _at most_ **50 channels** - text and voice combined. Once 50 channels are reached, no more channels can be created in the category.
    * If a game has more than 50 Rooms, additional Room categories will have to be created.
-* Message limit: **2,000 characters**. (note: user/channel/role mentions and emojis contain more characters than are shown)
+* Message limit: **2,000 characters**. Nitro users have a message limit of **4,000** characters. (note: user/channel/role mentions and emojis contain more characters than are shown)
    * If a description (without formatting characters) is longer than 2,000 characters, Alter Ego will not be able to send it to a Player.
+   * If a Player with Discord Nitro sends a message in a Room or Whisper channel that is longer than 2,000 characters, it will not be sent to spectator channels. Players should be discouraged from doing this.
 * Username/nickname: **32 characters**.
    * A Player's name must be 32 characters or fewer.
 
