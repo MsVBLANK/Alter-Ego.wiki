@@ -84,7 +84,7 @@ This is the description of the Object. When a Player inspects this Object, they 
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Object.
 
 ### Process
-* Class attribute: [[object]](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) `this.process`
+* Class attribute: [object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) `this.process`
 
 This is an internal attribute used to process Recipes. It has the following structure:
 
