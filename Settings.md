@@ -7,9 +7,6 @@ This is what users must begin their messages with in order to run a command. If 
 ### debug
 This is a simple [Boolean value](https://en.wikipedia.org/wiki/Boolean_data_type). If this is `true`, Alter Ego will start in [[debug mode|Debug mode]]. If this is `false`, it will start normally.
 
-### testing
-This is another Boolean value. If this is `true`, Alter Ego will run all functions in the [tests directory](#testsDir) when it starts up. If this is `false`, it won't. This is primarily used during development, so unless you're coding new functionality, this should be false.
-
 ## Directories
 ### commandsDir
 This is the name of the folder that contains all of Alter Ego's commands. This generally shouldn't be changed.
@@ -61,8 +58,8 @@ This is an [array](https://en.wikipedia.org/wiki/Array_data_structure) of arrays
 This is the default description that will be applied to each player's Description cell on the Players sheet when the startgame timer ends. Once it is on the spreadsheet, it should be edited to describe each player's appearance. The item lists should also be filled out to contain the containing phrases for the default inventory, if it has been changed.
 
 ## Other game data
-### metersPerPixel
-This is how many meters are represented by a single pixel on your [[Map]]. When calculating the amount of time it takes a player to move from one room to another, Alter Ego needs to convert the distance between the two rooms from pixels to meters. In order to set this properly, find a part of your map with a standard size (for example, a basketball court must be 28 x 15 meters according to the International Basketball Federation). Divide its length in meters by the number of pixels making up that length. The result should go here.
+### pixelsPerMeter
+This is how many pixels it takes to represent 1 meter on your [[Map]]. When calculating the amount of time it takes a player to move from one room to another, Alter Ego needs to convert the distance between the two rooms from pixels to meters. In order to set this properly, find a part of your map with a standard size (for example, a basketball court must be 28 x 15 meters according to the International Basketball Federation). Divide the number of pixels making up its length by its length in meters. The result should go here.
 
 ### staminaUseRate
 This is used to calculate how much stamina a player will lose every 1/10th of a second they are moving. You can change this to be higher or lower, depending on how quickly you want players to lose stamina, but it should always be a negative number.
@@ -86,7 +83,7 @@ This is the URL of an image that will be inserted into the [[Room MessageEmbed|R
 This is a Boolean value that determines whether or not [[Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
 
 ### autoClean
-This is a Boolean value that determines whether or not Items and Inventory Items will be deleted from the spreadsheet when their quantity is 0. If this is `true`, then they will be automatically deleted. If this is `false`, they will remain on the spreadsheet with a quantity of 0.
+This is a Boolean value that determines whether or not Items and Inventory Items will be deleted from the spreadsheet when their quantity is 0. If this is `true`, then they will be automatically deleted. If this is `false`, they will remain on the spreadsheet with a quantity of 0. **Note: This feature is experimental and untested. Severe sheet issues could occur if this is enabled.**
 
 ### autoSaveInterval
 This is how often, in seconds, Alter Ego should update the spreadsheet with any necessary changes. The default is `30`.
