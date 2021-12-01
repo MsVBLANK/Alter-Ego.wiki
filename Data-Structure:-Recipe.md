@@ -1,15 +1,15 @@
-A **Recipe** is a data structure in the [[Neo World Program]]. Its primary purpose is to allow [[Players|Player]] to transform [[Items|Item]] or [[Inventory Items|Inventory Item]] into other Items or Inventory Items using game-like crafting mechanics.
+A **Recipe** is a data structure in the [[Neo World Program]]. Its primary purpose is to allow [[Players|Data-Structure:-Player]] to transform [[Items|Data-Structure:-Item]] or [[Inventory Items|Data-Structure:-InventoryItem]] into other Items or Inventory Items using game-like crafting mechanics.
 
-This article will impose two terms. **Crafting** is the act of transforming two Inventory Items into up to two Inventory Items using the [craft command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_player.js). **Processing** is the act of transforming one or more Items into zero or more Items using an [[Object]]. Every Recipe is either a crafting-type Recipe or a processing-type Recipe, but not both.
+This article will impose two terms. **Crafting** is the act of transforming two Inventory Items into up to two Inventory Items using the [craft command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_player.js). **Processing** is the act of transforming one or more Items into zero or more Items using an [[Object|Data-Structure:-Object]]. Every Recipe is either a crafting-type Recipe or a processing-type Recipe, but not both.
 
 ## Attributes
 Recipes have relatively few attributes. Their behavior is entirely static, incapable of changing. These attributes simply serve to provide instructions for Alter Ego to follow. Note that if an attribute is _internal_, that means it only exists within the [Recipe class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Recipe.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
 
 ### Ingredients
 * Spreadsheet label: **Ingredient Prefab(s)**
-* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Prefab]]> `this.ingredients`
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Prefab|Data-Structure:-Prefab]]> `this.ingredients`
 
-This is a comma-separated list of [[Prefab IDs|Prefab#id]]. When Recipes are loaded, Alter Ego will automatically convert these to actual references to the Prefabs. Ingredients determine what Items or Inventory Items are required for the Recipe. Multiple Recipes can have the same list of ingredients. There are different sets of rules for ingredients, depending on the Recipe's type.
+This is a comma-separated list of [[Prefab IDs|Data-Structure:-Prefab#id]]. When Recipes are loaded, Alter Ego will automatically convert these to actual references to the Prefabs. Ingredients determine what Items or Inventory Items are required for the Recipe. Multiple Recipes can have the same list of ingredients. There are different sets of rules for ingredients, depending on the Recipe's type.
 
 Crafting-type Recipes:
 * Must have exactly two ingredients and
@@ -20,7 +20,7 @@ Processing-type Recipes:
 * Can have infinitely many ingredients, and
 * Must not have more than one of the same Prefab as ingredients.
 
-Note that the final rule only applies due to the way Items with the same Prefab ID are concatenated with the [[quantity attribute|Item#quantity]]. If the Items are on two different rows of the spreadsheet due to having some difference between them, such as different numbers of [[uses|Item#uses]] or different [[descriptions|Item#description]], then processing-type Recipes can be carried out with multiple of the same Prefab as ingredients. However, because this will rarely be the case, processing-type Recipes with more than one of the same Prefab as ingredients should be avoided.
+Note that the final rule only applies due to the way Items with the same Prefab ID are concatenated with the [[quantity attribute|Data-Structure:-Item#quantity]]. If the Items are on two different rows of the spreadsheet due to having some difference between them, such as different numbers of [[uses|Data-Structure:-Item#uses]] or different [[descriptions|Data-Structure:-Item#description]], then processing-type Recipes can be carried out with multiple of the same Prefab as ingredients. However, because this will rarely be the case, processing-type Recipes with more than one of the same Prefab as ingredients should be avoided.
 
 ### Object Tag
 * Spreadsheet label: **Requires Object with Tag**
@@ -28,7 +28,7 @@ Note that the final rule only applies due to the way Items with the same Prefab 
 
 This is a simple phrase that determines which Objects can be used to process this Recipe, if any. There are no rules for how Object tags must be named, but a single Recipe can only have one Object tag. The presence of an Object tag determines the type of each Recipe. If an Object tag is given, it will be a processing-type Recipe. If no Object tag is given, it will be a crafting-type Recipe.
 
-The tag should match exactly the [[Recipe tag|Object#recipe-tag]] of any Objects that can be used to process this Recipe. For example, a Recipe with the Object tag "blender" can only be processed by an Object with the Recipe tag "blender" when it is activated.
+The tag should match exactly the [[Recipe tag|Data-Structure:-Object#recipe-tag]] of any Objects that can be used to process this Recipe. For example, a Recipe with the Object tag "blender" can only be processed by an Object with the Recipe tag "blender" when it is activated.
 
 ### Duration
 * Spreadsheet label: **Wait Duration**
@@ -49,9 +49,9 @@ So, a Recipe that should take 30 seconds to process should have a duration of `3
 
 ### Products
 * Spreadsheet label: **Produces**
-* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Prefab]]> `this.products`
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Prefab|Data-Structure:-Prefab]]> `this.products`
 
-This is a comma-separated list of [[Prefab IDs|Prefab#id]]. When Recipes are loaded, Alter Ego will automatically convert these to actual references to the Prefabs. Products determine what the ingredients will be turned into upon completion of the Recipe. There are different sets of rules for products, depending on the Recipe's type.
+This is a comma-separated list of [[Prefab IDs|Data-Structure:-Prefab#id]]. When Recipes are loaded, Alter Ego will automatically convert these to actual references to the Prefabs. Products determine what the ingredients will be turned into upon completion of the Recipe. There are different sets of rules for products, depending on the Recipe's type.
 
 Crafting-type Recipes:
 * Must not have more than two products and
@@ -84,24 +84,24 @@ This is an internal attribute, but it can also be found on the spreadsheet. This
 
 ## Crafting
 Crafting is a simple game mechanic that uses Recipes. It makes use of the [craft Player method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Player.js#L1488). Whether the action is initiated [by a Player](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_player.js) or [by a Moderator](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_moderator.js), the rules are the same:
-* The Player must have [[Equipment Slots|Equipment Slot]] named "RIGHT HAND" and "LEFT HAND".
+* The Player must have [[Equipment Slots|Data-Structure:-EquipmentSlot]] named "RIGHT HAND" and "LEFT HAND".
 * The Player must have two Inventory Items, one equipped to their RIGHT HAND and one equipped to their LEFT HAND.
 * There must be a crafting-type Recipe whose ingredients are the Prefabs underlying the Player's two held Inventory Items.
 
 If all of the above requirements are met, the Player will craft the two Inventory Items together.
 
-First, Alter Ego checks to see if any of the ingredients are also products. If that is the case, it then checks if the Inventory Item only has 1 use left. If so, the Inventory Item will be replaced with its [[next stage|Prefab#next-stage]]. If it doesn't have a next stage, it will simply be destroyed. If the Inventory Item has a limited number of uses but it has more than 1 use left, its number of uses will be decreased by 1.
+First, Alter Ego checks to see if any of the ingredients are also products. If that is the case, it then checks if the Inventory Item only has 1 use left. If so, the Inventory Item will be replaced with its [[next stage|Data-Structure:-Prefab#next-stage]]. If it doesn't have a next stage, it will simply be destroyed. If the Inventory Item has a limited number of uses but it has more than 1 use left, its number of uses will be decreased by 1.
 
 As an example of the above condition, suppose there is a crafting-type Recipe whose ingredients are a CLEAN GLASS and a JUG OF ORANGE JUICE, and whose products are a GLASS OF ORANGE JUICE and a JUG OF ORANGE JUICE. The JUG OF ORANGE JUICE has 6 uses. Each time it is used to produce a GLASS OF ORANGE JUICE, its number of uses decreases by 1. If its number of uses decreases to 0, then it will be replaced with its next stage, an EMPTY JUG OF ORANGE JUICE, at which point it can no longer be crafted.
 
 The respective Inventory Items will then be [replaced](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Modules/itemManager.js#L126) with the properties of the product Prefabs. When Inventory Items are replaced, any Inventory Items contained inside them will be recursively [destroyed](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Modules/itemManager.js#L206). If there is only 1 product, then the second ingredient will simply be destroyed, and only the first ingredient will be replaced. If there are 0 products, then both ingredients will be destroyed, and no products will be created.
 
-Once the ingredients are finished being crafted, Alter Ego will send the Player the Recipe's completed description. Additionally, if any of the product Prefabs are [[non-discreet|Prefab#discreet]], Alter Ego will [[narrate|Narration]] the Player crafting them.
+Once the ingredients are finished being crafted, Alter Ego will send the Player the Recipe's completed description. Additionally, if any of the product Prefabs are [[non-discreet|Data-Structure:-Prefab#discreet]], Alter Ego will [[narrate|Data-Structure:-Narration]] the Player crafting them.
 
 ## Processing
 Processing is a complex game mechanic that uses Recipes. It makes use of the [processRecipes Object method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Object.js#L96).
 
-Recipes can be processed in an Object as long as that Object is [[activated|Object#activated]] and has a [[Recipe tag|Object#recipe-tag]] that matches the Recipe's Object tag, regardless of how the Object was activated. There are four ways an Object can be activated:
+Recipes can be processed in an Object as long as that Object is [[activated|Data-Structure:-Object#activated]] and has a [[Recipe tag|Data-Structure:-Object#recipe-tag]] that matches the Recipe's Object tag, regardless of how the Object was activated. There are four ways an Object can be activated:
 * By a Player using the [use_player command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/use_player.js),
 * By a Moderator using the [object_moderator command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/object_moderator.js),
 * By a Puzzle or Event's solved/unsolved or triggered/ended commands using the [object_bot command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/object_bot.js), or
@@ -111,9 +111,9 @@ While an Object with a Recipe tag is activated, Alter Ego will attempt every sec
 
 If Alter Ego finds a Recipe that it can process using the Object, it will begin processing the Recipe. If the Object was activated by a Player, whether forcibly or by their own will, they will be sent the Recipe's initiated description. However, even if the Object was not activated by a Player for the current Recipe being processed, it will still be processed. If a Recipe was already being processed and a different one that uses more of the Object's Items is found, then it will be canceled in favor of the new one.
 
-A Recipe being processed means that the [[Object's process variable|Object#process]] has been assigned, and that Alter Ego will decrement the process's duration by 1 every second. When the duration reaches 0, the Items are [processed](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Object.js#L208).
+A Recipe being processed means that the [[Object's process variable|Data-Structure:-Object#process]] has been assigned, and that Alter Ego will decrement the process's duration by 1 every second. When the duration reaches 0, the Items are [processed](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Object.js#L208).
 
-Alter Ego checks that all of the Items required for the Recipe are still contained in the Object. If it is, it then checks to see if any of the ingredients are also products. If that is the case, it then checks if the Item only has 1 use left. If so, the Item will be replaced with its [[next stage|Prefab#next-stage]]. If the Item has a limited number of uses but it has more than 1 use left, its number of uses will be decreased by 1. This follows the same logic as in crafting-type Recipes.
+Alter Ego checks that all of the Items required for the Recipe are still contained in the Object. If it is, it then checks to see if any of the ingredients are also products. If that is the case, it then checks if the Item only has 1 use left. If so, the Item will be replaced with its [[next stage|Data-Structure:-Prefab#next-stage]]. If the Item has a limited number of uses but it has more than 1 use left, its number of uses will be decreased by 1. This follows the same logic as in crafting-type Recipes.
 
 If all of the Items are still in the Object, it destroys all of them regardless of quantity. So, even if a Recipe with multiple ingredients only requires 1 of a certain ingredient, all copies of that ingredient will be destroyed. Items contained inside of an ingredient will be recursively destroyed as well.
 
