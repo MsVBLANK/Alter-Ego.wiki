@@ -55,9 +55,9 @@ This is an internal attribute, but it can also be found on the spreadsheet. This
 ### Occupants
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Player]]> `this.occupants`
 
-This is an internal attribute. It is an array of all Players currently in the Room, sorted by each Player's [[name|Player#name]] in alphabetical order.
+This is an internal attribute. It is an array of all Players currently in the Room.
 
 ### Occupants String
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.occupantsString`
 
-This is an internal attribute. It is a string listing all of the Room's occupants' [[display names|Player#displayName]], however any Players with the `hidden` [[attribute|Attributes]] are omitted.
+This is an internal attribute. It is a string listing all of the Room's occupants' [[display names|Player#displayName]] in alphabetical order, however any Players with the `hidden` [[attribute|Attributes]] are omitted.
