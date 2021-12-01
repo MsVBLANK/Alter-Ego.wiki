@@ -24,32 +24,32 @@ This is the name of the folder that contains all of Alter Ego's test functions. 
 All of the settings in this section will be uploaded to the [[Players sheet|Spreadsheet#Players]] when the startgame timer ends. They can be changed to suit each individual player on the spreadsheet itself before all game data is loaded for the first time. 
 
 ### defaultStats
-These are the default [[stats|Player#Stats]] a player will have. These should generally be changed on the spreadsheet to suit each individual player before the game is officially started.
+These are the default [[stats|Data-Structure:-Player#Stats]] a player will have. These should generally be changed on the spreadsheet to suit each individual player before the game is officially started.
 
 #### strength
-The [[strength stat|Player#Strength]] determines the maximum weight a Player is able to carry as well as the likelihood of attacking successfully in [[dice rolls|Die]]. The formula for calculating their [[maximum carry weight|Player#maximum-carry-weight]] is:
+The [[strength stat|Data-Structure:-Player#Strength]] determines the maximum weight a Player is able to carry as well as the likelihood of attacking successfully in [[dice rolls|Data-Structure:-Die]]. The formula for calculating their [[maximum carry weight|Data-Structure:-Player#maximum-carry-weight]] is:
 
 `Max carry weight (kg) = 1.783 * strength^2 - 2 * strength + 22`
 
 #### intelligence
-The [[intelligence stat|Player#Intelligence]] isn't used by Alter Ego's internal code, however it can be used in [[if conditionals|Tutorial:-Writing-descriptions#if]] to alter what a player sees when inspecting various things. This is most helpful for investigations.
+The [[intelligence stat|Data-Structure:-Player#Intelligence]] isn't used by Alter Ego's internal code, however it can be used in [[if conditionals|Tutorial:-Writing-descriptions#if]] to alter what a player sees when inspecting various things. This is most helpful for investigations.
 
 #### dexterity
-The [[dexterity stat|Player#Dexterity]] determines how likely a Player is to dodge an attack from another Player in dice rolls. It also determines how likely a Player is to succeed when [[stealing]] Items from another Player.
+The [[dexterity stat|Data-Structure:-Player#Dexterity]] determines how likely a Player is to dodge an attack from another Player in dice rolls. It also determines how likely a Player is to succeed when [[stealing]] Items from another Player.
 
 #### speed
-The [[speed stat|Player#Speed]] is used to calculate how quickly a player can move from one room to another. The base formula for calculating their rate of movement (without factoring in slope) is:
+The [[speed stat|Data-Structure:-Player#Speed]] is used to calculate how quickly a player can move from one room to another. The base formula for calculating their rate of movement (without factoring in slope) is:
 
 `Rate (m/ms) = 0.0183 * speed^2 + 0.005 * speed + 0.916`
 
 #### stamina
-The [[stamina stat|Player#Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect]].
+The [[stamina stat|Data-Structure:-Player#Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect|Data-Structure:-Status]].
 
 ### defaultLocation
-This is the name of the [[Room]] that all players will start in at the beginning of the game.
+This is the name of the [[Room|Data-Structure:-Room]] that all players will start in at the beginning of the game.
 
 ### defaultStatusEffects
-This is a comma-separated list of [[Status Effects|Status Effect]] that will be inflicted on all players at the beginning of the game.
+This is a comma-separated list of [[Status Effects|Data-Structure:-Status]] that will be inflicted on all players at the beginning of the game.
 
 ### defaultInventory
 This is an [array](https://en.wikipedia.org/wiki/Array_data_structure) of arrays that creates the default player inventory on the spreadsheet. This is used to initialize the Inventory Items sheet when the startgame timer ends. If you wish to change the default inventory that players start with, you can do so here. Note that if the `#` character is found in the container identifier slot, Alter Ego will replace it with a unique number for each player.
@@ -74,13 +74,13 @@ This is an integer that indicates the lowest possible number for a standard die 
 This is an integer that indicates the highest possible number for a standard die roll. The default is `6`, but it can be changed to any number higher than diceMin.
 
 ### defaultDropObject
-This is the name of the [[Object]] in each room that players will drop Items on if they don't specify one themselves. Every Room must have an Object with this name capable of holding Items.
+This is the name of the [[Object|Data-Structure:-Object]] in each room that players will drop Items on if they don't specify one themselves. Every Room must have an Object with this name capable of holding Items.
 
 ### defaultRoomIconURL
-This is the URL of an image that will be inserted into the [[Room MessageEmbed|Room#room-description]] when a player enters or inspects a Room if the Room does not have a unique icon URL. This must end in `.jpg`, `.png`, or `.gif`. If this is left blank and the Room does not have a unique icon URL, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
+This is the URL of an image that will be inserted into the [[Room MessageEmbed|Data-Structure:-Room#room-description]] when a player enters or inspects a Room if the Room does not have a unique icon URL. This must end in `.jpg`, `.png`, or `.gif`. If this is left blank and the Room does not have a unique icon URL, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
 
 ### autoDeleteWhisperChannels
-This is a Boolean value that determines whether or not [[Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
+This is a Boolean value that determines whether or not [[Whisper|Data-Structure:-Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
 
 ### autoClean
 This is a Boolean value that determines whether or not Items and Inventory Items will be deleted from the spreadsheet when their quantity is 0. If this is `true`, then they will be automatically deleted. If this is `false`, they will remain on the spreadsheet with a quantity of 0. **Note: This feature is experimental and untested. Severe sheet issues could occur if this is enabled.**
@@ -104,6 +104,7 @@ These are Discord user activities that Alter Ego will set for itself at certain 
     * STREAMING
     * LISTENING
     * WATCHING
+    * COMPETING
 * **string**: This is the name of the activity that will be used after the verb.
 
 ### onlineActivity
