@@ -11,34 +11,34 @@ Alter Ego uses the [Google Sheets API](https://developers.google.com/sheets/api/
 In order to create a workable spreadsheet, the latest version template should be duplicated into a moderator's Google Drive by [accessing this link](https://docs.google.com/spreadsheets/d/1MqdWPqUmhR6qqJJsC5zMwyvIYmIwENEFcYENBd50Iwg/edit?usp=sharing), opening the **File** menu, and selecting **Make a copy**. At this point, they will have a copy that they can edit as they please.
 
 ## Rooms
-For more information on the Object data structure, see the article on [[Rooms|Room]].
+For more information on the Object data structure, see the article on [[Rooms|Data-Structure:-Room]].
 
 ## Objects
-For more information on the Object data structure, see the article on [[Objects|Object]].
+For more information on the Object data structure, see the article on [[Objects|Data-Structure:-Object]].
 
 ## Prefabs
-For more information on the Prefab data structure, see the article on [[Prefabs|Prefab]].
+For more information on the Prefab data structure, see the article on [[Prefabs|Data-Structure:-Prefab]].
 
 ## Items
-For more information on the Item data structure, see the article on [[Items|Item]].
+For more information on the Item data structure, see the article on [[Items|Data-Structure:-Item]].
 
 ## Recipes
-For more information on the Recipe data structure, see the article on [[Recipes|Recipe]].
+For more information on the Recipe data structure, see the article on [[Recipes|Data-Structure:-Recipe]].
 
 ## Puzzles
-For more information on the Puzzle data structure, see the article on [[Puzzles|Puzzle]].
+For more information on the Puzzle data structure, see the article on [[Puzzles|Data-Structure:-Puzzle]].
 
 ## Events
-For more information on the Event data structure, see the article on [[Events|Event]].
+For more information on the Event data structure, see the article on [[Events|Data-Structure:-Event]].
 
 ## Status Effects
-For more information on the Status Effect data structure, see the article on [[Status Effects|Status Effect]].
+For more information on the Status Effect data structure, see the article on [[Status Effects|Data-Structure:-Status]].
 
 ## Players
-For more information on the Player data structure, see the article on [[Players|Player]].
+For more information on the Player data structure, see the article on [[Players|Data-Structure:-Player]].
 
 ## Inventory Items
-For more information on the Inventory Item data structure, see the article on [[Inventory Items|Inventory Item]].
+For more information on the Inventory Item data structure, see the article on [[Inventory Items|Data-Structure:-InventoryItem]].
 
 ## Gestures
-For more information on the Gesture data structure, see the article on [[Gestures|Gesture]].
+For more information on the Gesture data structure, see the article on [[Gestures|Data-Structure:-Gesture]].
