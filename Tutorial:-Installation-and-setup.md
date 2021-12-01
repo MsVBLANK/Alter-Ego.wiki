@@ -42,9 +42,9 @@ You can ignore this for now. Navigate over to the Bot tab on the left-hand side,
 
 On this page, you can change the bot's name, set its profile picture, and a few other things. _Be sure to uncheck the **Public Bot** setting! Alter Ego can only be on one server, so you definitely don't want people inviting it to their own servers!_
 
-In order for Alter Ego to function properly, you _must_ check the two options under the **Privileged Gateway Intents** section, specifically the **Presence Intent** and **Server Members Intent**. If you've done this right, it will look like this:
+In order for Alter Ego to function properly, you _must_ check the three options under the **Privileged Gateway Intents** section, specifically the **Presence Intent**, **Server Members Intent**, and **Message Content Intent**. If you've done this right, it will look like this:
 
-![](https://i.imgur.com/9C0DvCc.png)
+![](https://i.imgur.com/mj2Qx5l.png)
 
 ## Step 5: Create a Discord server
 Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
