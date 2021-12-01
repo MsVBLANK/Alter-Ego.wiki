@@ -69,27 +69,27 @@ The primary function of the **il** tag is so Alter Ego can remove and add Items 
 `il` tags are capable of having attributes. There is one attribute with defined behavior, the `name` attribute. This allows you to insert multiple item lists into a description, giving each a name. This looks like:
 `<desc><s>It's a plain pair of black jeans.</s> <s>It has four pockets in total.</s> <s>In the right pocket, you find <il name="RIGHT POCKET"></il>.</s> <s>In the left pocket, you find <il name="LEFT POCKET"></il>.</s> <s>In the right back pocket, you find <il name="RIGHT BACK POCKET"></il>.</s> <s>In the left back pocket, you find <il name="LEFT BACK POCKET"></il>.</s></desc>`
 
-Note that only [[Prefabs|Prefab]], [[Items|Item]], [[Inventory Items|InventoryItem]], and [[Players|Player]] support multiple item lists in a single description.
+Note that only [[Prefabs|Data-Structure:-Prefab]], [[Items|Data-Structure:-Item]], [[Inventory Items|Data-Structure:-InventoryItem]], and [[Players|Data-Structure:-Player]] support multiple item lists in a single description.
 
 Lastly, `il` tags can only be used in a certain number of places, and each one has its own limitations. They can be used in:
-* An [[Object]]'s description. A single Object can only have one item list in its description.
-* A [[Prefab]]'s description. A single Prefab can have multiple item lists; however, there must be one for each [[inventory slot|Prefab#inventory]], with names to match. Item lists in a Prefab's description will never be updated. They simply serve as a base for instances of that Prefab.
-* An [[Item]] or [[Inventory Item|InventoryItem]]'s description. The same rules that Prefabs have apply, however these can be updated as other Items/Inventory Items are inserted or removed.
-* A [[Puzzle]]'s "Already Solved" text. A single Puzzle can only have one item list in its "Already Solved" text.
-* A [[Player]]'s description. A single Player can only have two item lists in their description, and they must be named `equipment` and `hands`. Any other item lists will never be updated.
+* An [[Object|Data-Structure:-Object]]'s description. A single Object can only have one item list in its description.
+* A [[Prefab|Data-Structure:-Prefab]]'s description. A single Prefab can have multiple item lists; however, there must be one for each [[inventory slot|Data-Structure:-Prefab#inventory]], with names to match. Item lists in a Prefab's description will never be updated. They simply serve as a base for instances of that Prefab.
+* An [[Item|Data-Structure:-Item]] or [[Inventory Item|Data-Structure:-InventoryItem]]'s description. The same rules that Prefabs have apply, however these can be updated as other Items/Inventory Items are inserted or removed.
+* A [[Puzzle|Data-Structure:-Puzzle]]'s "Already Solved" text. A single Puzzle can only have one item list in its "Already Solved" text.
+* A [[Player|Data-Structure:-Player]]'s description. A single Player can only have two item lists in their description, and they must be named `equipment` and `hands`. Any other item lists will never be updated.
 
 Lastly, every item list must be in its own sentence. That is, a single **s** tag can only have one **il** tag within it.
 
 For examples of how the contents of **il** tags are edited when Items are added or removed, see the test functions in [Tests/test_add_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_add_item.js) and [Tests/test_remove_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_remove_item.js). In each function, the `text` variable contains the original item list, and the `result` variable contains what the item list should become.
 
-To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js). Be sure that [[edit mode]] is on first and load everything afterwards, otherwise the changes from the testparser command will be saved to the spreadsheet.
+To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js).
 
 ***
 
 ### item
 Example: `<desc><s>You open the locker.</s> <s>Inside, you find <il><item>a SWIMSUIT</item></il>.</s></desc>`
 
-The **item** tag is used to mark the beginning and ending of [[Items|Item]]. It must go inside an [il tag](#il) and contain only the Item's entire [[single containing phrase|Item#Containing-Phrase]] or a quantity plus its plural containing phrase. For example:
+The **item** tag is used to mark the beginning and ending of [[Items|Data-Structure:-Item]]. It must go inside an [il tag](#il) and contain only the Item's entire [[single containing phrase|Data-Structure:-Item#single-containing-phrase]] or a quantity plus its plural containing phrase. For example:
 
 `<desc><s>You open the dresser.</s> <s>There are a few drawers with nothing of interest in them.</s> <s>In the bottom drawer, you find <il><item>a pair of NEEDLES</item></il>.</s></desc>`
 
@@ -121,24 +121,24 @@ You can chain multiple `if` tags together for different outcomes. For example, i
 The function which parses descriptions (and thus, **if** tags) has access to the player inspecting it. As a result, you can easily write descriptions that change based on a number of the player's attributes:
 * Based on the player's name: `<if cond="player.name === 'Makoto'">Your name is Makoto.</if>`
 * Based on the player's talent: `<if cond="player.talent === 'Ultimate Lucky Student'">You are the Ultimate Lucky Student.</if>`
-* Based on the player's [[intelligence stat|Player#Intelligence]]: `<if cond="player.intelligence > 7">You notice something your classmates didn't notice.</if>`
-* Based on whether a player has a given [[Status Effect]]: `<if cond="player.statusString.includes('hungry')">This food looks delicious.</if>`
-* Based on whether a player has a given [[attribute|Attributes]]: `<if cond="player.hasAttribute('no hearing')">It looks like it would make a noise, but you can't hear it.</if>`
+* Based on the player's [[intelligence stat|Data-Structure:-Player#Intelligence]]: `<if cond="player.intelligence > 7">You notice something your classmates didn't notice.</if>`
+* Based on whether a player has a given [[Status Effect|Data-Structure:-Status]]: `<if cond="player.statusString.includes('hungry')">This food looks delicious.</if>`
+* Based on whether a player has a given [[attribute|Data-Structure:-Status#Attributes]]: `<if cond="player.hasAttribute('no hearing')">It looks like it would make a noise, but you can't hear it.</if>`
 
 #### Container conditionals
-The function which parses descriptions also has access to the entire _container_ of the description, which is accessible with the `this` keyword. That is, if the description belongs to a [[Room]], you can write descriptions that change:
+The function which parses descriptions also has access to the entire _container_ of the description, which is accessible with the `this` keyword. That is, if the description belongs to a [[Room|Data-Structure:-Room]], you can write descriptions that change:
 * Based on the number of players in the room: `<if cond="this.occupants.length > 6">It's a little cramped with so many people in a room this small.</if>`
 
-If the description belongs to an [[Object]], you can write descriptions that change:
+If the description belongs to an [[Object|Data-Structure:-Object]], you can write descriptions that change:
 * Based on whether the Object's child Puzzle has been solved: `<desc><if cond="this.childPuzzle.solved === true"><s>You examine the poster.</s> <s>It looks like this: https://i.imgur.com/wtUujam.png</s></if><if cond="this.childPuzzle.solved === false"><s>It is too dark to see anything.</s></if></desc>`
 
-If the description belongs to an [[Item]], you can write descriptions that change:
+If the description belongs to an [[Item|Data-Structure:-Item]], you can write descriptions that change:
 * Based on the number of uses the Item has left: `<desc><if cond="this.uses > 0"><s>It's a bottle of water.</s> <s>You feel thirsty just looking at it.</s></if><if cond="this.uses === 0"><s>It's an empty plastic water bottle.</s></if></desc>`
 
 Note that the examples given above are not the only things you can do with the description's container; they are simply the most helpful and commonly used.
 
 #### Finder conditionals
-The function which parses descriptions also has access to the entire game. This is most useful when descriptions should change based on the status of a [[Puzzle]]. This is made easy using the functions in the [finder module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/finder.js). The finder module includes the following functions (parameters listed in parentheses are optional):
+The function which parses descriptions also has access to the entire game. This is most useful when descriptions should change based on the status of a [[Puzzle|Data-Structure:-Puzzle]]. This is made easy using the functions in the [finder module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/finder.js). The finder module includes the following functions (parameters listed in parentheses are optional):
 * `findRoom('room-name')`
 * `findObject('OBJECT NAME', ('location-name'))`
 * `findPrefab('PREFAB ID')`
