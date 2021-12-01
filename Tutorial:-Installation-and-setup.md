@@ -237,10 +237,10 @@ This channel is where Alter Ego will post the time and location in which players
 This channel is the only place where Alter Ego will accept commands from  a moderator.
 
 ### Category: Rooms
-This doesn't have to be a single category, but can in fact be several. A room category is where you'll create all of the channels corresponding with the game's [[Rooms|Room]]. The reason you can create multiple categories for this is that Discord only allows a single category to have 50 channels. Since this is too restrictive for the game, Alter Ego allows you to divide the room channels amongst several categories, in whatever way you like. The overall role permissions you set up earlier are configured specifically for the game, so you don't need to set any permission overrides for room categories or the channels that belong to them.
+This doesn't have to be a single category, but can in fact be several. A room category is where you'll create all of the channels corresponding with the game's [[Rooms|Data-Structure:-Room]]. The reason you can create multiple categories for this is that Discord only allows a single category to have 50 channels. Since this is too restrictive for the game, Alter Ego allows you to divide the room channels amongst several categories, in whatever way you like. The overall role permissions you set up earlier are configured specifically for the game, so you don't need to set any permission overrides for room categories or the channels that belong to them.
 
 ### Category: Whispers
-This category is where Alter Ego will create [[Whisper]] channels. There is only one permission override you should make, but it is optional:
+This category is where Alter Ego will create [[Whisper|Data-Structure:-Whisper]] channels. There is only one permission override you should make, but it is optional:
 * Player
     * Read Message History: Enabled
 
@@ -341,7 +341,7 @@ The next thing to do with your credentials file is add the Google service accoun
 ```
 
 ## Step 14: Fill out settings
-The last thing you must do before you can run Alter Ego is configure the settings file. For more information, see the article on [[settings|Settings]].
+The last thing you must do before you can run Alter Ego is configure the settings file. For more information, see the article on [[settings|Tutorial:-Settings]].
 
 ## Step 15: Run Alter Ego
 Finally, you can run Alter Ego. In the Node.js terminal, run `node bot.js`. If you did everything right, this is what you'll see:
