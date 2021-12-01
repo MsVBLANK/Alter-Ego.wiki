@@ -1,4 +1,4 @@
-A **Room** is a data structure in the [[Neo World Program]]. It represents a room that [[Players|Player]] can move to.
+A **Room** is a data structure in the [[Neo World Program]]. It represents a room that [[Players|Data-Structure:-Player]] can move to.
 
 ## Attributes
 Despite being the basis of the Neo World Program game, Rooms have relatively few attributes. Note that if an attribute is _internal_, that means it only exists within the [Room class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Room.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
@@ -12,13 +12,13 @@ This is the name of the Room. Unlike the name attribute in most other data struc
 ### Channel
 * Class attribute: [TextChannel](https://discord.js.org/#/docs/main/stable/class/TextChannel) `this.channel`
 
-This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will attempt to find the channel whose name matches the name of the Room. By making the channel a persistent internal attribute, Alter Ego can perform many operations more easily, such as adding a Player to the Room's channel. It should be noted that even if a Room's channel is not part of a [[room category|Settings#roomcategories]], Players will still be added to the channel when moving to its associated Room and  [[Narrations|Narration]] will still be sent to the channel, but [[commands]] and [[dialog]] sent to that channel will not be passed through the [commandHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) and [dialogHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/dialogHandler.js) modules, respectively.
+This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will attempt to find the channel whose name matches the name of the Room. By making the channel a persistent internal attribute, Alter Ego can perform many operations more easily, such as adding a Player to the Room's channel. It should be noted that even if a Room's channel is not part of a [[room category|Tutorial:-Settings#roomcategories]], Players will still be added to the channel when moving to its associated Room and  [[Narrations|Data-Structure:-Narration]] will still be sent to the channel, but [[commands]] and [[dialog]] sent to that channel will not be passed through the [commandHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) and [dialogHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/dialogHandler.js) modules, respectively.
 
 ### Tags
 * Spreadsheet label: **Tags**
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.tags`
 
-This is a comma-separated list of keywords or phrases assigned to a Room that allows that Room, and others with shared tags, to be affected by [[Events]]. There are no rules for how tags must be named, and there is no theoretical limit on the number of tags a single Room can have. At this time, there is one special tag that has predefined behavior. If a Room is given the `soundproof` tag, then all dialog spoken inside that Room will not be narrated in adjacent Rooms, even if it is shouted or if Players in adjacent Rooms have the `acute hearing` [[attribute|Status Effect#Attributes]]. Likewise, Players in a Room with the `soundproof` tag will not hear dialog from adjacent Rooms, regardless of the same circumstances.
+This is a comma-separated list of keywords or phrases assigned to a Room that allows that Room, and others with shared tags, to be affected by [[Events|Data-Structure:-Event]]. There are no rules for how tags must be named, and there is no theoretical limit on the number of tags a single Room can have. At this time, there is one special tag that has predefined behavior. If a Room is given the `soundproof` tag, then all dialog spoken inside that Room will not be narrated in adjacent Rooms, even if it is shouted or if Players in adjacent Rooms have the `acute hearing` [[attribute|Data-Structure:-Status#Attributes]]. Likewise, Players in a Room with the `soundproof` tag will not hear dialog from adjacent Rooms, regardless of the same circumstances.
 
 ### Icon URL
 * Spreadsheet label: **Icon URL**
@@ -28,9 +28,9 @@ This is an optional image URL that will accompany a Room's description. The URL 
 
 ### Exits
 * Spreadsheet labels: **Exits**, **X**, **Y**, **Z**, **Unlocked?**, **Leads To**, **From**, **Room Description**
-* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Exit]]> `this.exit`
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Exit|Data-Structure:-Exit]]> `this.exit`
 
-This is a list of Exits in the Room. All Rooms that can be accessed via a given Room's Exits are considered **adjacent** to the given Room, meaning a Player can freely travel to them. For more information, see the article on [[Exits|Exit]].
+This is a list of Exits in the Room. All Rooms that can be accessed via a given Room's Exits are considered **adjacent** to the given Room, meaning a Player can freely travel to them. For more information, see the article on [[Exits|Data-Structure:-Exit]].
 
 ### Room Description
 * Spreadsheet label: **Room Description**
@@ -40,8 +40,8 @@ This is the default description of a Room. The default description will always b
 * The name of the Room.
 * The Room's default description, or the description of the Exit they entered from.
 * The Room's occupants. This list will exclude the Player if they just entered, but it will include them if they inspect the Room after entering.
-* The description of the Room's [[default drop Object|Settings#defaultDropObject]]. If the Room doesn't have one, "You don't see any items." will be sent instead.
-* The Room's icon URL. If the Room does not have one, then the [[default Room icon URL|Settings#defaultRoomIconURL]] will be used instead. If no default Room icon URL is set, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
+* The description of the Room's [[default drop Object|Tutorial:-Settings#defaultDropObject]]. If the Room doesn't have one, "You don't see any items." will be sent instead.
+* The Room's icon URL. If the Room does not have one, then the [[default Room icon URL|Tutorial:-Settings#defaultRoomIconURL]] will be used instead. If no default Room icon URL is set, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
 
 ![An example of a Room description MessageEmbed.](https://i.imgur.com/6fY2HKd.png)
 
@@ -53,11 +53,11 @@ See the article on [[writing descriptions|Tutorial:-Writing-descriptions]] for m
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the first Exit in a Room. Alter Ego uses this data to determine which row of the Rooms spreadsheet contains the default description for a Room.
 
 ### Occupants
-* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Player]]> `this.occupants`
+* Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[[Player|Data-Structure:-Player]]> `this.occupants`
 
 This is an internal attribute. It is an array of all Players currently in the Room.
 
 ### Occupants String
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.occupantsString`
 
-This is an internal attribute. It is a string listing all of the Room's occupants' [[display names|Player#displayName]] in alphabetical order, however any Players with the `hidden` [[attribute|Attributes]] are omitted.
+This is an internal attribute. It is a string listing all of the Room's occupants' [[display names|Data-Structure:-Player#displayName]] in alphabetical order, however any Players with the `hidden` [[attribute|Data-Structure:-Status#Attributes]] are omitted.
