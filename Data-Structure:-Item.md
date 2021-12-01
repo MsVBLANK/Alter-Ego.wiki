@@ -1,11 +1,11 @@
-An **Item** is a data structure in the [[Neo World Program]]. It represents an item in a [[Room]] that a [[Player]] can take with them. It is an instance of a [[Prefab]], and is similar to an [[Inventory Item||InventoryItem]].
+An **Item** is a data structure in the [[Neo World Program]]. It represents an item in a [[Room|Data-Structure:-Room]] that a [[Player|Data-Structure:-Player]] can take with them. It is an instance of a [[Prefab|Data-Structure:-Prefab]], and is similar to an [[Inventory Item|Data-Structure:-InventoryItem]].
 
 ## Attributes
 Items themselves have relatively few attributes, however being instances of Prefabs, they inherit many attributes as a result. Note that if an attribute is _internal_, that means it only exists within the [Item class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Item.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
 
 ### Prefab
 * Spreadsheet label: **Prefab**
-* Class attribute: [[Prefab]] `this.prefab`
+* Class attribute: [[Prefab|Data-Structure:-Prefab]] `this.prefab`
 
 This is the ID of the Prefab this Item is an instance of. It gives the Item most of its properties. The class attribute, `this.prefab` is a reference to the actual Prefab object underlying the Item, making all of that Prefab's attributes accessible.
 
@@ -44,7 +44,7 @@ This is an internal attribute which is a copy of the Prefab's plural containing 
 
 ### Location
 * Spreadsheet label: **Location**
-* Class attribute: [[Room]] `this.location`
+* Class attribute: [[Room|Data-Structure:-Room]] `this.location`
 
 This is the Room the Item can be found in. This must match the Room's name exactly on the spreadsheet.
 
@@ -60,7 +60,7 @@ This is a simple Boolean value indicating whether the Item can currently be inte
 
 This is a type and name of the container the Item can be found in. An Item's container is the data structure whose description contains a mention of the Item in an [[item list|Tutorial:-Writing-descriptions#il]]. When the Item is taken, mention of the Item will be removed from the item list in its container. Note that the Item's container must be in the same Room as the Item itself.
 
-In order to properly specify an Item's container, the type of the container must be specified, then a colon, then the container's name. However, if the container is another Item, then its identifier must be given instead of its name, and the [[inventory slot|Prefab#inventory]] this Item is in, with both separated by a forward slash (`/`). For some examples of correct container names, see the following table:
+In order to properly specify an Item's container, the type of the container must be specified, then a colon, then the container's name. However, if the container is another Item, then its identifier must be given instead of its name, and the [[inventory slot|Data-Structure:-Prefab#inventory]] this Item is in, with both separated by a forward slash (`/`). For some examples of correct container names, see the following table:
 
 | Type | Name / Identifier | Inventory Slot | Container Name |
 | - | - | - | - |
@@ -69,7 +69,7 @@ In order to properly specify an Item's container, the type of the container must
 | Item | KAEDES BACKPACK 1 | MAIN POCKET | Item: KAEDES BACKPACK 1/MAIN POCKET |
 
 ### Container
-* Class attribute: [[Object]]|[[Puzzle]]|[[Item]] `this.container`
+* Class attribute: [[Object|Data-Structure:-Object]]|[[Puzzle|Data-Structure:-Puzzle]]|[[Item|Data-Structure:-Item]] `this.container`
 
 This is an internal attribute which simply contains a reference to the actual Object, Puzzle, or Item object whose name matches `this.containerName` and whose location is the same as the Item.
 
@@ -88,10 +88,10 @@ This is a whole number indicating how many instances of this Item there are in t
 * Spreadsheet label: **Uses**
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.uses`
 
-This is a whole number indicating how many times this Item can be used. Although this number is derived from an Item's Prefab, it can be manually set to differ on the spreadsheet. If no number of uses is given, the Item can be used infinitely. Note that Items cannot be used by a Player, so this attribute primarily denotes how many times an Item can be used if it is turned into an Inventory Item by being taken. For more details, see the section about [[Inventory Item uses|InventoryItem#uses]].
+This is a whole number indicating how many times this Item can be used. Although this number is derived from an Item's Prefab, it can be manually set to differ on the spreadsheet. If no number of uses is given, the Item can be used infinitely. Note that Items cannot be used by a Player, so this attribute primarily denotes how many times an Item can be used if it is turned into an Inventory Item by being taken. For more details, see the section about [[Inventory Item uses|Data-Structure:-InventoryItem#uses]].
 
-Alter Ego uses this attribute when processing this Item as part of a [[Recipe]]. If this Item is used as an ingredient and its Prefab is listed as a product in the Recipe, and it has a limited number of uses, its uses will be decreased by 1 every time the Recipe is finished processing. If this happens and its uses is decreased to 0, one of two things will happen:
-* If the Item's Prefab has a [[next stage|Prefab#next-stage]], then it will be destroyed and its next stage will be instantiated.
+Alter Ego uses this attribute when processing this Item as part of a [[Recipe|Data-Structure:-Recipe]]. If this Item is used as an ingredient and its Prefab is listed as a product in the Recipe, and it has a limited number of uses, its uses will be decreased by 1 every time the Recipe is finished processing. If this happens and its uses is decreased to 0, one of two things will happen:
+* If the Item's Prefab has a [[next stage|Data-Structure:-Prefab#next-stage]], then it will be destroyed and its next stage will be instantiated.
 * If the Item's Prefab has no next stage, it will simply be destroyed.
 
 ### Weight
@@ -102,7 +102,7 @@ This is an internal attribute. It is a whole number inherited from the weight of
 ### Inventory
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)> `this.inventory`
 
-This is a list of inventory slot objects that the Item has. It is inherited from its Prefab. For more details, see the section about [[Prefab inventories|Prefab#Inventory]].
+This is a list of inventory slot objects that the Item has. It is inherited from its Prefab. For more details, see the section about [[Prefab inventories|Data-Structure:-Prefab#Inventory]].
 
 ### Description
 * Spreadsheet label: **Description**
