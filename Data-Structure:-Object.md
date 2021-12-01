@@ -1,4 +1,4 @@
-An **Object** is a data structure in the [[Neo World Program]]. It represents a fixed structure within a [[Room]] that cannot be taken or moved by a [[Player]]. Their primary purpose is to give structure and interactivity to a Room. Note that these are not to be confused with JavaScript's [Object data type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object). 
+An **Object** is a data structure in the [[Neo World Program]]. It represents a fixed structure within a [[Room|Data-Structure:-Room]] that cannot be taken or moved by a [[Player|Data-Structure:-Player]]. Their primary purpose is to give structure and interactivity to a Room. Note that these are not to be confused with JavaScript's [Object data type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object). 
 
 ## Attributes
 Objects have relatively few attributes. Although their behavior is mostly static, they are capable of quite a few things. Note that if an attribute is _internal_, that means it only exists within the [Object class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Object.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
@@ -11,7 +11,7 @@ This is the name of the Object. All letters should be capitalized, and spaces ar
 
 ### Location
 * Spreadsheet label: **Location**
-* Class attribute: [[Room]] `this.location`
+* Class attribute: [[Room|Data-Structure:-Room]] `this.location`
 
 This is the Room the Object can be found in. This must match the Room's name exactly on the spreadsheet.
 
@@ -25,10 +25,10 @@ This is a simple Boolean value indicating whether the Object can currently be in
 * Spreadsheet label: **Child Puzzle**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.childPuzzleName`
 
-This is the name of a [[Puzzle]] that is associated with the Object, if any. The child Puzzle must be in the same Room as the Object referencing it. If the name of a Puzzle is supplied, then any [[Items|Item]] contained within the Object will technically be contained within the child Puzzle. This allows Items to be made inaccessible until the child Puzzle is solved, while also allowing players to take and drop Items from/into the Object if the child Puzzle is solved. Additionally, when an Object containing Items is assigned a child Puzzle, the [[item list|Tutorial:-Writing-descriptions#il]] must be in the child Puzzle's [[already solved description|Puzzle#already-solved-description]]. If no child Puzzle is needed, this cell can simply be left blank on the spreadsheet.
+This is the name of a [[Puzzle|Data-Structure:-Puzzle]] that is associated with the Object, if any. The child Puzzle must be in the same Room as the Object referencing it. If the name of a Puzzle is supplied, then any [[Items|Data-Structure:-Item]] contained within the Object will technically be contained within the child Puzzle. This allows Items to be made inaccessible until the child Puzzle is solved, while also allowing players to take and drop Items from/into the Object if the child Puzzle is solved. Additionally, when an Object containing Items is assigned a child Puzzle, the [[item list|Tutorial:-Writing-descriptions#il]] must be in the child Puzzle's [[already solved description|Data-Structure:-Puzzle#already-solved-description]]. If no child Puzzle is needed, this cell can simply be left blank on the spreadsheet.
 
 ### Child Puzzle
-* Class attribute: [[Puzzle]] `this.childPuzzle`
+* Class attribute: [[Puzzle|Data-Structure:-Puzzle]] `this.childPuzzle`
 
 This is an internal attribute which simply contains a reference to the actual Puzzle object whose name matches `this.childPuzzleName` and whose location is the same as the Object. If no child Puzzle name is given, this will be `null` instead.
 
@@ -36,7 +36,7 @@ This is an internal attribute which simply contains a reference to the actual Pu
 * Spreadsheet label: **Recipe Tag**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.recipeTag`
 
-This a keyword or phrase assigned to an Object that allows it to carry out [[Recipes]] that require that tag. An Object can only have a single Recipe tag. There are no rules for how Recipe tags must be named.
+This a keyword or phrase assigned to an Object that allows it to carry out [[Recipes|Data-Structure:-Recipe]] that require that tag. An Object can only have a single Recipe tag. There are no rules for how Recipe tags must be named.
 
 ### Activatable
 * Spreadsheet label: **Activatable?**
@@ -68,7 +68,7 @@ This is another Boolean value indicating whether the Object is a hiding spot or 
 
 This attribute is a string that performs two functions:
 1. It determines whether or not the Object can contain Items. If it is blank, players cannot take Items from or drop Items into the Object. If it is not blank, then they can.
-1. When a Player drops a non-discreet Item into the Object, Alter Ego will [[narrate|Narration]] them doing so using this preposition. For example, if the player Nero drops an Item named SWORD into an Object named CABINET whose preposition is "in", Alter Ego will send "Nero puts a SWORD in the CABINET." to CABINET's Room channel.
+1. When a Player drops a non-discreet Item into the Object, Alter Ego will [[narrate|Data-Structure:-Narration]] them doing so using this preposition. For example, if the player Nero drops an Item named SWORD into an Object named CABINET whose preposition is "in", Alter Ego will send "Nero puts a SWORD in the CABINET." to CABINET's Room channel.
 
 Note that a preposition can be multiple words, however care should be taken to ensure that the Narration Alter Ego sends will make grammatical sense. For example, if in the above example, Nero instead dropped the SWORD into an Object named DESK a preposition of "on top" would result in the strange sentence "Nero puts a SWORD on top the DESK." A preposition of "on top of" or just simply "on" would result in a better sentence.
 
