@@ -1,5 +1,7 @@
 A **Recipe** is a data structure in the [[Neo World Program]]. Its primary purpose is to allow [[Players|Data-Structure:-Player]] to transform [[Items|Data-Structure:-Item]] or [[Inventory Items|Data-Structure:-InventoryItem]] into other Items or Inventory Items using game-like crafting mechanics.
 
+Recipes are static; once loaded from the [[spreadsheet]], they do not change in any way. Thus, the [saver module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/saver.js) will never make changes to the Recipes sheet. As a result, the Recipes sheet can be freely edited without [[edit mode]] being enabled.
+
 This article will impose two terms. **Crafting** is the act of transforming two Inventory Items into up to two Inventory Items using the [craft command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_player.js). **Processing** is the act of transforming one or more Items into zero or more Items using an [[Object|Data-Structure:-Object]]. Every Recipe is either a crafting-type Recipe or a processing-type Recipe, but not both.
 
 ## Attributes
