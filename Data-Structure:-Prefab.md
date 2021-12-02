@@ -1,5 +1,7 @@
 A **Prefab** is a data structure in the [[Neo World Program]]. It represents the concept of an item, and is the underlying data structure which gives [[Items|Data-Structure:-Item]] and [[Inventory Items|Data-Structure:-InventoryItem]] their properties.
 
+Prefabs are static; once loaded from the [[spreadsheet]], they do not change in any way. Thus, the [saver module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/saver.js) will never make changes to the Prefabs sheet. As a result, the Prefabs sheet can be freely edited without [[edit mode]] being enabled.
+
 ## Attributes
 Due to the versatility of functions that different items can have, Prefabs have many attributes. Note that if an attribute is _internal_, that means it only exists within the [Prefab class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Prefab.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
 
