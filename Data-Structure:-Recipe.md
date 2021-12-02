@@ -80,7 +80,7 @@ Crafting-type Recipes will never use this text because they are completed instan
 This is a description that indicates when a Recipe has finished being processed. When a Player crafts two Inventory Items together or an Object finishes processing a Recipe that they initiated by activating the Object and they are still in the same Room as the Object, they will receive a parsed version of this string. Just like the initiated description, the `this` keyword refers to the Object processing the Recipe. However, in crafting-type Recipes, the `this` keyword does refer to the Recipe itself.
 
 ### Row
-Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.row`
 
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Recipe.
 
