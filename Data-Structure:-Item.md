@@ -1,7 +1,7 @@
 An **Item** is a data structure in the [[Neo World Program]]. It represents an item in a [[Room|Data-Structure:-Room]] that a [[Player|Data-Structure:-Player]] can take with them. It is an instance of a [[Prefab|Data-Structure:-Prefab]], and is similar to an [[Inventory Item|Data-Structure:-InventoryItem]].
 
 ## Attributes
-Items themselves have relatively few attributes, however being instances of Prefabs, they inherit many attributes as a result. Note that if an attribute is _internal_, that means it only exists within the [Item class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Item.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
+Items themselves have relatively few attributes. However. being instances of Prefabs, they inherit many attributes as a result. Note that if an attribute is _internal_, that means it only exists within the [Item class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Item.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
 
 ### Prefab
 * Spreadsheet label: **Prefab**
