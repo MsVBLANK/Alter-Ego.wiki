@@ -1,5 +1,7 @@
 A **Gesture** is a data structure in the [[Neo World Program]]. It represents a form of body language that a [[Player|Data-Structure:-Player]] can use to communicate with other Players nonverbally.
 
+Gestures are static; once loaded from the [[spreadsheet]], they do not change in any way. Thus, the [saver module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/saver.js) will never make changes to the Gestures sheet. As a result, the Gestures sheet can be freely edited without [[edit mode]] being enabled.
+
 ## Attributes
 Gestures have very few attributes. Note that if an attribute is _internal_, that means it only exists within the [Gesture class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Gesture.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
 
