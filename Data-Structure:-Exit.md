@@ -7,7 +7,7 @@ Exits are the internal data structure linking Rooms to one another. As such, mos
 * Spreadsheet label: **Exits**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
 
-This is the name of the Exit. All letters should be capitalized, and spaces and apostrophes are allowed. For clarity's sake, it should usually be mentioned in all descriptions of the Room it belongs to, unless it is supposed to be hidden.
+This is the name of the Exit. All letters should be capitalized, and spaces are allowed. For clarity's sake, it should usually be mentioned in all descriptions of the Room it belongs to, unless it is supposed to be hidden.
 
 ### Position
 * Class attribute: [object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) `this.pos`
