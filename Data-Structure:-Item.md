@@ -22,6 +22,8 @@ This is a unique name given to the Item if it is capable of containing other Ite
 | VINYL GLOVES |  | kitchen | Item: VINYL GLOVE BOX 1/VINYL GLOVE BOX | 10 |
 | VINYL GLOVES |  | kitchen | Item: VINYL GLOVE BOX 2/VINYL GLOVE BOX | 10 |
 
+For Items that are not capable of containing Items, this can be left blank.
+
 ### Single Name
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
 
