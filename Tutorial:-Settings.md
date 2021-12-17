@@ -43,7 +43,7 @@ The [[speed stat|Data-Structure:-Player#Speed]] is used to calculate how quickly
 `Rate (m/ms) = 0.0183 * speed^2 + 0.005 * speed + 0.916`
 
 #### stamina
-The [[stamina stat|Data-Structure:-Player#Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect|Data-Structure:-Status]].
+The [[stamina stat|Data-Structure:-Player#Max-Stamina]] is used to determine how long a player can move before being inflicted with the `weary` [[Status Effect|Data-Structure:-Status]].
 
 ### defaultLocation
 This is the name of the [[Room|Data-Structure:-Room]] that all players will start in at the beginning of the game.
