@@ -175,7 +175,7 @@ In effect, each strength stat value corresponds with a predetermined max carry w
 |        9       |         148           |         326           |
 |       10       |         180           |         396           |
 
-The strength stat also has special behavior in Die rolls. If a Die is rolled using this Player's strength stat, the [[defender's|Data-Structure:-Die#defender]] [[dexterity|Data-Structure:-Player#dexterity]] [[modifier|Data-Structure:-Player#get-stat-modifier]] will be multiplied by `-1` and added to the Player's strength modifier. In effect, this factors in the defender's ability to dodge the Player's attack.
+The strength stat also has special behavior in Die rolls. If a Die is rolled using this Player's strength stat, the [[defender's|Data-Structure:-Die#defender]] [[dexterity|Data-Structure:-Player#dexterity]] [[modifier|Data-Structure:-Die#stat-modifiers]] will be multiplied by `-1` and added to the Player's strength modifier. In effect, this factors in the defender's ability to dodge the Player's attack.
 
 ### Default Intelligence
 * Spreadsheet label: **Int**
