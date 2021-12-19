@@ -39,7 +39,7 @@ This is the optional phrase that will be used in an item list when it contains m
 * Spreadsheet label: **Discreet?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.discreet`
 
-This is a simple Boolean value indicating whether interactions with Items and Inventory Items using this Prefab will be [[narrated|Data-Structure:-Narration]] or not. Specifically, if this is `true`, then [[Alter Ego]] will notify the Room if a Player inspects, takes, or drops an Item using this Prefab; or inspects, stashes, unstashes, or moves to another Room carrying an Inventory Item using this Prefab. Additionally, if this is `true`, then when an Inventory Item using this Prefab is moved to either of the Player's hands, it will be added to the "hands" item list in that Player's description.
+This is a simple Boolean value indicating whether interactions with Items and Inventory Items using this Prefab will be [[narrated|Data-Structure:-Narration]] or not. Specifically, if this is `false`, then [[Alter Ego]] will notify the Room if a Player inspects, takes, or drops an Item using this Prefab; or inspects, stashes, unstashes, or moves to another Room carrying an Inventory Item using this Prefab. Additionally, if this is `false`, then when an Inventory Item using this Prefab is moved to either of the Player's hands, it will be added to the "hands" item list in that Player's description.
 
 ### Size
 * Spreadsheet label: **Size**
