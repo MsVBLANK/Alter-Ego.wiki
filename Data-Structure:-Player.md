@@ -230,7 +230,7 @@ This internal attribute is the Player's current speed stat. By default, this equ
 
 This stat is used to calculate the amount of time it takes for the Player to travel from one [[Exit|Data-Structure:-Exit]] to another in a [[Room|Data-Structure:-Room]].
 
-The flat distance in pixels between the Player's current position and the desired Exit's position is calculated using the [distance formula](https://en.wikipedia.org/wiki/Euclidean_distance#Two_dimensions) with the two positions' respective [[X|Data-Structure:-Exit#x]] and [[Z|Data-Structure:-Exit#z]] coordinates. The flat distance is then converted to meters by dividing this value by the [[pixels per meter setting|Tutorial:-Settings#pixelspermeter]]. The rise of the Exit's position relative to the Player's is calculated by subtracting the Player's [[Y coordinate|Data-Structure:-Player#y]] from [[the Exit's|Data-Structure:-Exit#y]] and dividing the resulting value by the pixels per meter setting. The slope between the two positions is then calculated by dividing the rise in meters by the flat distance in meters.
+The flat distance in pixels between the Player's current position and the desired Exit's position is calculated using the [distance formula](https://en.wikipedia.org/wiki/Euclidean_distance#Two_dimensions) with the two positions' respective [[X|Data-Structure:-Exit#x]] and [[Z|Data-Structure:-Exit#z]] coordinates. The flat distance is then converted to meters by dividing this value by the [[pixelsPerMeter setting|Tutorial:-Settings#pixelspermeter]]. The rise of the Exit's position relative to the Player's is calculated by subtracting the Player's [[Y coordinate|Data-Structure:-Player#y]] from [[the Exit's|Data-Structure:-Exit#y]] and dividing the resulting value by the pixels per meter setting. The slope between the two positions is then calculated by dividing the rise in meters by the flat distance in meters.
 
 Movement speed is roughly based on the range of real human movement speeds. For example, a Player with a speed stat of 10 would have a movement speed of 8.34 meters per second. This is slightly less than Usain Bolt's top sprinting speed of 10.44 meters per second. The base formula to calculate a Player's movement speed is quadratic, not linear. It is as follows:
 
@@ -288,7 +288,7 @@ As the Player moves, their stamina stat decreases. Every 100 milliseconds, the a
 In this formula are several variables:
 * `d` is the flat distance in meters the Player has moved in the past 100 milliseconds.
 * `m` is `1` if the Player is walking and `3` if the Player is running.
-* `u` is the [[stamina use rate setting|Tutorial:-Settings#staminauserate]].
+* `u` is the [[staminaUseRate setting|Tutorial:-Settings#staminauserate]].
 * `s` is the slope of the Player's movement, calculated by dividing the number of meters they've risen in meters by the flat distance in meters they've moved in the past 100 milliseconds.
 
 However, there is an alternative calculation method. If the flat distance between the Player's position and the Exit's position is 0, then the time it takes to move between them is calculated based on the assumption that the Player is in a stairwell. If the rise is positive, meaning the Player is moving upstairs, the amount of stamina the Player loses is calculated like so:
