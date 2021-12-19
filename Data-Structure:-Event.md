@@ -136,9 +136,9 @@ This is an internal attribute, but it can also be found on the spreadsheet. This
 ### Timer
 * Class attribute: [moment-timer](https://momentjs.com/docs/#/plugins/timer/) `this.timer`
 
-This is an internal attribute which contains a timer counting down until the Event ends. Every 1000 milliseconds, 1 second is subtracted from the Event's [[remaining Duration|Data-Structure:Event#remaining]] until it reaches 0. When it does, the Event ends, and this attribute becomes `null`.
+This is an internal attribute which contains a timer counting down until the Event ends. Every 1000 milliseconds, 1 second is subtracted from the Event's [[remaining Duration|Data-Structure:-Event#remaining]] until it reaches 0. When it does, the Event ends, and this attribute becomes `null`.
 
 ### Effects Timer
 * Class attribute: [moment-timer](https://momentjs.com/docs/#/plugins/timer/) `this.effectsTimer`
 
-This is an internal attribute which contains a timer that inflicts and refreshes Status Effects while the Event is ongoing. Every 1000 milliseconds, Alter Ego iterates through all Rooms tagged with this Event's [[room tag|Data-Structure:Event#room-tag]] and attempts to inflict and refresh its inflicted and refreshed Status Effects on any Players occupying them. If this Event has no inflicted or refreshed Status Effects, or if the Event is not ongoing, this attribute becomes `null`.
+This is an internal attribute which contains a timer that inflicts and refreshes Status Effects while the Event is ongoing. Every 1000 milliseconds, Alter Ego iterates through all Rooms tagged with this Event's [[room tag|Data-Structure:-Event#room-tag]] and attempts to inflict and refresh its inflicted and refreshed Status Effects on any Players occupying them. If this Event has no inflicted or refreshed Status Effects, or if the Event is not ongoing, this attribute becomes `null`.
