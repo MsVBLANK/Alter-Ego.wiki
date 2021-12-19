@@ -82,9 +82,9 @@ This should be one of two roles in your server at the moment. Disable all permis
 * Attach Files _(optional)_
 * Add Reactions _(optional)_
 * Use External Emojis _(optional)_
-   * If this permission is not enabled, then any external emojis that are sent in a Room channel, whether by a Player or a [[moderator]], will not be sent in [[spectator channels|spectator channel]]. Instead, they will be replaced with the name of the emoji.
+   * If this permission is not enabled, then any external emojis that are sent in a Room channel, whether by a Player or a [[moderator]], will not be sent in [[spectate channels|Data-Structure:-Player#spectate-channel]]. Instead, they will be replaced with the name of the emoji.
 * Use External Stickers _(optional)_
-   * Stickers will not show up in spectator channels under any circumstances.
+   * Stickers will not show up in spectate channels under any circumstances.
 
 
 ### [Bot name]
@@ -189,7 +189,7 @@ This category is where you should put all of the important channels that will be
     * Send Messages: Enabled _(only needed if Moderator doesn't have Administrator permission)_
 
 #### Channel: announcements
-This channel will be used by the bot in very limited circumstances. If a message is sent in this channel by a player with the Headmaster role, it will be sent to the spectator channels of all players. You can use this channel to post general announcements, announcements from the killing game host (e.g. morning and night announcements, body discovery announcements, etc.), and anything else you want to inform everyone about. You don't need to set any permission overrides for this channel.
+This channel will be used by the bot in very limited circumstances. If a message is sent in this channel by a player with the Headmaster role, it will be sent to the spectate channels of all players. You can use this channel to post general announcements, announcements from the killing game host (e.g. morning and night announcements, body discovery announcements, etc.), and anything else you want to inform everyone about. You don't need to set any permission overrides for this channel.
 
 ### Category: Free Time Events
 This category is for people to talk outside of the game. You should set the following permission overrides for this category:
@@ -245,7 +245,7 @@ This category is where Alter Ego will create [[Whisper|Data-Structure:-Whisper]]
     * Read Message History: Enabled
 
 ### Category: Spectators
-This category is where Alter Ego will create and post to spectator channels for each player. These will allow spectators to view the game for any player they choose, seeing everything they see in real time. You should set the following permission override for this category:
+This category is where Alter Ego will create and post to spectate channels for each player. These will allow spectators to view the game for any player they choose, seeing everything they see in real time. You should set the following permission override for this category:
 * @everyone
     * Send Messages: Disabled
     * Read Message History: Enabled
