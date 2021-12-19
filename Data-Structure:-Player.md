@@ -472,7 +472,7 @@ This internal attribute uses the setInterval method to handle stamina regenerati
 ### Online
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.online`
 
-This internal attribute determines whether or not the Player is included in the count of online Players in Alter Ego's [[status message|Tutorial:-Settings#bot-activities]]. If this is `true`, then the Player is counted. If this is `false`, then they are not. A Player is set as online whenever they use a command or speak in-game.
+This internal attribute determines whether or not the Player is included in the count of online Players in Alter Ego's [[status message|Tutorial:-Settings#bot-activities]]. If this is `true`, then the Player is counted. If this is `false`, then they are not. A Player is set as online whenever they use a command or speak in-game. NPCs are never considered online.
 
 ### Online Interval
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) `this.onlineInterval`
