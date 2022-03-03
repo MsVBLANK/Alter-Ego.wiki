@@ -10,7 +10,7 @@ Alter Ego uses the [Google Sheets API](https://developers.google.com/sheets/api/
 In order to create a workable spreadsheet, the latest version template should be duplicated into a moderator's Google Drive by [accessing this link](https://docs.google.com/spreadsheets/d/1MqdWPqUmhR6qqJJsC5zMwyvIYmIwENEFcYENBd50Iwg/edit?usp=sharing), opening the **File** menu, and selecting **Make a copy**. At this point, they will have a copy that they can edit as they please.
 
 ## Rooms
-For more information on the Object data structure, see the article on [[Rooms|Data-Structure:-Room]].
+For more information on the Room data structure, see the article on [[Rooms|Data-Structure:-Room]].
 
 ## Objects
 For more information on the Object data structure, see the article on [[Objects|Data-Structure:-Object]].
