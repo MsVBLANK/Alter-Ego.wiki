@@ -82,9 +82,6 @@ This is the URL of an image that will be inserted into the [[Room MessageEmbed|D
 ### autoDeleteWhisperChannels
 This is a Boolean value that determines whether or not [[Whisper|Data-Structure:-Whisper]] channels will be automatically deleted when all players have left the room. If this is `true`, they will be deleted. If this is `false`, they will be renamed "archived-(Room name)". Because [[Discord]] only allows a single category to have up to 50 channels, this should be `true` unless you plan on manually deleting Whisper channels when you no longer need to see them.
 
-### autoClean
-This is a Boolean value that determines whether or not Items and Inventory Items will be deleted from the spreadsheet when their quantity is 0. If this is `true`, then they will be automatically deleted. If this is `false`, they will remain on the spreadsheet with a quantity of 0. **Note: This feature is experimental and untested. Severe sheet issues could occur if this is enabled.**
-
 ### autoSaveInterval
 This is how often, in seconds, Alter Ego should update the spreadsheet with any necessary changes. The default is `30`.
 
