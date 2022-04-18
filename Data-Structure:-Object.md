@@ -56,11 +56,11 @@ This is another Boolean value indicating whether the Object is currently checkin
 
 This is another Boolean value indicating whether the Object will automatically deactivate after processing a Recipe. If this is `true`, then the Object will stop checking for and processing Recipes every time it finishes processing one, even if the Object's activatable attribute is `false`. Note that if the Object is automatically deactivated and no processable Recipe is found, then it will deactivate after one minute of activation. If this is `false`, then the Object will continue checking for and processing Recipes after completing each one.
 
-### Is Hiding Spot
-* Spreadsheet label: **Hiding Spot?**
-* Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.isHidingSpot`
+### Hiding Spot Capacity
+* Spreadsheet label: **Hiding Spot Capacity**
+* Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)  `this.hidingSpotCapacity`
 
-This is another Boolean value indicating whether the Object is a hiding spot or not. If this is `true`, then a Player can hide within the Object and will be removed from the Room channel. If this is `false`, the Object cannot be used as a hiding spot. For more information, see the article on [[hiding|Hiding]].
+This is a whole number indicating how many Players can hide in this Object simultaneously. If this is greater than 0, then that many Players can hide in it, and this value can be bypassed with the use of the [hide moderator command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/hide_moderator.js). If this is 0, the Object cannot be used as a hiding spot at all. For more information, see the article on [[hiding|Hiding]].
 
 ### Preposition
 * Spreadsheet label: **Preposition**
