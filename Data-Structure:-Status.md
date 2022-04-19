@@ -121,20 +121,24 @@ This is a comma-separated list of keywords that give the Status Effect predefine
 * `no channel`
    * Removes the Player from the channel of the [[Room|Data-Structure:-Room]] they're in.
    * When the Player moves to a different Room, they will not be added to the Room's channel.
+   * If the Player is added to a [[Whisper|Data-Structure:-Whisper]] as a result of hiding, they will not be given permission to read the Whisper channel, unless the only Status Effect they have with this attribute is the "hidden" Status Effect.
 * `hear room`
    * All dialog from other Players in the Room will be sent to the Player via DM.
 * `acute hearing`
    * All dialog from other Players in adjacent Rooms will be sent to the Player via DM.
-   * All [[Whisper|Data-Structure:-Whisper]] messages from other Players in the same Room will be sent to the Player via DM.
+   * All Whisper messages from other Players in the same Room will be sent to the Player via DM.
 * `knows [Player name]`
    * When the known Player speaks and their [[display name|Data-Structure:-Player#display-name]] differs from their name, the Player will receive a DM revealing the known Player's identity. Example: `[Player display name], whose voice you recognize to be [Player name]'s, says "[Message]".`
    * When the Player has the `no sight` and `hear room` behavior attributes, they will receive a DM revealing the known Player's identity when they speak. Example: `[Player name] says "[Message]".`
+   * If the Player is in a Whisper and doesn't have permission to read the Whisper channel, they will receive a DM revealing the known Player's identity when they speak in the Whisper. Example: `[Player name] whispers "[Message]".`
    * When the known Player's voice can be heard from an adjacent Room, the Player will receive a DM revealing the known Player's identity. Example: `You hear [Player name] shout "[Message]" in a nearby room.`
    * When the known Player has the `sender` behavior attribute and someone in the same Room as the Player has the `receiver` attribute, the Player will receive a DM revealing the known Player's identity when they speak. Example: `[Player name] says "[Message]" through [Receiver display name]'s WALKIE TALKIE.`
    * Note: The Player name is case sensitive. It must match the Player's name exactly as it appears on the spreadsheet.
 * `no hearing`
    * All messages from other Players in the Room will be deleted and sent to hearing Players via DM.
    * The Player cannot be Whispered to. They will be removed from any Whispers that they are a part of.
+   * If the Player is added to a Whisper as a result of hiding, they will not be given permission to read the Whisper channel.
+   * If the Player is in a Whisper as a result of hiding, they will not receive any notifications about dialog sent in that Whisper.
    * The Player cannot hear shouted dialog from adjacent Rooms. Instead of being [[narrated|Data-Structure:-Narration]] in the Room channel, it will be sent to all hearing Players in the Room via DM.
    * The Player will not notice when someone in an adjacent Room uses the [knock command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/knock_player.js).
    * The Player will not hear dialog coming from a Player with the `receiver` behavior attribute. Instead of being narrated in the Room channel, it will be sent to all hearing Players in the Room via DM.
@@ -146,11 +150,14 @@ This is a comma-separated list of keywords that give the Status Effect predefine
 * `no speech`
    * Any message the player sends to a Room or Whisper channel will be deleted.
 * `see room`
-   * All Narrations (including those from Moderators and Alter Ego) that are sent to the Room the Player is in will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute.
+   * All Narrations (including those from Moderators and Alter Ego) that are sent to the Room the Player is in will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute or the `hidden` behavior attribute.
+   * If the Player has the `hidden` attribute, all Narrations (including those from Moderators and Alter Ego) that are sent to the Whisper they're in (if applicable) will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute.
 * `no sight`
    * The Player will not receive the Room description when they enter a Room. Instead, they will be sent `Fumbling against the wall, you make your way to the next room over.`
    * The `see room` behavior attribute is overridden; the Player will not be sent Narrations via DM.
    * If the Player has the `hear room` behavior attribute, the dialog they receive via DM will not have the speaking Player's identity attached. Example: `You hear a voice in the room say "[Message]".`
+   * If the Player has the `acute hearing` behavior attribute, the whispered dialog they receive via DM will not have the speaking Player's identity attached. Example: `You overhear someone in the room whisper "[Message]".`
+   * If the Player is in a Whisper and doesn't have permission to read the Whisper channel, they will receive dialog sent in that Whisper via DM. However, the dialog they receive will not have the speaking Player's identity attached. Example: `Someone whispers "[Message]".`
 * `unconscious`
    * Alter Ego will narrate `[Player display name] goes unconscious.` in the Room the Player is in when this behavior attribute is inflicted.
       * If the Status Effect which inflicts this behavior attribute onto the Player is named "asleep", Alter Ego will instead narrate `[Player display name] falls asleep.`
@@ -165,12 +172,26 @@ This is a comma-separated list of keywords that give the Status Effect predefine
 * `hidden`
    * Alter Ego will narrate `[Player display name] hides in the [Player hiding spot].` in the Room the Player is in when this behavior attribute is inflicted.
    * Alter Ego will narrate `[Player display name] comes out of the [Player hiding spot].` in the Room the Player is in when this behavior attribute is cured.
+   * The Player cannot be Whispered to. They will be removed from any Whispers that they are a part of. If the Status Effect is inflicted by use of the hide command, a Whisper will automatically be created with all Players hiding in the same Object.
+   * If the Player whispers and someone in the Room has the `acute hearing` behavior attribute, the whispered dialog that will be sent via DM will not have the Player's identity attached. Example: `You overhear someone in the room whisper "[Message]".`
    * Narrations about the Player's actions will not be sent to the channel of the Room they're in, unless the action is coming out of hiding.
-   * The Player cannot be Whispered to. They will be removed from any Whispers that they are a part of.
-   * The Player cannot be given to or stolen from.
-   * The Player cannot be the target for a [[Gesture|Data-Structure:-Gesture]].
+   * If the Player is in a Whisper, Narrations about their actions will be sent to the Whisper channel.
    * The Player will not appear in the list of occupants when another Player enters the Room they're in.
    * The Player will not appear in the [[occupants string|Data-Structure:-Room#occupants-string]] of the Room they're in.
+   * The Player cannot be inspected, except by another Player hiding in the same Object as them.
+   * The Player cannot be given to or stolen from, except by another Player hiding in the same Object as them.
+   * The Player cannot be the target for a [[Gesture|Data-Structure:-Gesture]], except by another Player hiding in the same Object as them.
+   * The Player can only use the dress command to dress from the Object they're hiding in, from its [[child Puzzle|Data-Structure:-Object#child-puzzle]], or from Items contained within it.
+   * The Player can only use the drop command to drop Inventory Items into the Object they're hiding in, into its child Puzzle, or into Items contained within it.
+   * The Player can only use the gesture command to target the Object they're hiding in, Items contained within it, Players hiding in the same Object they're hiding in, and their own Inventory Items.
+   * The Player can only use the give command to give Inventory Items to Players hiding in the same Object as them.
+   * The Player can only use the inspect command to inspect the Room, the Object they're hiding in, Items contained within it, their own Inventory Items, Players hiding in the same Object they're hiding in, and their Inventory Items.
+   * When the Player uses the say command, their display name will be temporarily changed to `Someone in the room`. It will be restored to what it was previously after the command is executed.
+   * When the Player uses the say command, their display icon will be temporarily changed to [this image](https://cdn.discordapp.com/attachments/697623260736651335/911381958553128960/questionmark.png). It will be restored to what it was previously after the command is executed.
+   * The Player can only use the steal command to steal Inventory Items from  Players hiding in the same Object as them.
+   * The Player can only use the take command to take Items from the Object they're hiding in, from its child Puzzle, or from Items contained within it.
+   * The Player can only use the undress command to undress into the Object they're hiding in, into its child Puzzle, or into Items contained within it.
+   * The Player can only use the use command to activate/deactivate the Object they're hiding in, solve/unsolve its child Puzzle, or use their own Inventory Items.
 * `concealed`
    * When this behavior attribute is inflicted:
       * The Player's display name will be changed. If an equipped Inventory Item inflicted this behavior attribute, then it will be changed to `An individual wearing [Inventory Item single containing phrase]`. If the behavior attribute was inflicted some other way, it will be changed to `An individual wearing a MASK`.
