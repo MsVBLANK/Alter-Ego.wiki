@@ -123,7 +123,7 @@ The function which parses descriptions (and thus, **if** tags) has access to the
 * Based on the player's talent: `<if cond="player.talent === 'Ultimate Lucky Student'">You are the Ultimate Lucky Student.</if>`
 * Based on the player's [[intelligence stat|Data-Structure:-Player#Intelligence]]: `<if cond="player.intelligence > 7">You notice something your classmates didn't notice.</if>`
 * Based on whether a player has a given [[Status Effect|Data-Structure:-Status]]: `<if cond="player.statusString.includes('hungry')">This food looks delicious.</if>`
-* Based on whether a player has a given [[attribute|Data-Structure:-Status#Attributes]]: `<if cond="player.hasAttribute('no hearing')">It looks like it would make a noise, but you can't hear it.</if>`
+* Based on whether a player has a given [[behavior attribute|Data-Structure:-Status#behavior-attributes]]: `<if cond="player.hasAttribute('no hearing')">It looks like it would make a noise, but you can't hear it.</if>`
 
 #### Container conditionals
 The function which parses descriptions also has access to the entire _container_ of the description, which is accessible with the `this` keyword. That is, if the description belongs to a [[Room|Data-Structure:-Room]], you can write descriptions that change:
