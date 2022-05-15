@@ -147,6 +147,13 @@ This is a string which determines the specific behavior of the Puzzle. This must
    * If the Puzzle is already solved and a Player attempts to solve the Puzzle again with one of the Puzzle's solutions, they will be sent "You cannot insert `[Prefab singleContainingPhrase]` into the `[PUZZLE NAME]` as something is already inside it. Eject it first by sending `.use [PUZZLE NAME]`."
    * If a Player fails to solve the Puzzle, Alter Ego will narrate "`[Player displayName]` attempts to insert `[item phrase]` into the `[PUZZLE NAME]`, but it doesn't fit." in the Puzzle's Room channel. The item phrase can be one of two things: if the Inventory Item's Prefab is discreet, it will simply be "an item"; if it is not discreet, it will be the Prefab's single containing phrase.
 
+* `restricted exit`
+   * A Player must enter the [[Exit|Data-Structure:-Exit]] whose name matches the name of this Puzzle in order to solve it. However, the Player's name must match one of the Puzzle's solutions, and the Puzzle must be accessible. The Exit must be in the same Room as the Puzzle.
+   * If the Player solves the Puzzle, they will be able to enter the Exit, even if it's [[locked|Data-Structure:-Exit#unlocked]].
+   * Once the Puzzle has been solved, it can never be directly unsolved by a Player without moderator intervention.
+   * Even if the Puzzle has been solved, it will be repeatedly solved any time a Player enters the Exit if they are listed in the solutions and the Puzzle is accessible.
+   * When a Player interacts with the Puzzle in any way, whether they solve it or not, Alter Ego will not narrate anything in the Puzzle's Room channel.
+
 ### Accessible
 * Spreadsheet label: **Accessible?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.accessible`
