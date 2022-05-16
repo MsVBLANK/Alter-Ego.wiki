@@ -522,7 +522,9 @@ Moderator commands are usable by users with the [[Moderator role|Tutorial:-Insta
 
 Most moderator commands can only be used when a game is in progress, but some are able to be used when this isn't the case. With the exception of the delete command, all moderator commands must be sent to the [[bot commands channel|Tutorial:-Installation-and-setup#channel-bot-commands]].
 
-Below is a list of all moderator commands, as well as information about each one.## clean moderator command
+Below is a list of all moderator commands, as well as information about each one.
+
+## clean moderator command
 Cleans the items and inventory items sheets.
 
 **Aliases**
