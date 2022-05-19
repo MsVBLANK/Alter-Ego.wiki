@@ -82,7 +82,7 @@ Lastly, every item list must be in its own sentence. That is, a single **s** tag
 
 For examples of how the contents of **il** tags are edited when Items are added or removed, see the test functions in [Tests/test_add_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_add_item.js) and [Tests/test_remove_item.js](https://github.com/MolSnoo/Alter-Ego/blob/master/Tests/test_remove_item.js). In each function, the `text` variable contains the original item list, and the `result` variable contains what the item list should become.
 
-To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [testparser command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/testparser_moderator.js).
+To test that you've formatted item lists correctly, use the `add` and `remove` functions of the [[testparser command|Commands#testparser-moderator-command]].
 
 ***
 
