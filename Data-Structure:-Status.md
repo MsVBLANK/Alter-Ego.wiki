@@ -43,7 +43,7 @@ This is a simple Boolean value indicating whether an instance of this Status Eff
 * Spreadsheet label: **Visible?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.visible`
 
-This is a simple Boolean value indicating whether an instance of this Status Effect will appear if a Player inflicted with it uses the [status command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/status_player.js). If this is `true`, then it will appear in the Player's status. If this is `false`, then it will not. However, it will still be visible to a [[Moderator]] who [views the Player's status](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/status_moderator.js).
+This is a simple Boolean value indicating whether an instance of this Status Effect will appear if a Player inflicted with it uses the [[status command|Commands#status-player-command]]. If this is `true`, then it will appear in the Player's status. If this is `false`, then it will not. However, it will still be visible to a [[Moderator]] who [[views the Player's status|Commands#status-moderator-command]].
 
 ### Overriders
 * Spreadsheet label: **Don't Inflict If**
@@ -77,7 +77,7 @@ It is not possible for a Status Effect to have more than one duplicated Status. 
 * Spreadsheet label: **When Cured**
 * Class attribute: [[Status|Data-Structure:-Status]] `this.curedCondition`
 
-This is a single Status Effect that an instance of this Status Effect will develop into if it is cured. When it is cured, the cured condition will be inflicted on the Player. However, it will not be inflicted if the Status Effect is cured by being duplicated, by being one of a recently inflicted Status Effect's cures, or by developing into its next stage. The cured condition will only be inflicted if the Status Effect is cured by expiring with no next stage, or if it is cured by some external phenomenon (such as a Moderator command or the Player using an [[Inventory Item|Data-Structure:-InventoryItem]]) before it normally expires. When the cured condition is inflicted, the Player will not receive its inflicted description; they will be sent the cured Status Effect's cured description.
+This is a single Status Effect that an instance of this Status Effect will develop into if it is cured. When it is cured, the cured condition will be inflicted on the Player. However, it will not be inflicted if the Status Effect is cured by being duplicated, by being one of a recently inflicted Status Effect's cures, or by developing into its next stage. The cured condition will only be inflicted if the Status Effect is cured by expiring with no next stage, or if it is cured by some external phenomenon (such as a moderator command or the Player using an [[Inventory Item|Data-Structure:-InventoryItem]]) before it normally expires. When the cured condition is inflicted, the Player will not receive its inflicted description; they will be sent the cured Status Effect's cured description.
 
 It is not possible for a Status Effect to have more than one cured condition. If the Status Effect has no cured condition, this is `null`.
 
@@ -140,7 +140,7 @@ This is a comma-separated list of keywords that give the Status Effect predefine
    * If the Player is added to a Whisper as a result of hiding, they will not be given permission to read the Whisper channel.
    * If the Player is in a Whisper as a result of hiding, they will not receive any notifications about dialog sent in that Whisper.
    * The Player cannot hear shouted dialog from adjacent Rooms. Instead of being [[narrated|Data-Structure:-Narration]] in the Room channel, it will be sent to all hearing Players in the Room via DM.
-   * The Player will not notice when someone in an adjacent Room uses the [knock command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/knock_player.js).
+   * The Player will not notice when someone in an adjacent Room uses the [[knock command|Commands#knock-player-command]].
    * The Player will not hear dialog coming from a Player with the `receiver` behavior attribute. Instead of being narrated in the Room channel, it will be sent to all hearing Players in the Room via DM.
 * `sender`
    * All of the Player's dialog (except Whispers) will be narrated in the Room of the Player with the `receiver` attribute, if there is one that isn't the `sender` Player, regardless of the respective Players' locations on the [[Map]].
