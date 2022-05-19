@@ -42,7 +42,7 @@ This a keyword or phrase assigned to an Object that allows it to carry out [[Rec
 * Spreadsheet label: **Activatable?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.activatable`
 
-This is another Boolean value indicating whether the Object can be activated or deactivated by a Player with the [use command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/use_player.js). If this is `true`, then a Player can activate and deactivate the Object at will. If this is `false`, then its activation state cannot be altered by a Player. Even if the Object is not activatable, it can still be activated and deactivated by other means, and it will still carry out Recipes if it is activated.
+This is another Boolean value indicating whether the Object can be activated or deactivated by a Player with the [[use command|Commands#use-player-command]]. If this is `true`, then a Player can activate and deactivate the Object at will. If this is `false`, then its activation state cannot be altered by a Player. Even if the Object is not activatable, it can still be activated and deactivated by other means, and it will still carry out Recipes if it is activated.
 
 ### Activated
 * Spreadsheet label: **Activated?**
@@ -60,7 +60,7 @@ This is another Boolean value indicating whether the Object will automatically d
 * Spreadsheet label: **Hiding Spot Capacity**
 * Class attribute: [Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)  `this.hidingSpotCapacity`
 
-This is a whole number indicating how many Players can hide in this Object simultaneously. If this is greater than 0, then that many Players can hide in it, and this value can be bypassed with the use of the [hide moderator command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/hide_moderator.js). If this is 0, the Object cannot be used as a hiding spot at all. For more information, see the article on [[hiding|Hiding]].
+This is a whole number indicating how many Players can hide in this Object simultaneously. If this is greater than 0, then that many Players can hide in it, and this value can be bypassed with the use of the [[hide moderator command|Commands#hide-moderator-command]]. If this is 0, the Object cannot be used as a hiding spot at all. For more information, see the article on [[hiding|Hiding]].
 
 ### Preposition
 * Spreadsheet label: **Preposition**
