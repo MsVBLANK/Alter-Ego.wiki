@@ -7,7 +7,7 @@ Events have relatively few attributes. However, they are capable of quite a lot 
 * Spreadsheet label: **Event Name**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
 
-This is the name of the Event. All letters should be capitalized, and spaces are allowed. Every Event must have a unique name. This will only be used when Events are triggered or ended with [moderator](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/trigger_moderator.js) [commands](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/end_moderator.js) or [bot](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/trigger_bot.js) [commands](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/end_bot.js).
+This is the name of the Event. All letters should be capitalized, and spaces are allowed. Every Event must have a unique name. This will only be used when Events are triggered or ended with [[moderator|Commands#trigger-moderator-command]] [[commands|Commands#end-moderator-command]] or [[bot|Commands#trigger-bot-command]] [[commands|Commands#end-bot-command]].
 
 ### Ongoing
 * Spreadsheet label: **Ongoing?**
@@ -78,7 +78,7 @@ This is a keyword or phrase assigned to an Event that allows it to affect [[Room
 * Spreadsheet label: **When Triggered / Ended**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.commandsString`
 
-This is a comma-separated list of [[bot commands|Commands#bot]] that will be executed when the Event is triggered. A comma-separated list of bot commands that will be executed when the Event is ended can also be included, with both sets separated by a forward slash (`/`). If no ended commands are desired, then the forward slash can be omitted from the cell. If no triggered commands are desired but ended commands are, the forward slash should be the first character in the cell, with the ended commands following it.
+This is a comma-separated list of [[bot commands|Commands#bot-commands]] that will be executed when the Event is triggered. A comma-separated list of bot commands that will be executed when the Event is ended can also be included, with both sets separated by a forward slash (`/`). If no ended commands are desired, then the forward slash can be omitted from the cell. If no triggered commands are desired but ended commands are, the forward slash should be the first character in the cell, with the ended commands following it.
 
 Note that when writing bot commands, it is good practice to be as precise as possible and provide room names if they are permitted, in order to prevent potential bugs. It should also be noted that when an Event's commands trigger or end another Event, its commands will not be executed.
 
