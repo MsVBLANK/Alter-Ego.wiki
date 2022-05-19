@@ -143,7 +143,7 @@ This is a list of Equipment Slots that this Prefab will cover when it is equippe
 * Spreadsheet label: **When Equipped / Unequipped**
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.equipCommands`
 
-This is a comma-separated list of [[bot commands|Commands#bot]] that will be executed when an Inventory Item using this Prefab is equipped. Note that this shares the same spreadsheet cell as the Prefab's unequipped commands, with both sets of commands separated by a forward slash (`/`). If no unequipped commands are desired, the forward slash can be omitted from the cell.
+This is a comma-separated list of [[bot commands|Commands#bot-commands]] that will be executed when an Inventory Item using this Prefab is equipped. Note that this shares the same spreadsheet cell as the Prefab's unequipped commands, with both sets of commands separated by a forward slash (`/`). If no unequipped commands are desired, the forward slash can be omitted from the cell.
 
 ### Unequipped Commands
 * Spreadsheet label: **When Equipped / Unequipped**
