@@ -2,7 +2,7 @@ A **Recipe** is a data structure in the [[Neo World Program]]. Its primary purpo
 
 Recipes are static; once loaded from the [[spreadsheet]], they do not change in any way. Thus, the [saver module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/saver.js) will never make changes to the Recipes sheet. As a result, the Recipes sheet can be freely edited without [[edit mode]] being enabled.
 
-This article will impose two terms. **Crafting** is the act of transforming two Inventory Items into up to two Inventory Items using the [craft command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_player.js). **Processing** is the act of transforming one or more Items into zero or more Items using an [[Object|Data-Structure:-Object]]. Every Recipe is either a crafting-type Recipe or a processing-type Recipe, but not both.
+This article will impose two terms. **Crafting** is the act of transforming two Inventory Items into up to two Inventory Items using the [[craft command|Commands#craft-player-command]]. **Processing** is the act of transforming one or more Items into zero or more Items using an [[Object|Data-Structure:-Object]]. Every Recipe is either a crafting-type Recipe or a processing-type Recipe, but not both.
 
 ## Attributes
 Recipes have relatively few attributes. Their behavior is entirely static, incapable of changing. These attributes simply serve to provide instructions for Alter Ego to follow. Note that if an attribute is _internal_, that means it only exists within the [Recipe class](https://github.com/MolSnoo/Alter-Ego/blob/master/Data/Recipe.js). Internal attributes will be given in the "Class attribute" bullet point, preceded by their data type. If an attribute is _external_, it only exists on the [[spreadsheet]]. External attributes will be given in the "Spreadsheet label" bullet point.
@@ -85,7 +85,7 @@ This is a description that indicates when a Recipe has finished being processed.
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Recipe.
 
 ## Crafting
-Crafting is a simple game mechanic that uses Recipes. It makes use of the [craft Player method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Player.js#L1488). Whether the action is initiated [by a Player](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_player.js) or [by a Moderator](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/craft_moderator.js), the rules are the same:
+Crafting is a simple game mechanic that uses Recipes. It makes use of the [craft Player method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Player.js#L1488). Whether the action is initiated [[by a Player|Commands#craft-player-command]] or [[by a Moderator|Commands#craft-moderator-command]], the rules are the same:
 * The Player must have [[Equipment Slots|Data-Structure:-EquipmentSlot]] named "RIGHT HAND" and "LEFT HAND".
 * The Player must have two Inventory Items, one equipped to their RIGHT HAND and one equipped to their LEFT HAND.
 * There must be a crafting-type Recipe whose ingredients are the Prefabs underlying the Player's two held Inventory Items.
@@ -104,9 +104,9 @@ Once the ingredients are finished being crafted, Alter Ego will send the Player 
 Processing is a complex game mechanic that uses Recipes. It makes use of the [processRecipes Object method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Object.js#L96).
 
 Recipes can be processed in an Object as long as that Object is [[activated|Data-Structure:-Object#activated]] and has a [[Recipe tag|Data-Structure:-Object#recipe-tag]] that matches the Recipe's Object tag, regardless of how the Object was activated. There are four ways an Object can be activated:
-* By a Player using the [use_player command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/use_player.js),
-* By a Moderator using the [object_moderator command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/object_moderator.js),
-* By a Puzzle or Event's solved/unsolved or triggered/ended commands using the [object_bot command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/object_bot.js), or
+* By a Player using the [[use player command|Commands#use-player-command]],
+* By a Moderator using the [[object moderator command|Commands#object-moderator-command]],
+* By a Puzzle or Event's solved/unsolved or triggered/ended commands using the [[object bot command|Commands#object-bot-command]], or
 * By being loaded from the spreadsheet with its activation state being set to `true`.
 
 While an Object with a Recipe tag is activated, Alter Ego will attempt every second to [find a Recipe](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Object.js#L140) that can be processed by the Object. In order to determine this, it looks for all Items contained in the Object, as well as any Items contained inside those Items (recursively). Next, it checks all Recipes whose Object tag matches the Object's Recipe tag. For each Recipe, it compares the list of Items contained within the Object (including child Items) to the Recipe's ingredients list. If an exact match is found, it begins processing the Items. If the list of Items in the Object does not exactly match any Recipe's ingredients list, Alter Ego collects a list of all Recipes whose ingredients can all be found among the Object's Items. When it finishes, it chooses to process the Recipe that uses the highest number of Items contained in the Object; i.e., the Recipe that will leave the fewest Items unprocessed.
