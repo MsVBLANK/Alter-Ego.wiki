@@ -7,7 +7,7 @@ In order to provide a versatile array of behaviors, Puzzles have many attributes
 * Spreadsheet label: **Puzzle Name**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.name`
 
-This is the name of the Puzzle. All letters should be capitalized, and spaces are allowed. Players will be able to interact with this Puzzle by using it as an argument in the [use command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/use_player.js). Note that multiple Puzzles can have the same name, so long as they are in different Rooms. However, to lower the likelihood of bugs and enable certain features, it is recommended that each Puzzle be given a unique name.
+This is the name of the Puzzle. All letters should be capitalized, and spaces are allowed. Players will be able to interact with this Puzzle by using it as an argument in the [[use command|Commands#use-player-command]]. Note that multiple Puzzles can have the same name, so long as they are in different Rooms. However, to lower the likelihood of bugs and enable certain features, it is recommended that each Puzzle be given a unique name.
 
 ### Solved
 * Spreadsheet label: **Solved?**
@@ -25,7 +25,7 @@ This is a string indicating which [[solution|Data-Structure:-Puzzle#solutions]] 
 * Spreadsheet label: **Requires Mod?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.requiresMod`
 
-This is another Boolean value indicating whether the Puzzle requires [[moderator]] intervention to solve. If this is `true`, then the Puzzle can only be solved by a moderator using the [puzzle command](https://github.com/MolSnoo/Alter-Ego/blob/master/Commands/puzzle_moderator.js), and a Player who attempts to solve the Puzzle will receive the message "You need moderator assistance to do that." If this is `false`, then a Player will be able to attempt to solve the Puzzle freely.
+This is another Boolean value indicating whether the Puzzle requires [[moderator]] intervention to solve. If this is `true`, then the Puzzle can only be solved by a moderator using the [[puzzle command|Commands#puzzle-moderator-command]], and a Player who attempts to solve the Puzzle will receive the message "You need moderator assistance to do that." If this is `false`, then a Player will be able to attempt to solve the Puzzle freely.
 
 A Puzzle that requires moderator intervention to solve can be useful in a few situations. A few examples are:
 * A Puzzle whose solution cannot be entered in a [[Discord]] message and interpreted by Alter Ego, such as an image or an arrangement of items in a certain order,
@@ -189,7 +189,7 @@ This is a whole number indicating how many times the Puzzle can be failed. Each 
 * Spreadsheet label: **When Solved / Unsolved**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.commandSetsString`
 
-This is a comma-separated list of sets of [[bot commands|Commands#bot]] that will be executed when the Puzzle is solved or unsolved.
+This is a comma-separated list of sets of [[bot commands|Commands#bot-commands]] that will be executed when the Puzzle is solved or unsolved.
 
 If the Puzzle has only one solution, then command sets are implicit, and do not need to be written. Instead, a simple list of commands is sufficient. This takes the form of a comma-separated list of bot commands that will be executed when the Puzzle is solved. A comma-separated list of bot commands that will be executed when the Puzzle is unsolved can also be included, with both sets separated by a forward slash (`/`). If no unsolved commands are desired, then the forward slash can be omitted from the cell. If no solved commands are desired but unsolved commands are, the forward slash should be the first character in the cell, with the unsolved commands following it.
 
