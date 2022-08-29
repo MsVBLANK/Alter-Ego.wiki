@@ -72,7 +72,7 @@ Select the server you just made, make sure **Administrator** is checked, and cli
 With that, your bot will join your server! However, it doesn't do anything at the moment. You still need to do a few things.
 
 ## Step 7: Create roles
-**Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5.**
+**Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5. Whether you do this step or not, however, ensure that the role that was created when you invited Alter Ego to the server (which was automatically assigned to it) is the second highest role in the list.**
 
 Navigate to the Server Settings, then open the **Roles** tab. You'll need to create several roles and set their permissions.
 
