@@ -230,13 +230,15 @@ Lists all recipes available to you.
 **Examples**
 
     .recipes
+    .recipes glass
+    .recipes pot of rice
 
 **Description**
 
-Lists all recipes you can carry out with the items in your inventory and items in the room. Note that only recipes whose ingredients include at least one item currently in your inventory are listed. Recipes are split up by crafting recipes and object recipes.
+Lists all recipes you can carry out with the items in your inventory and items in the room. If you supply the name of an item in your inventory, you will receive a list of all recipes that use that item as an ingredient. There are crafting and object recipes.
 
 
-To carry out a crafting recipe, you must have both of the ingredients in your hands and combine them with the `.craft`command. Crafting recipes will be completed instantaneously.
+To carry out a crafting recipe, you must have both of the ingredients in your hands and combine them with the `.craft` command. Crafting recipes will be completed instantaneously.
 
 
 To carry out an object recipe, you must use the `.drop` command to place all the ingredients in the appropriate object, and then activate the object with the `.use` command. Object recipes take a certain amount of time to be completed. If it worked correctly, you will receive a message indicating that the process has begun, and another message when it is completed. You will not receive a message if the object was already activated when all of the ingredients were put in, though the recipe will still be carried out so long as all of the ingredients are in place.
