@@ -660,7 +660,7 @@ Drops the given item from a player's inventory.
 
 **Description**
 
-Forcefully drops an item for a player. The item must be in either of the player's hands. You can specify where in the room to drop the item into by putting the name of an object or item in the room after the item. If you want to discard the item in an item with multiple inventory slots, you can specify which slot to put it in. If no object or item is specified, they will drop it on the FLOOR. This can be changed in the settings file. Only objects and item in the same room as the player can be specified.
+Forcibly drops an item for a player. The item must be in either of the player's hands. You can specify where in the room to drop the item into by putting the name of an object or item in the room after the item. If you want to discard the item in an item with multiple inventory slots, you can specify which slot to put it in. If no object or item is specified, they will drop it on the FLOOR. This can be changed in the settings file. Only objects and item in the same room as the player can be specified.
 
 ## editmode moderator command
 Toggles edit mode for editing the spreadsheet.
@@ -984,7 +984,7 @@ Moves the given player(s) to the specified room or exit.
 
 **Description**
 
-Forcefully moves the specified players to the specified room or exit. If you use "living" or "all" in place of the players, it will move all living players to the specified room (skipping over players who are already in that room as well as players with the Headmaster role). All of the same things that happen when a player moves to a room of their own volition apply, however you can move players to non-adjacent rooms this way. The bot will not announce which exit the player leaves through or which entrance they enter from when a player is moved to a non-adjacent room.
+Forcibly moves the specified players to the specified room or exit. If you use "living" or "all" in place of the players, it will move all living players to the specified room (skipping over players who are already in that room as well as players with the Headmaster role). All of the same things that happen when a player moves to a room of their own volition apply, however you can move players to non-adjacent rooms this way. The bot will not announce which exit the player leaves through or which entrance they enter from when a player is moved to a non-adjacent room.
 
 ## object moderator command
 Activates or deactivates an object.
@@ -1357,7 +1357,7 @@ Takes the given item for a player.
 
 **Description**
 
-Forcefully takes an item for a player. The player must have a free hand to take an item. You can specify which object or item to take the item from, but only items in the same room as the player can be taken. Additionally, if the item is contained in another item with multiple inventory slots (such as pockets), you can specify which slot to take it from.
+Forcibly takes an item for a player. The player must have a free hand to take an item. You can specify which object or item to take the item from, but only items in the same room as the player can be taken. Additionally, if the item is contained in another item with multiple inventory slots (such as pockets), you can specify which slot to take it from.
 
 ## testparser moderator command
 Tests the parsing module on your descriptions.
@@ -1706,7 +1706,7 @@ Moves the given player(s) to the specified room.
 
 **Description**
 
-Forcefully moves the specified player to the specified room. If you use "all" in place of the player, it will move all living players to the specified room (skipping over players who are already in that room as well as players with the Headmaster role). If you use "player" in place of the player, then the player who triggered the command will be moved. If you use "room" instead, all players in the room will be moved. All of the same things that happen when a player moves to a room of their own volition apply, however you can move players to non-adjacent rooms this way. The bot will not announce which exit the player leaves through or which entrance they enter from when a player is moved to a non-adjacent room.
+Forcibly moves the specified player to the specified room. If you use "all" in place of the player, it will move all living players to the specified room (skipping over players who are already in that room as well as players with the Headmaster role). If you use "player" in place of the player, then the player who triggered the command will be moved. If you use "room" instead, all players in the room will be moved. All of the same things that happen when a player moves to a room of their own volition apply, however you can move players to non-adjacent rooms this way. The bot will not announce which exit the player leaves through or which entrance they enter from when a player is moved to a non-adjacent room.
 
 ## object bot command
 Activates or deactivates an object.
