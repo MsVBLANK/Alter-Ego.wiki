@@ -166,9 +166,11 @@ From here, you have two options: you can either give them the Administrator perm
 Whether you give them Administrator privileges or not depends on whether or not you want any other moderators to be able to do things like change the server name or add emojis. All other permissions are optional.
 
 ### Organize roles
-A good thing to do is to organize your roles. You can give them special colors if you want, too. An order like this is ideal, but it doesn't matter that much:
+A good thing to do is to organize your roles. You can give them special colors if you want, too. An order like this is ideal:
 
 ![](https://i.imgur.com/fvi5wb4.png)
+
+**Ensure that the role that was created when you invited Alter Ego to the server (which was automatically assigned to it) is the second highest role in the list.** If it's not, it may have issues with permissions.
 
 ## Step 8: Create categories and channels
 **Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5.**
