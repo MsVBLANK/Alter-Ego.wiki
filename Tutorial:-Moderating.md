@@ -35,7 +35,7 @@ The Danganronpa formula mandates that after each murder case, a new area of the 
 
 Making all of the Players NPCs during the writing process can be helpful. This way, you can write up and test all of their data in advance without loading them into the game world before the game begins, and without them even being in the server.
 
-This section of this tutorial is a work in-progress. There is always more to consider when writing your game. Writing is a learned skill in general, as it is for the Neo World Program.
+This section of this tutorial is a work in progress. There is always more to consider when writing your game. Writing is a learned skill in general, as it is for the Neo World Program.
 
 # Preparing a game
 When most or all of your game has been written, it comes time to prepare for the game to begin. This can be a stressful period in the development cycle.
