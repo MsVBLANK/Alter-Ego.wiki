@@ -520,7 +520,7 @@ Allows you to speak privately with the selected player(s).
 Creates a channel for you to whisper to the selected recipients. Only you and the people you select will be able to read messages posted in the new channel, but everyone in the room will be notified that you've begun whispering to each other. You can select as many players as you want as long as they're in the same room as you. When one of you leaves the room, they will be removed from the channel. If everyone leaves the room, the whisper channel will be deleted. You are required to use this when discussing the game with other players. Do not use DMs.
 
 # Moderator commands
-Moderator commands are usable by users with the [[Moderator role|Tutorial:-Installation-and-setup#moderator]]. These commands allow [[Moderators|Moderator]] to control the game world and Players. They allow many built-in restrictions placed on Players' actions to be bypassed.
+Moderator commands are usable by users with the [[Moderator role|Tutorial:-Installation-and-setup#moderator]]. These commands allow [[moderators|Tutorial:-Moderating]] to control the game world and Players. They allow many built-in restrictions placed on Players' actions to be bypassed.
 
 Most moderator commands can only be used when a game is in progress, but some are able to be used when this isn't the case. With the exception of the delete command, all moderator commands must be sent to the [[bot commands channel|Tutorial:-Installation-and-setup#channel-bot-commands]].
 
