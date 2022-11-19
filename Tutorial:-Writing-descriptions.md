@@ -1,4 +1,4 @@
-Writing for the [[spreadsheet]] is somewhat complex, but thanks to [[Alter Ego]]'s custom parser module, it is incredibly flexible. Alter Ego makes use of [XML](https://en.wikipedia.org/wiki/XML) formatting to understand what the [[moderator]] has written so that it can make changes as necessary.
+Writing for the [[spreadsheet]] is somewhat complex, but thanks to [[Alter Ego]]'s custom parser module, it is incredibly flexible. Alter Ego makes use of [XML](https://en.wikipedia.org/wiki/XML) formatting to understand what the [[moderator|Tutorial:-Moderating]] has written so that it can make changes as necessary.
 
 ## Basic concepts of XML
 XML, short for eXtensible Markup Language, was designed to store and transport data, and to be relatively simple to understand. In XML, data is wrapped in **tags**, like so: `<tag>data</tag>`.
