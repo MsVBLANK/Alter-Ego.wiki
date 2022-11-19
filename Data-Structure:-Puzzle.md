@@ -25,7 +25,7 @@ This is a string indicating which [[solution|Data-Structure:-Puzzle#solutions]] 
 * Spreadsheet label: **Requires Mod?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.requiresMod`
 
-This is another Boolean value indicating whether the Puzzle requires [[moderator]] intervention to solve. If this is `true`, then the Puzzle can only be solved by a moderator using the [[puzzle command|Commands#puzzle-moderator-command]], and a Player who attempts to solve the Puzzle will receive the message "You need moderator assistance to do that." If this is `false`, then a Player will be able to attempt to solve the Puzzle freely.
+This is another Boolean value indicating whether the Puzzle requires [[moderator|Tutorial:-Moderating]] intervention to solve. If this is `true`, then the Puzzle can only be solved by a moderator using the [[puzzle command|Commands#puzzle-moderator-command]], and a Player who attempts to solve the Puzzle will receive the message "You need moderator assistance to do that." If this is `false`, then a Player will be able to attempt to solve the Puzzle freely.
 
 A Puzzle that requires moderator intervention to solve can be useful in a few situations. A few examples are:
 * A Puzzle whose solution cannot be entered in a [[Discord]] message and interpreted by Alter Ego, such as an image or an arrangement of items in a certain order,
