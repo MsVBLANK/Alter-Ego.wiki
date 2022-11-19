@@ -1,6 +1,6 @@
 A **Player** is a data structure in the [[Neo World Program]]. It represents a player that can interact with the game world in a variety of ways.
 
-There are two types of Players: full Players and NPCs. A full Player is associated with a [[Discord]] account, and can be controlled by that account. An NPC, short for non-player character, can do nearly everything a full Player can do, however it is not associated with a Discord account; it can only be controlled by a [[Moderator]].
+There are two types of Players: full Players and NPCs. A full Player is associated with a [[Discord]] account, and can be controlled by that account. An NPC, short for non-player character, can do nearly everything a full Player can do, however it is not associated with a Discord account; it can only be controlled by a [[moderator|Tutorial:-Moderating]].
 
 It should be noted that when Player data is loaded, so too are [[Inventory Items|Data-Structure:-InventoryItem]]. Inventory Items can be loaded without loading Player data, but not vice versa.
 
@@ -29,7 +29,7 @@ This is the name of the Player. Because this is also used as the name of the Pla
 ### Display Name
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.displayName`
 
-This internal attribute is the string which Alter Ego uses to refer to the Player during most gameplay scenarios. It is used instead of the name in [[Narrations|Data-Structure:-Narration]], spectate channels, and more. The reason this is used is that unlike the Player's name, this can change during gameplay. It is automatically changed when the Player is inflicted with a [[Status Effect|Data-Structure:-Status]] that has the `concealed` [[behavior attribute|Data-Structure:-Status#behavior-attributes]], and it can be manually changed with the [[setdisplayname|Commands#setdisplayname-moderator-command]] [[command|Commands#setdisplayname-bot-command]]. When Player data is loaded, this is the same as the Player's name. For that reason, Moderators should be careful when loading Player data during gameplay, as any Players with different display names will have their display names reset.
+This internal attribute is the string which Alter Ego uses to refer to the Player during most gameplay scenarios. It is used instead of the name in [[Narrations|Data-Structure:-Narration]], spectate channels, and more. The reason this is used is that unlike the Player's name, this can change during gameplay. It is automatically changed when the Player is inflicted with a [[Status Effect|Data-Structure:-Status]] that has the `concealed` [[behavior attribute|Data-Structure:-Status#behavior-attributes]], and it can be manually changed with the [[setdisplayname|Commands#setdisplayname-moderator-command]] [[command|Commands#setdisplayname-bot-command]]. When Player data is loaded, this is the same as the Player's name. For that reason, moderators should be careful when loading Player data during gameplay, as any Players with different display names will have their display names reset.
 
 ### Display Icon
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.displayIcon`
@@ -75,7 +75,7 @@ Please see the following class attribute for more info.
 ### Pronouns
 * Class attribute: [object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) `this.pronouns`
 
-This internal attribute is an object containing variables that contain each of the Player's current pronouns. This is primarily what is used in Narrations. The reason this is used is that unlike the Player's original pronouns, this can change during gameplay. It is automatically changed to the `neutral` pronoun set when the Player is inflicted with a Status Effect that has the `concealed` behavior attribute, and it can be manually changed with the [[setpronouns|Commands#setpronouns-moderator-command]] [[command|Commands#setpronouns-bot-command]]. When Player data is loaded, this is the same as the Player's original pronouns, right down to the structure. For that reason, Moderators should be careful when loading Player data during gameplay, as any Players with pronouns different from their original pronouns will have their pronouns reset.
+This internal attribute is an object containing variables that contain each of the Player's current pronouns. This is primarily what is used in Narrations. The reason this is used is that unlike the Player's original pronouns, this can change during gameplay. It is automatically changed to the `neutral` pronoun set when the Player is inflicted with a Status Effect that has the `concealed` behavior attribute, and it can be manually changed with the [[setpronouns|Commands#setpronouns-moderator-command]] [[command|Commands#setpronouns-bot-command]]. When Player data is loaded, this is the same as the Player's original pronouns, right down to the structure. For that reason, moderators should be careful when loading Player data during gameplay, as any Players with pronouns different from their original pronouns will have their pronouns reset.
 
 This, as well as the original pronouns attribute, has the following structure:
 
@@ -200,7 +200,7 @@ And a Player with a high intelligence stat might see this:
 
 `It's a small compartment below the dartboard. Written on it is "Prime x Prime x Prime = 266". There doesn't seem to be any way to open it. Maybe it will open if you hit three prime numbers on the dartboard that multiply together to make 266. If that's the case, then you know a prime number is a number whose only products are 1 and itself. You don't even have to try any of the double or triple point values, or 50 for that matter. The only prime numbers on this board would be 2, 3, 5, 7, 11, 13, 17, and 19. Better yet, 266 is an even number, so you know one of the products MUST be 2, and you only need to find the other two numbers. This should be easy.`
 
-It should be noted that because this stat has no programmed use, it doesn't necessarily have to correlate with the Player's logical intelligence. It could correlate with the Player's perception, or anything else. How this stat is used is entirely up to the Moderator's discretion when writing descriptions.
+It should be noted that because this stat has no programmed use, it doesn't necessarily have to correlate with the Player's logical intelligence. It could correlate with the Player's perception, or anything else. How this stat is used is entirely up to the moderator's discretion when writing descriptions.
 
 ### Default Dexterity
 * Spreadsheet label: **Dex**
