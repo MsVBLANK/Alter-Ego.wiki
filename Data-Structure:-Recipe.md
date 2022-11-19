@@ -85,7 +85,7 @@ This is a description that indicates when a Recipe has finished being processed.
 This is an internal attribute, but it can also be found on the spreadsheet. This is the row number of the Recipe.
 
 ## Crafting
-Crafting is a simple game mechanic that uses Recipes. It makes use of the [craft Player method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Player.js#L1488). Whether the action is initiated [[by a Player|Commands#craft-player-command]] or [[by a Moderator|Commands#craft-moderator-command]], the rules are the same:
+Crafting is a simple game mechanic that uses Recipes. It makes use of the [craft Player method](https://github.com/MolSnoo/Alter-Ego/blob/90e1a7b3b0d067505e5890058e196795ab141996/Data/Player.js#L1488). Whether the action is initiated [[by a Player|Commands#craft-player-command]] or [[by a moderator|Commands#craft-moderator-command]], the rules are the same:
 * The Player must have [[Equipment Slots|Data-Structure:-EquipmentSlot]] named "RIGHT HAND" and "LEFT HAND".
 * The Player must have two Inventory Items, one equipped to their RIGHT HAND and one equipped to their LEFT HAND.
 * There must be a crafting-type Recipe whose ingredients are the Prefabs underlying the Player's two held Inventory Items.
@@ -105,7 +105,7 @@ Processing is a complex game mechanic that uses Recipes. It makes use of the [pr
 
 Recipes can be processed in an Object as long as that Object is [[activated|Data-Structure:-Object#activated]] and has a [[Recipe tag|Data-Structure:-Object#recipe-tag]] that matches the Recipe's Object tag, regardless of how the Object was activated. There are four ways an Object can be activated:
 * By a Player using the [[use player command|Commands#use-player-command]],
-* By a Moderator using the [[object moderator command|Commands#object-moderator-command]],
+* By a moderator using the [[object moderator command|Commands#object-moderator-command]],
 * By a Puzzle or Event's solved/unsolved or triggered/ended commands using the [[object bot command|Commands#object-bot-command]], or
 * By being loaded from the spreadsheet with its activation state being set to `true`.
 
