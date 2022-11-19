@@ -3,7 +3,7 @@ A **Die** is a data structure in the [[Neo World Program]]. Its purpose is to ad
 * A Die roll is initiated when a Player uses the [[steal command|Commands#steal-player-command]]. The roll is modified by their [[dexterity stat|Data-Structure:-Player#dexterity]] and whether or not they have the `thief` [[behavior attribute|Data-Structure:-Status#behavior-attributes]].
 * A Die roll is initiated when a Player solves a [[probability-type or stat probability-type Puzzle|Data-Structure:-Puzzle#type]]. The roll is modified by the stat used, if applicable. The result is then used to determine which solution is used to solve the Puzzle.
 
-Dice are predominantly used by [[Moderators|Moderator]] in order to determine the result of a given Player's action. This is done with the [[roll command|Commands#roll-moderator-command]].
+Dice are predominantly used by [[moderators|Tutorial:-Moderating]] in order to determine the result of a given Player's action. This is done with the [[roll command|Commands#roll-moderator-command]].
 
 ## Parameters
 A Die can be rolled with up to three optional parameters.
