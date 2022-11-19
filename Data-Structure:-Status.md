@@ -43,7 +43,7 @@ This is a simple Boolean value indicating whether an instance of this Status Eff
 * Spreadsheet label: **Visible?**
 * Class attribute: [Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) `this.visible`
 
-This is a simple Boolean value indicating whether an instance of this Status Effect will appear if a Player inflicted with it uses the [[status command|Commands#status-player-command]]. If this is `true`, then it will appear in the Player's status. If this is `false`, then it will not. However, it will still be visible to a [[Moderator]] who [[views the Player's status|Commands#status-moderator-command]].
+This is a simple Boolean value indicating whether an instance of this Status Effect will appear if a Player inflicted with it uses the [[status command|Commands#status-player-command]]. If this is `true`, then it will appear in the Player's status. If this is `false`, then it will not. However, it will still be visible to a [[moderator|Tutorial:-Moderating]] who [[views the Player's status|Commands#status-moderator-command]].
 
 ### Overriders
 * Spreadsheet label: **Don't Inflict If**
@@ -150,8 +150,8 @@ This is a comma-separated list of keywords that give the Status Effect predefine
 * `no speech`
    * Any message the player sends to a Room or Whisper channel will be deleted.
 * `see room`
-   * All Narrations (including those from Moderators and Alter Ego) that are sent to the Room the Player is in will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute or the `hidden` behavior attribute.
-   * If the Player has the `hidden` attribute, all Narrations (including those from Moderators and Alter Ego) that are sent to the Whisper they're in (if applicable) will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute.
+   * All Narrations (including those from moderators and Alter Ego) that are sent to the Room the Player is in will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute or the `hidden` behavior attribute.
+   * If the Player has the `hidden` attribute, all Narrations (including those from moderators and Alter Ego) that are sent to the Whisper they're in (if applicable) will be sent to the Player via DM, unless the Player has the `no sight` behavior attribute.
 * `no sight`
    * The Player will not receive the Room description when they enter a Room. Instead, they will be sent `Fumbling against the wall, you make your way to the next room over.`
    * The `see room` behavior attribute is overridden; the Player will not be sent Narrations via DM.
