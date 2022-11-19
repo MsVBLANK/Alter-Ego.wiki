@@ -82,7 +82,7 @@ This should be one of two roles in your server at the moment. Disable all permis
 * Attach Files _(optional)_
 * Add Reactions _(optional)_
 * Use External Emojis _(optional)_
-   * If this permission is not enabled, then any external emojis that are sent in a Room channel, whether by a Player or a [[moderator]], will not be sent in [[spectate channels|Data-Structure:-Player#spectate-channel]]. Instead, they will be replaced with the name of the emoji.
+   * If this permission is not enabled, then any external emojis that are sent in a Room channel, whether by a Player or a [[moderator|Tutorial:-Moderating]], will not be sent in [[spectate channels|Data-Structure:-Player#spectate-channel]]. Instead, they will be replaced with the name of the emoji.
 * Use External Stickers _(optional)_
    * Stickers will not show up in spectate channels under any circumstances.
 
@@ -145,7 +145,7 @@ This role allows a player to move to any room they wish, adjacent or not. This s
 Disable everything else.
 
 ### Moderator
-This is the last role you need to make. This should be given to your [[moderator(s)|Moderator]], including yourself. Enable these settings:
+This is the last role you need to make. This should be given to your [[moderator(s)|Tutorial:-Moderating]], including yourself. Enable these settings:
 * Display role members separately from online members
 * Allow anyone to **@mention** this role
 
@@ -236,7 +236,7 @@ This category is for the moderator(s) only. You should set the following permiss
 This channel is where Alter Ego will post the time and location in which players perform actions. For example, every time a player moves to another room, it will be posted here. Every time a player inspects an object or item, it will be posted here. Due to the sheer number of messages that will be posted in this channel, it is strongly recommended you mute it.
 
 #### Channel: bot-commands
-This channel is the only place where Alter Ego will accept commands from  a moderator.
+This channel is the only place where Alter Ego will accept commands from a moderator.
 
 ### Category: Rooms
 This doesn't have to be a single category, but can in fact be several. A room category is where you'll create all of the channels corresponding with the game's [[Rooms|Data-Structure:-Room]]. The reason you can create multiple categories for this is that Discord only allows a single category to have 50 channels. Since this is too restrictive for the game, Alter Ego allows you to divide the room channels amongst several categories, in whatever way you like. The overall role permissions you set up earlier are configured specifically for the game, so you don't need to set any permission overrides for room categories or the channels that belong to them.
