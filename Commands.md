@@ -2,7 +2,7 @@
 
 Commands are loaded from the [[commands directory|Tutorial:-Settings#commandsdir]] when Alter Ego is booted up. Each command is a JavaScript file with a `.js` extension. This file contains all of the command's logic which Alter Ego uses to interpret the content of the message which sent the command and carry out the desired behavior.
 
-All commands are passed through the [commandHandler module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) before being executed. The purpose of this module is to determine who is sending the command, and if they have permission to do so. All commands are restricted to a single permission level based on the sender's Discord roles in the game server.
+All commands are passed through the [commandHandler module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) before being executed. The purpose ouf this module is to determine who is sending the command, and if they have permission to do so. All commands are restricted to a single permission level based on the sender's Discord roles in the game server.
 
 # Player commands
 Player commands are usable by users with the [[Player role|Tutorial:-Installation-and-setup#player]]. These commands allow [[Players|Data-Structure:-Player]] to interact with the game world of their own volition.
@@ -1008,6 +1008,22 @@ Activates or deactivates an object.
 
 Activates or deactivates an object. You may specify a player to activate/deactivate the object. If you do, players in the room will be notified, so you should generally give a string for the bot to use, otherwise the bot will say "[player] turns on/off the [object]." which may not sound right. If you specify a player, only objects in the room that player is in can be activated/deactivated. You can also use a room name instead of a player name. In that case, only objects in the room you specify can be activated/deactivated. This is useful if you have multiple objects with the same name spread across the map. This command can only be used for objects with a recipe tag. If there is a puzzle with the same name as the object whose state is supposed to be the same as the object, use the puzzle command to update it as well.
 
+## occupants moderator command
+Lists all occupants in a room.
+
+**Aliases**
+
+`.occupants` `.o` 
+
+**Examples**
+
+    .occupants floor-b1-hall-1
+    .o ultimate conference hall
+
+**Description**
+
+Lists all occupants currently in the given room. If an occupant is in the process of moving, their move queue will be included, along with the time remaining until they reach the next room in their queue. Note that the displayed time remaining will not be adjusted according to the heatedSlowdownRate setting. If a player in the game has the heated status effect, movement times for all players will be displayed as shorter than they actually are. Occupants with the `hidden` behavior attributes will also be listed alongside their hiding spots.
+
 ## ongoing moderator command
 Lists all ongoing events.
 
@@ -1500,12 +1516,14 @@ Uses an item in the given player's inventory.
 
 **Examples**
 
-    .use veronica first aid kit
-    .use colin's food
+    .use princeton first aid kit
+    .use celia's food
+    .use pollux first aid spray ximena "Pollux uncaps and applies a can of FIRST AID SPRAY to Ximena's wounds."
+    .use ayaka's black lipstick on wynne "Ayaka applies a tube of BLACK LIPSTICK to Wynne's lips."
 
 **Description**
 
-Uses an item in one of the given player's hands. Note that you cannot solve puzzles using this command. To do that, use the puzzle command.
+Uses an item in one of the given player's hands. You can specify a second player for the first player to use their item on. If you do, players in the room will be notified, so you should generally give a string for the bot to use, otherwise the bot will say "[player] uses [item single containing phrase] on [target]." which may not sound right. Both players must be in the same room. If no second player is given, the first player will use the item on themself. Note that you cannot solve puzzles using this command. To do that, use the puzzle command.
 
 ## whisper moderator command
 Initiates a whisper with the given players.
