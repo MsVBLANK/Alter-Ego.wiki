@@ -114,12 +114,12 @@ This is an internal attribute which contains references to each of the Status Ef
 * Spreadsheet label: **Turns Into**
 * Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.nextStageName`
 
-This is the name of the Prefab Inventory Items using this Prefab will turn into once its number of uses reaches 0. Prefabs with infinite uses will never access this attribute. When an Inventory Item turns into its next stage, all of its attributes will be replaced with that of the new Prefab. Note that if the Prefab has a limited number of uses and this is blank, Inventory Items using it will simply disappear from the Player's inventory once they run out of uses.
+This is the ID of the Prefab Inventory Items using this Prefab will turn into once its number of uses reaches 0. Prefabs with infinite uses will never access this attribute. When an Inventory Item turns into its next stage, all of its attributes will be replaced with that of the new Prefab. Note that if the Prefab has a limited number of uses and this is blank, Inventory Items using it will simply disappear from the Player's inventory once they run out of uses.
 
 ### Next Stage
 * Class attribute: [[Prefab|Data-Structure:-Prefab]] `this.nextStage`
 
-This is an internal attribute which simply contains a reference to the actual Prefab object whose name matches `this.nextStageName`. If no next stage name is given, this will be `null` instead.
+This is an internal attribute which simply contains a reference to the actual Prefab object whose ID matches `this.nextStageName`. If no next stage name is given, this will be `null` instead.
 
 ### Equippable
 * Spreadsheet label: **Equippable?**
