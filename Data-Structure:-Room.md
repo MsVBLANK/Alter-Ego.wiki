@@ -39,7 +39,7 @@ This is a list of Exits in the Room. All Rooms that can be accessed via a given 
 This is the default description of a Room. The default description will always be the description for the first Exit in the Room. When a Player enters or inspects a Room, they will receive a parsed version of this string. The Player will not be sent the Room's description by itself. Instead, they will be sent a [Discord MessageEmbed](https://discord.js.org/#/docs/main/stable/class/MessageEmbed) containing:
 * The name of the Room.
 * The Room's default description, or the description of the Exit they entered from.
-* The Room's occupants. This list will exclude the Player if they just entered, but it will include them if they inspect the Room after entering.
+* The Room's occupants, excluding the Player themself.
 * The description of the Room's [[default drop Object|Tutorial:-Settings#defaultDropObject]]. If the Room doesn't have one, "You don't see any items." will be sent instead.
 * The Room's icon URL. If the Room does not have one, then the [[default Room icon URL|Tutorial:-Settings#defaultRoomIconURL]] will be used instead. If no default Room icon URL is set, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
 
