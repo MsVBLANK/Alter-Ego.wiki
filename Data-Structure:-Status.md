@@ -29,7 +29,7 @@ This is a Duration object which determines how long after the Status Effect is i
 So, a Status Effect that should last 30 seconds should have a duration of `30s`, one that should last 15 minutes should have a duration of `15m`, one that should last 2 hours should have a duration of `2h`, one that should last 1.5 days should have a duration of `36h`, and so on. If no duration is provided, this will be `null`, and the Status Effect will not expire on its own.
 
 ### Remaining
-* Class attribute: [Duration](https://momentjs.com/docs/#/durations/)
+* Class attribute: [Duration](https://momentjs.com/docs/#/durations/) `this.remaining`
 
 This is an internal attribute which contains a Duration object indicating how much time is remaining until the Status Effect expires. This is `null` for all Status Effects loaded from the spreadsheet. This is only assigned to an instantiated Status Effect that has a duration. If the instantiated Status Effect has no duration, this is `null`. While the instantiated Status Effect is active, 1000 milliseconds are subtracted from this Duration every second until it is less than or equal to zero, at which point the Status Effect expires. However, the amount subtracted every second can vary. If at least one Player in the game has the "heated" Status Effect, the amount subtracted is multiplied by the `heatedSlowdownRate` [[setting|Tutorial:-Settings#heatedSlowdownRate]], effectively making the Status Effect take longer to expire.
 
