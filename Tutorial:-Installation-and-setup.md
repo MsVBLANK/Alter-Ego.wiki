@@ -1,5 +1,22 @@
 Installation of [[Alter Ego]] is rather complicated. In order to create an environment in which Alter Ego can facilitate a game, many steps need to be taken. This page will explain them in detail.
 
+## Step 0: System Requirements
+### Minimum
+* **Architecture**: x86 (ARM Untested)
+* **(v)CPU**: 1
+* **Memory**: 512 MB
+* **OS**: Any that supports Docker
+* **Storage**: 10 GB HDD
+
+### Recommended
+* **Architecture**: x86 (ARM Untested)
+* **(v)CPU**: 2
+* **Memory**: 2 GB
+* **OS**: Linux (e.g. Debian, Ubuntu, CentOS)
+* **Storage**: 20 GB SSD
+
+Although Alter-Ego can run on any system that can run Docker, running it on a Linux VPS is recommended, as performance on Windows and Mac are inferior and can be significantly slower. For instance, the Windows version of Docker relies on virtualization, and therefore suffers a large performance penalty. Some good VPS providers include [Hetzner](https://www.hetzner.com/cloud), [DigitalOcean](https://www.digitalocean.com/pricing), and [Linode](https://www.linode.com/pricing/).
+
 ## Step 1: Download Alter Ego
 First, you need to download Alter Ego itself. If you already have Git, you can clone the repository by entering `git clone https://github.com/MolSnoo/Alter-Ego.git` in Git. If not, you can simply download the ZIP file to your computer.
 
@@ -11,27 +28,18 @@ Downloading Alter Ego as a ZIP file is not recommended however, as that makes it
 
 If you've done it this way, then you can update Alter Ego by clicking the **Pull origin** button in the GitHub Desktop app.
 
-## Step 2: Install Node.js.
-If you already have Node.js installed, you can skip this step.
+## Step 2: Install Docker
+If you already have Docker installed, you can skip this step. Most cloud/VPS providers offer a Docker installation image that saves you time from installing docker yourself. 
 
-Node.js is the programming language that Alter Ego was coded in. Without installing it to your computer, you won't be able to run Alter Ego. You can install it using the link below. The **LTS** version should be fine.
+Docker is a container management platform that allows users to run applications on their machines regardless of operating system or dependencies. It has very low performance overhead, and provides isolation that improves security.
 
-https://nodejs.org/en/
+Although Alter-Ego can be installed bare-metal (i.e. without Docker), this is not recommended.
 
-## Step 3: Install dependencies
-Alter Ego requires a few dependencies in order to run properly. These are things like the [[Discord]] and the Google Sheets API which allow it to facilitate a game.
+To install Docker on your system, refer to the link below:
 
-First, open the Node.js command prompt. It should look like this:
+https://docs.docker.com/engine/install/
 
-![](https://i.imgur.com/hILAAyG.png)
-
-Now run the command `cd <the directory you installed Alter Ego in>`. It will take you to that directory. It should look something like this:
-
-![](https://i.imgur.com/uwT7YRM.png)
-
-Now that you're in the directory of Alter Ego, run this command: `npm install`. This will automatically install all of the required dependencies.
-
-## Step 4: Create a Discord bot
+## Step 3: Create a Discord bot
 Now that you have Alter Ego installed, you'll need to create a new Discord bot to bind its functionality to. Navigate to https://discordapp.com/developers/applications/, and once you log in to your Discord account, create a new application. You can call it whatever you like. This example will use an application called "Test Bot". Once you create the application, you'll be taken to a page that looks like this:
 
 ![](https://i.imgur.com/DRThFdI.png)
@@ -46,7 +54,7 @@ In order for Alter Ego to function properly, you _must_ check the three options 
 
 ![](https://i.imgur.com/mj2Qx5l.png)
 
-## Step 5: Create a Discord server
+## Step 4: Create a Discord server
 Before you can get Alter Ego up and running, you'll have to create a Discord server. You can call it whatever you like, but once it's made, you'll have to set a number of things up.
 
 The easiest way to create a server is using [this template](https://discord.new/bAA3RcSQPNXj). If you decide to use the template, you can skip steps 7 and 8 of this tutorial.
@@ -54,7 +62,7 @@ The easiest way to create a server is using [this template](https://discord.new/
 ### Enable Developer Mode
 You'll have to enable Developer Mode for your account for the next few steps. To do this, navigate to your User Settings in Discord. Open the **Appearance** tab and scroll to the bottom. Under **Advanced**, you'll see a switch labeled **Developer Mode**. Turn it on if it's not already.
 
-## Step 6: Invite your bot to the server
+## Step 5: Invite your bot to the server
 Back on the Discord Developer Portal, click on the **OAuth2** tab on the left-hand side. Scroll down to this section:
 
 ![](https://i.imgur.com/eG2rW4e.png)
@@ -71,8 +79,8 @@ Select the server you just made, make sure **Administrator** is checked, and cli
 
 With that, your bot will join your server! However, it doesn't do anything at the moment. You still need to do a few things.
 
-## Step 7: Create roles
-**Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5. Whether you do this step or not, however, ensure that the role that was created when you invited Alter Ego to the server (which was automatically assigned to it) is the second highest role in the list.**
+## Step 6: Create roles
+**Note: This step is optional. Only do this step if you decided not to use the server template linked in step 4. Whether you do this step or not, however, ensure that the role that was created when you invited Alter Ego to the server (which was automatically assigned to it) is the second highest role in the list.**
 
 Navigate to the Server Settings, then open the **Roles** tab. You'll need to create several roles and set their permissions.
 
@@ -172,7 +180,7 @@ A good thing to do is to organize your roles. You can give them special colors i
 
 **Ensure that the role that was created when you invited Alter Ego to the server (which was automatically assigned to it) is the second highest role in the list.** If it's not, it may have issues with permissions.
 
-## Step 8: Create categories and channels
+## Step 7: Create categories and channels
 **Note: This step is optional. Only do this step if you decided not to use the server template linked in step 5.**
 
 There are a number of channels you'll have to create before you can get Alter Ego to work. You can name them all anything you want, but the ones listed here are recommended for clarity's sake.
@@ -259,15 +267,15 @@ This category is where Alter Ego will create and post to spectate channels for e
 ### Other
 Any other categories and channels are optional. One good idea is to have a music channel and use a music bot so you can play music in a voice channel that fits the mood of whatever is happening in-game, however this is not necessary.
 
-## Step 9: Create a spreadsheet
+## Step 8: Create a spreadsheet
 Next, you will need to create a spreadsheet for Alter Ego to use. For more information, see the article on [[spreadsheets|Spreadsheet]].
 
-## Step 10: Enable the Google Sheets API
+## Step 9: Enable the Google Sheets API
 In order for Alter Ego to work properly, you will need to create a new Google APIs project. The easiest way to do that is to navigate to the [Google Workspace project creation guide](https://developers.google.com/workspace/guides/create-project) and follow the instructions. For step 5 under the **Enable a Google Workspace API** section, search for **Google Sheets API**. Assuming you've done this correctly, you should arrive at a page that looks like this:
 
 ![](https://i.imgur.com/XhRe8il.png)
 
-## Step 11: Create a service account
+## Step 10: Create a service account
 In order to allow Alter Ego to make changes to the spreadsheet, you'll need to create a service account for it to use. To do that, navigate to the **Credentials** tab on the left-hand side of the page you were just taken to. Click the **Create credentials** button and select **Service account**. You should be brought to a page like this:
 
 ![](https://i.imgur.com/xETtI3t.png)
@@ -280,12 +288,12 @@ Once your service account is made, you should see it under the **Service Account
 
 Click the **Add Key** button and select **Create new key**. Make sure the key type is JSON, then click **Create**. This will download a file to your computer. Don't touch that just yet - there's one thing to do first. Return to the **Service Accounts** page.
 
-## Step 12: Share the spreadsheet
+## Step 11: Share the spreadsheet
 On the Service Accounts page, you should now see the service account you just created. Copy its email address, then head over to the spreadsheet you made earlier.
 
 On the spreadsheet, press the **Share** button. Paste the service account's email address into the dialog box and make sure to give it permission to edit the spreadsheet. You can also do the same with any other moderators you have, if you haven't done so already. Once you've done that, you nearly have everything you need.
 
-## Step 13: Create credentials file
+## Step 12: Edit credentials file
 Open the file you downloaded after creating the service account in any text editor. The file should look something like this:
 
 ```
@@ -305,7 +313,7 @@ Open the file you downloaded after creating the service account in any text edit
 
 In case it wasn't clear, _**almost all of the data in this file is confidential. Don't share it with a single person, and make absolutely sure not to put it online somehow.**_
 
-You'll have to make a new file in the folder on your computer that contains Alter Ego. Name the file `credentials.json`. This file is where you're going to put the credentials for both the Discord bot and the service account. Copy and paste this into the file:
+Open `credentials.json` on your computer. This file is where you're going to put the credentials for both the Discord bot and the service account. Copy and paste this into the file:
 
 ```
 {
@@ -342,12 +350,77 @@ The next thing to do with your credentials file is add the Google service accoun
 }
 ```
 
-## Step 14: Fill out settings
-The last thing you must do before you can run Alter Ego is configure the settings file. For more information, see the article on [[settings|Tutorial:-Settings]].
+## Step 13: Fill out settings
+One thing you must do before you can run Alter Ego is configure the settings file. For more information, see the article on [[settings|Tutorial:-Settings]].
 
-## Step 15: Run Alter Ego
-Finally, you can run Alter Ego. In the Node.js terminal, run `node bot.js`. If you did everything right, this is what you'll see:
+## Step 14: Edit docker-compose.yml
+### Changing time zone
+Before running Alter-Ego, you should set the time zone for your container, so that events in the game sync up to your location. In the Alter-Ego directory that you downloaded in step 1, open `docker-compose.yml` in a text editor and you should see something like this:
 
-![](https://i.imgur.com/KoETySR.png)
+![](https://i.imgur.com/Ks63l3k.png)
 
-You can now use Alter Ego to run a game of the Neo World Program. Good luck!
+Edit the `TZ` line so that it matches the time zone where the game occurs in. For instance, if you want to set the timezone to London, you would change the line to `TZ=Europe/London`. For a complete list of timezones, refer to this [Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+
+### Pinning version
+If you want to pin Alter-Ego to a specific version (so that things don't break when it is updated), it is very simple. In the same file, refer to the line `image: ghcr.io/molsnoo/alter-ego:latest`. By simply changing the tag (e.g. `latest`), you can select a specific version of Alter-Ego that you want to use. 
+
+Head to [this link](https://github.com/MolSnoo/Alter-Ego/pkgs/container/alter-ego) and you will see this page:
+
+![](https://i.imgur.com/d0kFqot.png)
+
+In the `Recent tagged image versions` section, you will see a list of versions (or tags) of Alter-Ego. In most cases, using the newest one is advisable. Pick the version that you want to use, and copy its tag:
+
+![](https://i.imgur.com/JufWFzY.png)
+
+Replace the `latest` tag in the images section of the file with the tag of the version and you will have sucessfully pinned your version of Alter-Ego. For instance, if we use the tag shown above, the image line will read `image: ghcr.io/molsnoo/alter-ego:71cd4a2`.
+
+Save the file and exit.
+
+## Step 14: Run Alter Ego
+Finally, you can run Alter Ego. First, make sure that you are in the directory where Alter-Ego is installed. 
+
+In a terminal, run:
+```
+docker compose up --detach
+```
+
+If you did everything right, this is what you'll see:
+
+![](https://i.imgur.com/C6vDdq3.png)
+
+If you run the command `docker logs alterego`, you should see this:
+```
+(Bot Name) is online on 1 server.
+Loaded all commands.
+```
+
+Congratulations! You can now use Alter Ego to run a game of the Neo World Program. Good luck!
+
+### Updating Alter Ego
+To update the container, simply recreate the container by removing it and re-creating it. If you pinned a version in step 13, you must edit `docker compose.yml` and change the image tag to the [latest version on GitHub](https://github.com/MolSnoo/Alter-Ego/pkgs/container/alter-ego). You can then run the following commands:
+```
+docker compose down
+docker compose up --detach
+```
+
+### Docker Commands
+
+To view the status of your container run:
+```
+docker ps
+```
+To view the logs of Alter-Ego, run:
+```
+docker logs alterego
+```
+To stop the container, run:
+```
+docker compose stop
+```
+
+To restart the container, run:
+```
+docker compose start
+```
+
+For a full reference to Docker Compose, refer to the [official documentation](https://docs.docker.com/compose/).
