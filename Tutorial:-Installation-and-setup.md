@@ -357,7 +357,7 @@ One thing you must do before you can run Alter Ego is configure the settings fil
 ### Changing time zone
 Before running Alter-Ego, you should set the time zone for your container, so that events in the game sync up to your location. In the Alter-Ego directory that you downloaded in step 1, open `docker-compose.yml` in a text editor and you should see something like this:
 
-![](https://i.imgur.com/Ks63l3k.png)
+![](https://i.imgur.com/EGpHK8i.png)
 
 Edit the `TZ` line so that it matches the time zone where the game occurs in. For instance, if you want to set the timezone to London, you would change the line to `TZ=Europe/London`. For a complete list of timezones, refer to this [Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 
