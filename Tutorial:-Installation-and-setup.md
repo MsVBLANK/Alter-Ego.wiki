@@ -2,14 +2,14 @@ Installation of [[Alter Ego]] is rather complicated. In order to create an envir
 
 ## Step 0: System Requirements
 ### Minimum
-* **Architecture**: x86 (ARM Untested)
+* **Architecture**: x86_64 (arm64 Untested)
 * **(v)CPU**: 1
 * **Memory**: 512 MB
 * **OS**: Any that supports Docker
 * **Storage**: 10 GB HDD
 
 ### Recommended
-* **Architecture**: x86 (ARM Untested)
+* **Architecture**: x86_64 (arm64 Untested)
 * **(v)CPU**: 2
 * **Memory**: 2 GB
 * **OS**: Linux (e.g. Debian, Ubuntu, CentOS)
@@ -418,9 +418,14 @@ To stop the container, run:
 docker compose stop
 ```
 
-To restart the container, run:
+To start the container after stopping it, run:
 ```
 docker compose start
+```
+
+To restart the container, run:
+```
+docker compose restart
 ```
 
 For a full reference to Docker Compose, refer to the [official documentation](https://docs.docker.com/compose/).
