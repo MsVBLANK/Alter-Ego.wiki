@@ -1,3 +1,5 @@
+> **NOTE:** These instructions are for installing Alter Ego using Docker. If you wish not use Docker, please refer to [[Tutorial:-Node-installation]]. These instructions may be outdated.
+
 Installation of [[Alter Ego]] is rather complicated. In order to create an environment in which Alter Ego can facilitate a game, many steps need to be taken. This page will explain them in detail.
 
 ## Step 0: System Requirements
