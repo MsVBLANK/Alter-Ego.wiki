@@ -12,7 +12,7 @@ This is the name of the Room. Unlike the name attribute in most other data struc
 ### Channel
 * Class attribute: [TextChannel](https://discord.js.org/#/docs/main/stable/class/TextChannel) `this.channel`
 
-This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will attempt to find the channel whose name matches the name of the Room. By making the channel a persistent internal attribute, Alter Ego can perform many operations more easily, such as adding a Player to the Room's channel. It should be noted that even if a Room's channel is not part of a [[room category|Tutorial:-Settings#roomcategories]], Players will still be added to the channel when moving to its associated Room and  [[Narrations|Data-Structure:-Narration]] will still be sent to the channel, but [[commands]] and [[dialog]] sent to that channel will not be passed through the [commandHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) and [dialogHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/dialogHandler.js) modules, respectively.
+This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will attempt to find the channel whose name matches the name of the Room. By making the channel a persistent internal attribute, Alter Ego can perform many operations more easily, such as adding a Player to the Room's channel. It should be noted that even if a Room's channel is not part of a [[room category|Tutorial:-Settings-(Node)#roomcategories]], Players will still be added to the channel when moving to its associated Room and  [[Narrations|Data-Structure:-Narration]] will still be sent to the channel, but [[commands]] and [[dialog]] sent to that channel will not be passed through the [commandHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) and [dialogHandler](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/dialogHandler.js) modules, respectively.
 
 ### Tags
 * Spreadsheet label: **Tags**
@@ -40,8 +40,8 @@ This is the default description of a Room. The default description will always b
 * The name of the Room.
 * The Room's default description, or the description of the Exit they entered from.
 * The Room's occupants, excluding the Player themself.
-* The description of the Room's [[default drop Object|Tutorial:-Settings#defaultDropObject]]. If the Room doesn't have one, "You don't see any items." will be sent instead.
-* The Room's icon URL. If the Room does not have one, then the [[default Room icon URL|Tutorial:-Settings#defaultRoomIconURL]] will be used instead. If no default Room icon URL is set, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
+* The description of the Room's [[default drop Object|Tutorial:-Settings-(Node)#defaultDropObject]]. If the Room doesn't have one, "You don't see any items." will be sent instead.
+* The Room's icon URL. If the Room does not have one, then the [[default Room icon URL|Tutorial:-Settings-(Node)#defaultRoomIconURL]] will be used instead. If no default Room icon URL is set, then Alter Ego will use the server icon instead. If the server icon is not set, then no image will be sent in the MessageEmbed.
 
 ![An example of a Room description MessageEmbed.](https://i.imgur.com/6fY2HKd.png)
 
