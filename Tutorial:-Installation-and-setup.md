@@ -62,10 +62,14 @@ To install Docker on your Windows system, refer to the link below:
 
 https://docs.docker.com/desktop/install/windows-install/
 
+You can also consult this [YouTube tutorial](https://www.youtube.com/watch?v=aCRMnDLnWmU) for a step-by-step guide.
+
 ### Mac
 To install Docker on your Mac system, refer to the link below:
 
 https://docs.docker.com/desktop/install/mac-install/
+
+You can also consult this [YouTube tutorial](https://www.youtube.com/watch?v=SGmFGYCuJK4) for a step-by-step guide.
 
 ## Step 3: Create a Discord bot
 Now that you have Alter Ego installed, you'll need to create a new Discord bot to bind its functionality to. Navigate to https://discordapp.com/developers/applications/, and once you log in to your Discord account, create a new application. You can call it whatever you like. This example will use an application called "Test Bot". Once you create the application, you'll be taken to a page that looks like this:
