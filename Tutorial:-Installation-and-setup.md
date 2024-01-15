@@ -28,7 +28,9 @@ There, you will see something like this.
 
 ![](https://i.imgur.com/vZOZdkb.jpg)
 
-Download the archive (Alter-Ego-Version.tar.gz). On Linux you can use `wget` to download the archive straight from the terminal. The following is an example (replace VERSION with the version you want to download).
+### Linux Terminal
+
+Use `wget` to download the archive straight from the terminal. The following is an example (replace VERSION with the version you want to download).
 ```
 wget https://github.com/molsnoo/Alter-Ego/releases/download/[VERSION]/Alter-Ego-[VERSION].tar.gz
 ```
@@ -37,6 +39,9 @@ Unarchive the Alter-Ego folder and place it in a directory of your choice. In th
 ```
 tar -xzvf Alter-Ego-[VERSION].tar.gz
 ```
+
+### Windows, Linux, Mac Desktop
+Download the archive (Alter-Ego-Version.tar.gz). Use your favorite archive utility to open the archive (e.g. 7zip, GNOME Archive Manager, Keka), and extract the contents into your folder of choice.
 
 ## Step 2: Install Docker
 If you already have Docker installed, you can skip this step. Most cloud/VPS providers offer a Docker installation image that saves you time from installing docker yourself. 
