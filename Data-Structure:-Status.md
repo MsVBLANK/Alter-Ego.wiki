@@ -31,7 +31,7 @@ So, a Status Effect that should last 30 seconds should have a duration of `30s`,
 ### Remaining
 * Class attribute: [Duration](https://momentjs.com/docs/#/durations/) `this.remaining`
 
-This is an internal attribute which contains a Duration object indicating how much time is remaining until the Status Effect expires. This is `null` for all Status Effects loaded from the spreadsheet. This is only assigned to an instantiated Status Effect that has a duration. If the instantiated Status Effect has no duration, this is `null`. While the instantiated Status Effect is active, 1000 milliseconds are subtracted from this Duration every second until it is less than or equal to zero, at which point the Status Effect expires. However, the amount subtracted every second can vary. If at least one Player in the game has the "heated" Status Effect, the amount subtracted is multiplied by the `heatedSlowdownRate` [[setting|Tutorial:-Settings#heatedSlowdownRate]], effectively making the Status Effect take longer to expire.
+This is an internal attribute which contains a Duration object indicating how much time is remaining until the Status Effect expires. This is `null` for all Status Effects loaded from the spreadsheet. This is only assigned to an instantiated Status Effect that has a duration. If the instantiated Status Effect has no duration, this is `null`. While the instantiated Status Effect is active, 1000 milliseconds are subtracted from this Duration every second until it is less than or equal to zero, at which point the Status Effect expires. However, the amount subtracted every second can vary. If at least one Player in the game has the "heated" Status Effect, the amount subtracted is multiplied by the `heatedSlowdownRate` [[setting|Tutorial:-Settings-(Node)#heatedSlowdownRate]], effectively making the Status Effect take longer to expire.
 
 ### Fatal
 * Spreadsheet label: **Fatal?**
@@ -204,7 +204,7 @@ This is a comma-separated list of keywords that give the Status Effect predefine
       * Alter Ego will narrate `The [Inventory Item name] comes off, revealing the figure to be [Player name].` in the Room the Player is in, if an unequipped Inventory Item cured this behavior attribute. If the behavior attribute was cured some other way, "MASK" will be used in place of `[Inventory Item name]`.
    * The Player cannot be Whispered to. They will be removed from any Whispers that they are a part of.
 * `all or nothing`
-   * All Die rolls when the Player is the attacker will be the [[minimum|Tutorial:-Settings#dicemin]] or [[maximum|Tutorial:-Settings#dicemax]] possible for the Die before modifiers are applied. For example, if the minimum is 1 and the maximum is 20, all of the Player's rolls will be 1 or 20 before modifiers.
+   * All Die rolls when the Player is the attacker will be the [[minimum|Tutorial:-Settings-(Node)#dicemin]] or [[maximum|Tutorial:-Settings-(Node)#dicemax]] possible for the Die before modifiers are applied. For example, if the minimum is 1 and the maximum is 20, all of the Player's rolls will be 1 or 20 before modifiers.
 * `coin flipper`
    * All Die rolls when the Player is the attacker will have a 50% chance of having a modifier of +1 applied if the Player has an Inventory Item with "COIN" in its [[name|Data-Structure:-Prefab#single-name]].
 * `no stamina decrease`
