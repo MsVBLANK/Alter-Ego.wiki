@@ -25,8 +25,8 @@ This is not a parameter, but a value derived from the attacker's specified stat.
 In this formula are several variables:
 
 * `s` is the attacker's specified stat.
-* `a` is the [[diceMax setting|Tutorial:-Settings#dicemax]].
-* `i` is the [[diceMin setting|Tutorial:-Settings#dicemin]].
+* `a` is the [[diceMax setting|Tutorial:-Settings-(Node)#dicemax]].
+* `i` is the [[diceMin setting|Tutorial:-Settings-(Node)#dicemin]].
 
 ## Attributes
 Dice have few attributes.
