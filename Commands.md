@@ -1,6 +1,6 @@
 **Commands** are messages sent to [[Alter Ego]] in order to interface with the [[Neo World Program]]. In general, they allow a [[Discord]] user to influence the game world in some way.
 
-Commands are loaded from the [[commands directory|Tutorial:-Settings#commandsdir]] when Alter Ego is booted up. Each command is a JavaScript file with a `.js` extension. This file contains all of the command's logic which Alter Ego uses to interpret the content of the message which sent the command and carry out the desired behavior.
+Commands are loaded from the [[commands directory|Tutorial:-Settings-(Node)#commandsdir]] when Alter Ego is booted up. Each command is a JavaScript file with a `.js` extension. This file contains all of the command's logic which Alter Ego uses to interpret the content of the message which sent the command and carry out the desired behavior.
 
 All commands are passed through the [commandHandler module](https://github.com/MolSnoo/Alter-Ego/blob/master/Modules/commandHandler.js) before being executed. The purpose ouf this module is to determine who is sending the command, and if they have permission to do so. All commands are restricted to a single permission level based on the sender's Discord roles in the game server.
 
@@ -559,6 +559,22 @@ Crafts two items in a player's inventory together.
 **Description**
 
 Creates a new item using the two items in the given player's hand. The names of the items must be separated by "with" or "and". If no recipe for those two items exists, the items cannot be crafted together. Note that this command can also be used to use one item on another item, which may produce something new.
+
+## createroomcategory moderator command
+Creates a room category.
+
+**Aliases**
+
+`.createroomcategory` `.register`
+
+**Examples**
+
+    .createroomcategory Floor 1
+    .register Floor 2
+
+**Description**
+
+Creates a room category channel with the given name. The ID of the new category channel will automatically be added to the roomCategories setting in the serverconfig file. If a room category with the given name already exists, but its ID hasn't been registered in the roomCategories setting, it will automatically be added. Note that if you create a room category in Discord without using this command, you will have to add its ID to the roomCategories setting manually.
 
 ## dead moderator command
 Lists all dead players.
@@ -1273,6 +1289,21 @@ Sets a player's pronouns.
 
 Sets the pronouns that will be used in the given player's description and other places where pronouns are used. This will not change their pronouns on the spreadsheet, and when player data is reloaded, their pronouns will be reverted to their original pronouns. Note that if the player is inflicted with or cured of a status effect with the concealed attribute, their pronouns will be updated, thus overwriting the ones that were set manually. However, this command can be used to overwrite their new pronouns afterwards as well. Temporary custom pronoun sets can be applied with this method. They must adhere to the following format: `subjective/objective/dependent possessive/independent possessive/reflexive/plural`.
 
+## setupdemo moderator command
+Sets up a demo game.
+
+**Aliases**
+
+`.setupdemo`
+
+**Examples**
+
+    .setupdemo
+
+**Description**
+
+Populates an empty spreadsheet with default game data as defined in the demodata config file. This will create a game environment to demonstrate most of the basics of Neo World Program gameplay. By default, it will generate 2 rooms, 8 objects, 11 prefabs, 2 recipes, 2 items, 1 puzzle, 1 event, 13 status effects, and 6 gestures. If the channels for the demo game's rooms don't exist, they will be created automatically. It will not create any players for you. Once this command is used you can use the .startgame command to add players, or manually add them on the spreadsheet. It is recommended that you have at least one other Discord account to use as a player. Once the spreadsheet has been fully populated, you can use .load all start to begin the demo. **If there is already data on the spreadsheet, it will be overwritten. Only use this command if the spreadsheet is currently blank.**
+
 ## startgame moderator command
 Starts a game.
 
@@ -1584,7 +1615,7 @@ Adds you to the list of players for the current game.
 # Bot commands
 Bot commands are not usable by any Discord user. These commands are passed into the commandHandler module directly by Alter Ego. Their purpose is to allow greater flexibility in behavior for [[Prefabs|Data-Structure:-Prefab#equipped-commands]], [[Events|Data-Structure:-Event#commands-string]], and [[Puzzles|Data-Structure:-Puzzle#command-sets-string]]. They allow many built-in restrictions placed on Players' actions to be bypassed.
 
-Bot commands can only be used when a game is in progress. They can only be entered on the [[spreadsheet]]. Unlike other commands, bot commands must not start with the [[commandPrefix|Tutorial:-Settings#commandprefix]]. Bot commands which act upon Players generally have three different arguments that can be used in place of a Player's name, but this isn't always the case. These arguments are:
+Bot commands can only be used when a game is in progress. They can only be entered on the [[spreadsheet]]. Unlike other commands, bot commands must not start with the [[commandPrefix|Tutorial:-Settings-(Node)#commandprefix]]. Bot commands which act upon Players generally have three different arguments that can be used in place of a Player's name, but this isn't always the case. These arguments are:
 * `player`
    * The command will act on the Player who caused the command to be executed. For Prefabs, this is the Player who equipped/unequipped the Inventory Item. For Puzzles, this is the Player who solved/unsolved the Puzzle.
 * `room`
