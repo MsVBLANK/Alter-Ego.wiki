@@ -19,7 +19,7 @@ Installation of [[Alter Ego]] is rather complicated, but is made significantly e
 * **OS**: Linux (e.g. Debian, Ubuntu, CentOS)
 * **Storage**: 20 GB SSD
 
-Although Alter-Ego can run on any system that can run Docker, running it on a Linux VPS is recommended, as performance on Windows and Mac are inferior and can be significantly slower. For instance, the Windows version of Docker relies on virtualization, and therefore suffers a large performance penalty. Some good VPS providers include [Hetzner](https://www.hetzner.com/cloud), [DigitalOcean](https://www.digitalocean.com/pricing), and [Linode](https://www.linode.com/pricing/).
+Although Alter Ego can run on any system that can run Docker, running it on a Linux VPS is recommended, as performance on Windows and Mac are inferior and can be significantly slower. For instance, the Windows version of Docker relies on virtualization, and therefore suffers a large performance penalty. Some good VPS providers include [Hetzner](https://www.hetzner.com/cloud), [DigitalOcean](https://www.digitalocean.com/pricing), and [Linode](https://www.linode.com/pricing/).
 
 ## Step 1: Download Alter Ego
 First, you need to download Alter Ego itself. Go to the Alter Ego GitHub page and download the latest release. Click the releases box and select the newest one (or whichever version you choose).
@@ -50,7 +50,7 @@ If you already have Docker installed, you can skip this step. Most cloud/VPS pro
 
 Docker is a container management platform that allows users to run applications on their machines regardless of operating system or dependencies. It has very low performance overhead, and provides isolation that improves security.
 
-Although Alter-Ego can be installed bare-metal (i.e. without Docker), this is not recommended.
+Although Alter Ego can be installed bare-metal (i.e. without Docker), this is not recommended.
 
 ### Linux
 To install Docker on your Linux system, refer to the link below:
@@ -180,7 +180,7 @@ SPREADSHEET_ID=                     # String. ID of spreadsheet
 ```
 
 ### Setting Time Zone
-Before running Alter-Ego, you should set the time zone for your container, so that events in the game sync up to your location. 
+Before running Alter Ego, you should set the time zone for your container, so that events in the game sync up to your location. 
 
 Edit the `TZ` line so that it matches the time zone where the game occurs in. For instance, if you want to set the timezone to London, you would change the line to `TZ='Europe/London'`. For a complete list of timezones, refer to this [Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 
@@ -239,7 +239,7 @@ SPREADSHEET_ID='1234567890'
 If you wish to change other settings other than the ones outlined above, you can edit their entries in the `.env` file. Remember to uncomment (i.e. remove the `#` before the line) for them to go into effect. For more information, see the article on [[settings|Tutorial:-Settings-(Docker)]].
 
 ## Step 11: Run Alter Ego
-Finally, you can run Alter Ego. First, make sure that you are in the directory where Alter-Ego is installed. 
+Finally, you can run Alter Ego. First, make sure that you are in the directory where Alter Ego is installed. 
 
 In a terminal, run:
 ```
@@ -307,7 +307,7 @@ To view the status of your container run:
 ```
 docker ps
 ```
-To view the logs of Alter-Ego, run while in the same directory as Alter Ego:
+To view the logs of Alter Ego, run while in the same directory as Alter Ego:
 ```
 docker compose logs
 ```
