@@ -11,7 +11,7 @@ Before you can become a moderator, you should think about whether it's right for
 # First steps
 Once you've decided that you want to be a Neo World Program moderator, your first step should be to install and set up Alter Ego. To do that, see the following articles:
 * [[Tutorial:-Installation-and-setup]]
-* [[Tutorial:-Settings]]
+* [[Tutorial:-Settings-(Docker)]]
 
 Once you're able to use Alter Ego, you must learn how it works. Alter Ego is a complex tool with many intricate behaviors that you need to familiarize yourself with. The best way to get started is to read all of the articles on this wiki - most importantly, the Data Structure entries and the [[writing descriptions tutorial|Tutorial:-Writing-descriptions]]. After that, you can begin putting your knowledge into practice.
 
