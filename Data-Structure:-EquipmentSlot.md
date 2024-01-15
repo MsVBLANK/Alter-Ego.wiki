@@ -2,7 +2,7 @@ An **Equipment Slot** is a data structure in the [[Neo World Program]]. It repre
 
 Equipment Slots do not have a dedicated sheet on the [[spreadsheet]]. Rather, they are derived from data on the Inventory Items sheet. If an Inventory Item has no [[container name|Data-Structure:-InventoryItem#container-name]], then an Equipment Slot will be created for it to be equipped to.
 
-Equipment Slots are almost fully customizable. A single Player can have as many or as few Equipment Slots as desired, and each Player can have a unique set of Equipment Slots. If the [[startgame command|Commands#startgame-moderator-command]] is used, then all Players will have the [[default inventory|Tutorial:-Settings#defaultInventory]], but this can be edited after the data is saved to the spreadsheet.
+Equipment Slots are almost fully customizable. A single Player can have as many or as few Equipment Slots as desired, and each Player can have a unique set of Equipment Slots. If the [[startgame command|Commands#startgame-moderator-command]] is used, then all Players will have the [[default inventory|Tutorial:-Settings-(Node)#defaultInventory]], but this can be edited after the data is saved to the spreadsheet.
 
 An Equipment Slot cannot exist without an Inventory Item equipped to it. Even in cases where [[Alter Ego]] asserts that nothing is equipped, something is: a dummy Inventory Item with a `null` [[Prefab|Data-Structure:-Prefab]] and no data except for the name of the Equipment Slot it's equipped to. This behavior is to allow Equipment Slots to persist in a Player's inventory without causing errors. In order to define one of these dummy Inventory Items, its Prefab on the sheet should be listed as `NULL`.
 
