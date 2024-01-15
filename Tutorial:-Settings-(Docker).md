@@ -97,25 +97,25 @@ In general, these should not need be changed, as they are now autopopulated by A
 In order to copy a role ID, make sure your Discord account has [[Developer Mode|Tutorial:-Installation-and-setup#enable-developer-mode]] enabled. Mention a role by typing `@(Role name)` on Discord, but place a `\` before the `@` symbol. When you send the message, the role will display its ID, which is a string of numbers.
 
 ### TESTER_ROLE
-This should be the ID of the [[Tester role|Tutorial:-Installation-and-setup#tester]] in quotes.
+This should be the ID of the [[Tester role|Tutorial:-Installation-and-setup#tester]] in single quotes.
 
 ### ELIGIBLE_ROLE
-This should be the ID of the [[Eligible role|Tutorial:-Installation-and-setup#eligible]] in quotes.
+This should be the ID of the [[Eligible role|Tutorial:-Installation-and-setup#eligible]] in single quotes.
 
 ### PLAYER_ROLE
-This should be the ID of the [[Player role|Tutorial:-Installation-and-setup#player]] in quotes.
+This should be the ID of the [[Player role|Tutorial:-Installation-and-setup#player]] in single quotes.
 
 ### HEADMASTER_ROLE
-This should be the ID of the [[Headmaster role|Tutorial:-Installation-and-setup#headmaster]] in quotes.
+This should be the ID of the [[Headmaster role|Tutorial:-Installation-and-setup#headmaster]] in single quotes.
 
 ### MODERATOR_ROLE
-This should be the ID of the [[Moderator role|Tutorial:-Installation-and-setup#moderator]] in quotes.
+This should be the ID of the [[Moderator role|Tutorial:-Installation-and-setup#moderator]] in single quotes.
 
 ### DEAD_ROLE
-This should be the ID of the [[Dead role|Tutorial:-Installation-and-setup#dead]] in quotes.
+This should be the ID of the [[Dead role|Tutorial:-Installation-and-setup#dead]] in single quotes.
 
 ### SPECTATOR_ROLE
-This should be the ID of the [[Spectator role|Tutorial:-Installation-and-setup#spectator]] in quotes.
+This should be the ID of the [[Spectator role|Tutorial:-Installation-and-setup#spectator]] in single quotes.
 
 ## Category and channel IDs
 In general, these should not need be changed, as they are now autopopulated by Alter Ego. However, if you created your own channels instead of using a template, or if Alter Ego cannot find the correct room names, you can manually change the IDs here.
@@ -128,22 +128,22 @@ In order to copy a category or channel ID, right click on it in the channel list
 This is a list of all [[room category IDs|Tutorial:-Installation-and-setup#category-rooms]]. They can be separated by commas, spaces, or anything else, but it should all be a single string.
 
 ### WHISPER_CATEGORY
-This should be the ID of the [[Whisper category|Tutorial:-Installation-and-setup#category-whispers]] in quotes.
+This should be the ID of the [[Whisper category|Tutorial:-Installation-and-setup#category-whispers]] in single quotes.
 
 ### SPECTATE_CATEGORY
-This should be the ID of the [[Spectator category|Tutorial:-Installation-and-setup#category-spectators]] in quotes.
+This should be the ID of the [[Spectator category|Tutorial:-Installation-and-setup#category-spectators]] in single quotes.
 
 ### TESTING_CHANNEL
-This should be the ID of the [[testing channel|Tutorial:-Installation-and-setup#channel-testing]] in quotes.
+This should be the ID of the [[testing channel|Tutorial:-Installation-and-setup#channel-testing]] in single quotes.
 
 ### GENERAL_CHANNEL
-This should be the ID of the [[general channel|Tutorial:-Installation-and-setup#channel-general]] in quotes.
+This should be the ID of the [[general channel|Tutorial:-Installation-and-setup#channel-general]] in single quotes.
 
 ### ANNOUNCEMENT_CHANNEL
-This should be the ID of the [[announcements channel|Tutorial:-Installation-and-setup#channel-announcements]] in quotes.
+This should be the ID of the [[announcements channel|Tutorial:-Installation-and-setup#channel-announcements]] in single quotes.
 
 ### COMMAND_CHANNEL
-This should be the ID of the [[bot-commands channel|Tutorial:-Installation-and-setup#channel-bot-commands]] in quotes.
+This should be the ID of the [[bot-commands channel|Tutorial:-Installation-and-setup#channel-bot-commands]] in single quotes.
 
 ### LOG_CHANNEL
-This should be the ID of the [[bot-log channel|Tutorial:-Installation-and-setup#channel-bot-log]] in quotes.
+This should be the ID of the [[bot-log channel|Tutorial:-Installation-and-setup#channel-bot-log]] in single quotes.
