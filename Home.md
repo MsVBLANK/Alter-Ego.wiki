@@ -3,9 +3,9 @@ Welcome to the Alter Ego Wiki! This Wiki serves as a knowledge hub for [[Alter E
 Alter Ego is an open-source project that anyone can fork and modify to suit their own purposes. This Wiki aims to provide accurate, useful documentation and explanations for both casual users and developers.
 
 Currently, Alter Ego is strictly a self-hosted bot. If you're interested in using it, here are a few articles to get started:
-* [[Tutorial:-Moderating]]
 * [[Tutorial:-Installation-and-setup]]
-* [[Tutorial:-Settings]]
+* [[Tutorial:-Settings-(Docker)]]
+* [[Tutorial:-Moderating]]
 * [[Spreadsheet]]
 
 For additional help, join the [official Alter Ego Help server on Discord](https://discord.gg/VQ3HjUX).
