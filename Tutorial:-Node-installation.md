@@ -160,7 +160,7 @@ Alter-Ego
 │...
 ```
 
-## Step 11: Edit credentials file
+## Step 12: Edit credentials file
 Open the file you downloaded after creating the service account in any text editor. The file should look something like this:
 
 ```
@@ -217,10 +217,10 @@ The next thing to do with your credentials file is add the Google service accoun
 }
 ```
 
-## Step 14: Fill out settings
+## Step 13: Fill out settings
 The last thing you must do before you can run Alter Ego is configure the settings file. For more information, see the article on [[settings|Tutorial:-Settings-(Node)]].
 
-## Step 15: Run Alter Ego
+## Step 14: Run Alter Ego
 Finally, you can run Alter Ego. In the Node.js terminal, run `node bot.js`. If you did everything right, this is what you'll see:
 
 ![](https://i.imgur.com/KoETySR.png)
