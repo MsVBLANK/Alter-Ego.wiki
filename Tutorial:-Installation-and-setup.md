@@ -46,7 +46,7 @@ tar -xzvf Alter-Ego-[VERSION].tar.gz
 ```
 
 ## Step 2: Install Docker
-If you already have Docker installed, you can skip this step. Most cloud/VPS providers offer a Docker installation image that saves you time from installing docker yourself. 
+If you already have Docker installed, you can skip this step.
 
 Docker is a container management platform that allows users to run applications on their machines regardless of operating system or dependencies. It has very low performance overhead, and provides isolation that improves security.
 
@@ -56,6 +56,12 @@ Although Alter Ego can be installed bare-metal (i.e. without Docker), this is no
 To install Docker on your Linux system, refer to the link below:
 
 https://docs.docker.com/engine/install/
+
+ Most cloud/VPS providers offer a Docker installation image when you create your VM (e.g. Hetzner).
+
+![](https://i.imgur.com/mUTb1hm.png)
+ 
+ This saves you time and effort from installing docker yourself, and is highly recommended for new users. 
 
 ### Windows
 To install Docker on your Windows system, refer to the link below:
