@@ -3,7 +3,7 @@
 Installation of [[Alter Ego]] is rather complicated, but is made significantly easier with Docker. This page will explain the process in detail.
 
 ## Step 0: System Requirements 
-> **NOTE:** The requirements below are for Linux servers. For system reqeuirements for Windows and Mac, refer to their respective Docker Desktop [documentation](https://docs.docker.com/desktop/).
+> **NOTE:** The requirements below are for Linux servers. For system requirements for Windows and Mac, refer to their respective Docker Desktop [documentation](https://docs.docker.com/desktop/).
 
 ### Minimum
 * **Architecture**: x86_64
