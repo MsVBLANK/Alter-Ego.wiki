@@ -16,6 +16,8 @@ If you've done it this way, then you can update Alter Ego by clicking the **Pull
 ### Switch to a numbered version
 If you do not wish to use the latest changes on on the `master` branch (it is considered to be a Development version now), you have to run additional commands to sync to a numbered version.
 
+#### With Git
+
 Alter Ego versions are organized in "tags", therefore you must switch to a tag in git to stay on a numbered version. In a terminal, run.
 ```
 git fetch --all --tags
@@ -23,6 +25,17 @@ git checkout tags/[VERSION] -b [BRANCH NAME]
 ```
 
 Where `VERSION` is the version of Alter Ego you wish to use (e.g. `1.8.0`) and `BRANCH_NAME` is a name of your choice (e.g. `1.8.0`)
+
+#### Without Git
+Go to the Alter Ego GitHub page and download the latest release. Click the releases box and select the newest one (or whichever version you choose).
+
+![](https://i.imgur.com/WxTbH1P.png)
+
+There, you will see something like this.
+
+![](https://i.imgur.com/vZOZdkb.jpg)
+
+Download the source code archive `Source code (zip)`. Use your favorite archive utility to open the archive (e.g. 7zip, GNOME Archive Manager, Keka), and extract the contents into your folder of choice.
 
 ## Step 2: Install Node.js.
 If you already have Node.js installed, you can skip this step.
