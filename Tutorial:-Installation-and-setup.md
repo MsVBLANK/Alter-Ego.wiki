@@ -302,6 +302,11 @@ image: ghcr.io/molsnoo/alter-ego:1.9.0
 
 Save the file and quit your text editor.
 
+Next, pull the new update using the following command:
+```
+docker compose pull
+```
+
 Finally, simply start the container again and Docker will automatically update Alter Ego for you.
 ```
 docker compose up -d
