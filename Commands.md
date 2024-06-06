@@ -1304,6 +1304,27 @@ Sets up a demo game.
 
 Populates an empty spreadsheet with default game data as defined in the demodata config file. This will create a game environment to demonstrate most of the basics of Neo World Program gameplay. By default, it will generate 2 rooms, 8 objects, 11 prefabs, 2 recipes, 2 items, 1 puzzle, 1 event, 13 status effects, and 6 gestures. If the channels for the demo game's rooms don't exist, they will be created automatically. It will not create any players for you. Once this command is used you can use the .startgame command to add players, or manually add them on the spreadsheet. It is recommended that you have at least one other Discord account to use as a player. Once the spreadsheet has been fully populated, you can use .load all start to begin the demo. **If there is already data on the spreadsheet, it will be overwritten. Only use this command if the spreadsheet is currently blank.**
 
+## setvoice moderator command
+Sets a player's voice.
+
+**Aliases**
+
+`.setvoice` 
+
+**Examples**
+
+    .setvoice kyra a deep modulated voice
+    .setvoice spektrum a high digitized voice
+    .setvoice persephone multiple overlapping voices
+    .setvoice ghost a disembodied voice
+    .setvoice typhos pollux
+    .setvoice nero haru
+    .setvoice kyra
+
+**Description**
+
+Sets a player's voice descriptor that will be used when the player uses the .say command or speaks in a room with a player who can't view the room channel. This will not change their voice descriptor on the spreadsheet, and when player data is reloaded, their voice descriptor will be reverted to what appears on the spreadsheet. You can also supply another player's name instead of a voice descriptor. In this case, the first player's voice will sound exactly like the second player's, which they can use to deceive other players. Note that unlike other commands which change a player's characteristics, the player's voice will **not** be changed by being inflicted or cured of a status effect with the concealed attribute. If this command is used to change a character's voice, it must be used again to change it back to normal. It can be reset to their original voice descriptor by omitting a voice descriptor in the commands.
+
 ## startgame moderator command
 Starts a game.
 
@@ -1385,6 +1406,32 @@ Deals with status effects on players.
 
 
 -**view**: Views all of the status effects that a player is currently afflicted with, along with the time remaining on each one, if applicable.
+
+## tag moderator command
+Adds, removes, or lists a room's tags.
+
+**Aliases**
+
+`tag` `addtag` `removetag` `tags`
+
+**Examples**
+
+    tag add kitchen video surveilled
+    tag remove kitchen audio surveilled
+    addtag vault soundproof
+    removetag freezer cold
+    addtag command-center video monitoring, audio monitoring
+    removetag command-center video monitoring, audio monitoring
+    tag list kitchen
+    tags kitchen
+
+**Description**
+
+-**add**/**addtag**: Adds a comma-separated list of tags to the given room. Events that affect rooms with that tag will immediately apply to the given room, and any tags that give a room special behavior will immediately activate those functions.
+
+-**remove**/**removetag**: Removes a comma-separated list of tags from the given room. Events that affect rooms with that tag will immediately stop applying to the given room, and any tags that give a room special behavior will immediately stop functioning.
+
+-**list**/**tags**: Displays the list of tags currently applied to the given room.
 
 ## take moderator command
 Takes the given item for a player.
@@ -1934,6 +1981,27 @@ Sets a player's pronouns.
 
 Sets the pronouns that will be used in the given player's description and other places where pronouns are used. This will not change their pronouns on the spreadsheet, and when player data is reloaded, their pronouns will be reverted to their original pronouns. Note that if the player is inflicted with or cured of a status effect with the concealed attribute, their pronouns will be updated, thus overwriting the ones that were set manually. However, this command can be used to overwrite their new pronouns afterwards as well. Temporary custom pronoun sets can be applied with this method. They must adhere to the following format: `subjective\objective\dependent possessive\independent possessive\reflexive\plural`. If you use "player" in place of a player's name, then the player who triggered the command will have their pronouns set.
 
+## setpronouns bot command
+Sets a player's voice.
+
+**Aliases**
+
+`setvoice` 
+
+**Examples**
+
+    setvoice player a deep modulated voice
+    setvoice player a high digitized voice
+    setvoice persephone multiple overlapping voices
+    setvoice ghost a disembodied voice
+    setvoice player pollux
+    setvoice player haru
+    setvoice player
+
+**Description**
+
+Sets a player's voice descriptor that will be used when the player uses the say command or speaks in a room with a player who can't view the room channel. This will not change their voice descriptor on the spreadsheet, and when player data is reloaded, their voice descriptor will be reverted to what appears on the spreadsheet. You can also supply another player's name instead of a voice descriptor. In this case, the first player's voice will sound exactly like the second player's, which they can use to deceive other players. If you use "player" in place of a player's name, then the player who triggered the command will have their voice changed. Note that unlike other commands which change a player's characteristics, the player's voice will **not** be changed by being inflicted or cured of a status effect with the concealed attribute. If this command is used to change a character's voice, it must be used again to change it back to normal. It can be reset to their original voice descriptor by omitting a voice descriptor in the commands.
+
 ## status bot command
 Deals with status effects on players.
 
@@ -1959,6 +2027,28 @@ Deals with status effects on players.
 -**add**/**inflict**: Inflicts the specified player with the given status effect. If the "player" argument is used in place of a name, then the player who triggered the command will be inflicted. If the "all" argument is used instead, then all living players will be inflicted. If the "room" argument is used in place of a name, then all players in the same room as the player who solved it will be inflicted.
 
 -**remove**/**cure**: Cures the specified player of the given status effect. If the "player" argument is used in place of a name, then the player who triggered the command will be cured. If the "all" argument is used instead, then all living players will be cured. If the "room" argument is used in place of a name, then all players in the same room as the player who solved it will be cured.
+
+## tag bot command
+Adds or removes a room's tags.
+
+**Aliases**
+
+`tag` `addtag` `removetag` 
+
+**Examples**
+
+    tag add kitchen video surveilled
+    tag remove kitchen audio surveilled
+    addtag vault soundproof
+    removetag freezer cold
+
+**Description**
+
+-**add**/**addtag**: Adds a tag to the given room. Events that affect rooms with that tag will immediately apply to the given room, and any tag that gives a room special behavior will immediately activate those functions.
+
+-**remove**/**removetag**: Removes a tag from the given room. Events that affect rooms with that tag will immediately stop applying to the given room, and any tag that gives a room special behavior will immediately stop functioning.
+
+Note that unlike the moderator version of this command, you cannot add/remove multiple tags at once.
 
 ## trigger bot command
 Triggers an event.
