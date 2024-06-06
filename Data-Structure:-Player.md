@@ -138,6 +138,22 @@ This is the Player's reflexive pronoun, except the first letter is capitalized.
 
 This is a Boolean value indicating whether this pronoun set pluralizes verbs.
 
+### Original Voice String
+* Spreadsheet label: **Voice**
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.originalVoiceString`
+
+This is a phrase that will be used in Narrations when the Player speaks while their identity is obscured in some way. All Narrations which use this are written with the assumption that this string will begin with "a" or "an" and end with "voice". Here are some examples with the Player's voice string in bold:
+
+* You hear **a bitter voice** in the room say "...What are you looking at?".
+* You hear **a brash voice** from a nearby room shout "HEY! IS ANYONE IN THERE!?".
+* You overhear an individual wearing a PLAGUE DOCTOR MASK, with **a crisp voice** you recognize to be Kyra's, whisper "Yes, everything is going according to plan.".
+* **A deep modulated voice** coming from Amy's WALKIE TALKIE says "That is correct. I am hidden somewhere in this facility.".  
+
+### Voice String
+* Class attribute: [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) `this.voiceString`
+
+This internal attribute contains the Player's current voice descriptor. This is primarily what is used in Narrations. The reason this is used is that unlike the Player's original voice string, this can change during gameplay. It can be manually changed with the [[setvoice|Commands#setvoice-moderator-command]] [[command|Commands#setvoice-bot-command]]. When Player data is loaded, this is the same as the Player's original voice string. For that reason, moderators should be careful when loading Player data during gameplay, as any Players with a voice string different from their original voice string will have their voice string reset. If the name of another Player, whether living or dead, is supplied, then the Player will speak using that Player's voice. This will even trick Players with the `knows [Player name]` [[behavior attribute|Data-Structure:-Status#behavior-attributes]] into recognizing this Player's voice as the mimicked Player.
+
 ### Stats
 * Spreadsheet label: **Stats**
 
