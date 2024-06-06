@@ -133,6 +133,7 @@ This is a comma-separated list of keywords that give the Status Effect predefine
    * If the Player is in a Whisper and doesn't have permission to read the Whisper channel, they will receive a DM revealing the known Player's identity when they speak in the Whisper. Example: `[Player name] whispers "[Message]".`
    * When the known Player's voice can be heard from an adjacent Room, the Player will receive a DM revealing the known Player's identity. Example: `You hear [Player name] shout "[Message]" in a nearby room.`
    * When the known Player has the `sender` behavior attribute and someone in the same Room as the Player has the `receiver` attribute, the Player will receive a DM revealing the known Player's identity when they speak. Example: `[Player name] says "[Message]" through [Receiver display name]'s WALKIE TALKIE.`
+   * When the Player is in a Room with the `audio monitoring` [[tag|Data-Structure:-Room#tags]] and the known Player speaks in a Room with the `audio surveilled` tag, the Player will receive a DM revealing the known Player's identity. Example: `[Room name] [Player name] says "[Message]".`
    * Note: The Player name is case sensitive. It must match the Player's name exactly as it appears on the spreadsheet.
 * `no hearing`
    * All messages from other Players in the Room will be deleted and sent to hearing Players via DM.
@@ -142,6 +143,7 @@ This is a comma-separated list of keywords that give the Status Effect predefine
    * The Player cannot hear shouted dialog from adjacent Rooms. Instead of being [[narrated|Data-Structure:-Narration]] in the Room channel, it will be sent to all hearing Players in the Room via DM.
    * The Player will not notice when someone in an adjacent Room uses the [[knock command|Commands#knock-player-command]].
    * The Player will not hear dialog coming from a Player with the `receiver` behavior attribute. Instead of being narrated in the Room channel, it will be sent to all hearing Players in the Room via DM.
+   * If the Player is in a Room with the `audio monitoring` tag, they will not hear dialog coming from a Room with the `audio surveilled` tag. Instead of being narrated in the Room channel, it will be sent to all hearing Players in the Room via DM.
 * `sender`
    * All of the Player's dialog (except Whispers) will be narrated in the Room of the Player with the `receiver` attribute, if there is one that isn't the `sender` Player, regardless of the respective Players' locations on the [[Map]].
    * The Player will attempt to solve any [[voice-type Puzzles|Data-Structure:-Puzzle#type]] in the Room that the `receiver` Player is in.
