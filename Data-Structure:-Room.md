@@ -18,7 +18,29 @@ This is an internal attribute. When the Room data is loaded, [[Alter Ego]] will 
 * Spreadsheet label: **Tags**
 * Class attribute: [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)<[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)> `this.tags`
 
-This is a comma-separated list of keywords or phrases assigned to a Room that allows that Room, and others with shared tags, to be affected by [[Events|Data-Structure:-Event]]. There are no rules for how tags must be named, and there is no theoretical limit on the number of tags a single Room can have. At this time, there is one special tag that has predefined behavior. If a Room is given the `soundproof` tag, then all dialog spoken inside that Room will not be narrated in adjacent Rooms, even if it is shouted or if Players in adjacent Rooms have the `acute hearing` [[attribute|Data-Structure:-Status#Attributes]]. Likewise, Players in a Room with the `soundproof` tag will not hear dialog from adjacent Rooms, regardless of the same circumstances.
+This is a comma-separated list of keywords or phrases assigned to a Room that allows that Room, and others with shared tags, to be affected by [[Events|Data-Structure:-Event]]. There are no rules for how tags must be named, and there is no theoretical limit on the number of tags a single Room can have. Some tags have predefined behavior. Here, each predefined tag will be listed, and their behavior will be detailed.
+* `soundproof`
+   * All dialog spoken inside the Room will not be narrated in adjacent Rooms, even if it is shouted or if Players in adjacent Rooms have the `acute hearing` [[attribute|Data-Structure:-Status#Attributes]].
+   * Players in the Room will not hear dialog from adjacent Rooms, regardless of the same circumstances.
+* `audio surveilled`
+   * All dialog sent to the Room will be narrated in all Rooms with the `audio monitoring` tag with an indication of which Room the dialog originated in.
+   * While there is no limit to how many Rooms can have this tag, applying it to too many could negatively affect Alter Ego's performance.
+* `audio monitoring`
+   * All dialog sent to any Room with the `audio surveilled` tag will be sent to the Room with an indication of which Room the dialog originated in.
+   * Example: `[break-room] Someone with a crisp voice says "Are you listening to me?".`
+   * All shouted dialog sent to Rooms adjacent to a Room with the `audio surveilled` tag will be narrated in the Room with the `audio monitoring` tag, as long as there is at least one Player in the Room with the `audio surveilled` tag.
+   * Example: `[break-room] Someone in a nearby room with an obnoxious voice shouts "SOMEONE HELP!".`
+* `video surveilled`
+   * All [[Narrations|Data-Structure:-Narration]] sent to the Room will be narrated in all Rooms with the `video monitoring` tag with an indication of which Room the Narration originated in.
+   * While there is no limit to how many Rooms can have this tag, applying it to too many could negatively affect Alter Ego's performance.
+* `video monitoring`
+   * All Narrations sent to any Room with the `video surveilled` tag will be sent to the Room with an indication of which Room the Narration originated in.
+   * Example: `[break-room] Kyra begins inspecting the DESK.`
+   * If the Room also has the `audio monitoring` tag, then all dialog spoken in any Room with the `video surveilled` and `audio surveilled` tags will appear as a more natural dialog message, with the speaker's [[display name|Data-Structure:-Player#display-name]] and [[display icon|Data-Structure:-Player#display-icon]] alongside the name of the Room the dialog originated in.
+* `secret`
+   * If the Room also has the `audio surveilled` or `video surveilled` tag, then its name will be obscured when dialog and Narrations are transmitted to Rooms with the `audio monitoring` or `video monitoring` tags.
+   * Example: `[Intercom] Someone with a crisp voice says "Are you listening to me?".`
+   * Example: `[Surveillance feed] Kyra begins inspecting the DESK.`
 
 ### Icon URL
 * Spreadsheet label: **Icon URL**
