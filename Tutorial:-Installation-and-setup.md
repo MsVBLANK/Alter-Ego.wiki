@@ -6,14 +6,14 @@ Installation of [[Alter Ego]] is rather complicated, but is made significantly e
 > **NOTE:** The requirements below are for Linux servers. For system requirements for Windows and Mac, refer to their respective Docker Desktop [documentation](https://docs.docker.com/desktop/).
 
 ### Minimum
-* **Architecture**: x86_64
+* **Architecture**: x86_64 / ARM64 (includes Mac)
 * **(v)CPU**: 1
 * **Memory**: 512 MB
 * **OS**: Linux (e.g. Debian, Ubuntu, CentOS)
 * **Storage**: 10 GB HDD
 
 ### Recommended
-* **Architecture**: x86_64
+* **Architecture**: x86_64 / ARM64 (includes Mac)
 * **(v)CPU**: 2
 * **Memory**: 2 GB
 * **OS**: Linux (e.g. Debian, Ubuntu, CentOS)
